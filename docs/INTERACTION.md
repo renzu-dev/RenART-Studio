@@ -1,0 +1,36 @@
+# Slider interaction and performance
+
+## Using the controls
+
+- Grab the handle where it sits. Click a different part of the track to jump to that value.
+- Hold Shift while dragging to slow movement to one-tenth speed. Pressing or releasing Shift preserves the current value.
+- Ctrl+wheel over a horizontal slider moves one unit per notch. Exposure uses hundredths of an EV. A high-resolution wheel can send several partial movements to complete one notch.
+- Double-click to return a horizontal adjustment to its default. The default is zero for tone controls and 100% for opacity and mask density.
+- Escape during the drag restores the starting value. A changed drag creates one undo step. Clicking the handle without moving it keeps redo history intact.
+
+## Implementation for new apps
+
+Reuse the Slide, Wheel, thumb and Preview components in canvas/src/controls.rs. Canvas uses these for tone, opacity and mask density. Its vertical hue strip also uses the shared fine-drag calculation. Photo uses them for all thirteen sliders and keeps split comparison visible during edits.
+
+Keep authoritative settings separate from temporary preview pixels. Update the controls immediately, pass an immutable snapshot to the worker, and retain only the latest pending request. Consume completed previews on the UI thread. Invalidate outdated work before a new gesture, a source change, an undo, a cancellation or a final render. Always sample the release position, even when the last motion event was coalesced. Save one history entry for a real change. Ensure export and other pixel readers can obtain the exact result immediately.
+
+Both apps use a live preview up to 800 pixels on the long edge. Photo reuses the ungraded crop and caches thumbnails. Canvas reuses a scaled layer stack and a precomposited backdrop for the current drag. On release, Photo restores its working preview up to 1,800 pixels and Canvas restores the full document composite. The engine processes independent row bands on up to six CPU threads when the image is large enough. No external runtime is required.
+
+## Reproducing the measurements
+
+Run the following on Windows x64 from the source root.
+
+~~~powershell
+cargo test --locked --release --bin renart-photo --bin renart-canvas drag_timing -- --ignored --nocapture
+~~~
+
+Each timing case moves a slider through 24 positions in a 1440 × 900 workspace. A sample includes input handling, waiting for the rendered preview, painting the offscreen window surface and a GDI flush. Release is timed separately. Desktop composition, monitor refresh and physical input latency are outside the measurement. The desktop application itself does not wait for every submitted job.
+
+| Test | 0.4.0 median | 0.4.1 median | 0.4.1 p95 | 0.4.1 final redraw |
+| --- | ---: | ---: | ---: | ---: |
+| Photo exposure, 1536 × 1024 wave with Coastal film | 39.67 ms | 11.16 ms | 12.31 ms | 18.34 ms |
+| Canvas saturation, 3840 × 2160 raster at 85% opacity over a solid backdrop | 184.78 ms | 7.96 ms | 10.79 ms | 53.24 ms |
+
+These are individual release-build runs on a Windows host reporting 28 logical processors. Results vary with hardware, window size and content. Photo reached a peak working set of about 37 MiB in a separate hidden-window check with one photo and 300 queued mouse movements. That check covers catalog persistence and source integrity. Large shoots and more complex layers can use substantially more memory.
+
+For release checks, include a rapid reversal, loss of capture, an unchanged drag, the two extrema, entry into fine mode mid-gesture, an immediate undo, switching photos while rendering and a saved output compared to a fresh render. Keep the control responsive when the preview cannot keep up.

@@ -1,0 +1,43 @@
+# File compatibility in RenART Suite 0.4.1
+
+## Photo
+
+See the [Photo guide](PHOTO.md) for catalog references, supported XMP attributes, camera codec limitations and export recipes. Photo reads PSD and LYR as rendered artwork. Use Canvas for layered editing.
+
+## Canvas
+
+Choose **File > Open** to work on a document, **Place image** to add artwork to the current canvas and **Save project** for the editable RenART master. Use **Export** for delivery. Check a copy in the receiving application before relying on any exchange file.
+
+| Format | Open | Write | What transfers |
+| --- | --- | --- | --- |
+| RenART LYR | v1, v2 and v3 | v3 | Sources, masks, editable type, rectangles, transforms, layer settings and tone. Undo history and current selection stay in the session. |
+| Photoshop PSD | Layers or saved composite | New layered copy | 8-bit RGB pixels, positions, names, alpha, visibility, opacity, supported blend modes and basic pixel masks. |
+| PNG | Yes | Yes | One composited image with transparency. |
+| JPEG | Yes | Yes | One composited image over white. |
+| BMP | Yes | No | One raster image. |
+| OpenRaster ORA | No | Yes | Named PNG layers, offsets, visibility, opacity, common blend operations, composite and thumbnail. |
+| SVG | No | Yes | Named groups with embedded PNG artwork and unmasked vector rectangles. |
+| Lottie JSON | No | Yes | Five-second, 30 fps static composition of embedded PNG image layers with positions and opacity. No keyframes are synthesized. |
+| OpenTimelineIO OTIO | No | Yes | One five-second, 30 fps video track using the flattened title as a still. Keep the matching .otio.png next to the timeline. Relink it if your editor requires an absolute path. |
+| XMP | No | Yes | A fresh sidecar with the selected layer's numeric brightness, contrast and saturation in the legacy Camera Raw namespace. Different renderers may interpret or ignore these fields. |
+
+## Photoshop documents
+
+- **Open** attempts to read layer records. **Open PSD composite** reads the merged preview, which depends on the author saving a compatible composite. Dropping a PSD on an existing canvas or choosing **Place image** adds a single image. Dropping on Home opens the document.
+- The reader accepts PSD version 1 RGB/8 with raw, PackBits RLE, ZIP and ZIP prediction channels. Unsupported or over-budget layer stacks can fall back to the composite. Normal limits on canvas dimensions and layer memory apply. Large documents, PSB, CMYK, indexed and high-bit-depth projects are unsupported.
+- Groups, layer styles, clipping, vectors, adjustment layers, smart objects, complex masks, profiles and metadata can be skipped, simplified or have a different appearance. Imported text uses pixels. For visual fidelity compare with the saved composite.
+- **Save Photoshop copy** asks for a fresh filename. The writer uses uncompressed pixel channels and a merged preview. It renders type, shapes and tone into layer pixels. Density and enabled state are baked into mask coverage. Keep LYR for the original mask and grading controls. Save LYR as well to retain editability. Mask and layer sources can contain private data outside the visible frame.
+
+## Other exports
+
+OpenRaster, SVG and Lottie bake masks and tone into their layer images. Unavailable blend modes fall back to normal. The OTIO reference points to a separate PNG. Never rename or move that file on its own. Export to a fresh basename to avoid overwriting a companion image. XMP is a small settings file and carries no picture or layers.
+
+These exports provide starting material for dedicated apps. Canvas has no animation timeline, video decoder, RAW pipeline or import support for proprietary video and motion project formats. Validation included native tests and independent image, archive, XML and JSON checks. Results in third-party creative applications may vary.
+
+## Public references
+
+- [Adobe Photoshop file formats](https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/)
+- [OpenRaster file layout](https://wiki.freedesktop.org/www/Specifications/OpenRaster/Draft/FileLayout/)
+- [OpenTimelineIO serialization](https://opentimelineio.readthedocs.io/en/latest/tutorials/otio-file-format-specification.html)
+- [Lottie assets](https://lottiefiles.github.io/lottie-docs/assets/)
+- [Camera Raw XMP schema](https://developer.adobe.com/xmp/docs/xmp-namespaces/crs/)

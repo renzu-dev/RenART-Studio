@@ -1,0 +1,25 @@
+# RenART workflow references
+
+Use Canvas as the internal reference for every editor. Start with its skippable artwork, empty Home, recent projects, native menus and dialogs, readable graphite panels, adjustable values, shortcuts, undo and safe saves. Keep the launcher and executable icons identical. Give each app one accent and its own working surface. Keep compatible data and transformations in renart-core.
+
+For every new app, reuse [the shared interaction code](INTERACTION.md) for continuous controls. Wire lightweight previews to the app's own renderer and commit the exact model value when the gesture ends.
+
+Before starting each editor, verify the relevant workflow in public product documentation and record links here. Use the same original test project to compare the important steps, shortcuts, format exchange and error recovery. Implement the workflow independently. Test a compact laptop and a large desktop, direct launch and launcher launch, a fresh project, save and reopen, undo and export. Verify an actual exported file. Label unsupported features in the format guide.
+
+## Current editors
+
+- **Canvas** uses the layered thumbnail workflow. References include [ArtCraft PhotoCraft](https://getartcraft.com/apps/photocraft) and [Photoshop selection tools](https://helpx.adobe.com/photoshop/desktop/make-selections/get-started-selections/selection-tools-overview.html). See [contributing](../CONTRIBUTING.md).
+- **Photo** takes its startup flow, paths, shortcuts, native text fields and grading controls from Canvas. The [Lightroom Classic Develop guide](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/develop-module-tools.html) informed Library and Develop navigation, comparison and sync. [Capture One export recipes](https://support.captureone.com/hc/en-us/articles/360021057158-Export-Recipes) informed the choice of several outputs in one job. RenART uses six fixed recipes, an original referenced catalog and a single-photo comparison divider.
+
+## Planned studies
+
+The pairs below are starting points for future research. Each workflow ends in a testable deliverable.
+
+| App | Professional references to check | First test |
+| --- | --- | --- |
+| Video | Premiere Pro and DaVinci Resolve | Trim and reorder clips, align audio, add a PSD title and export a cut. |
+| Animation | After Effects and Toon Boom Harmony | Animate artwork with keyframes, preview timing and export an alpha sequence. |
+| Vector | Illustrator and Affinity Designer | Draw paths, combine shapes and exchange a scalable logo. |
+| Audio | REAPER and Audition | Record, trim, crossfade and mix down two tracks. |
+| 3D | Blender and Maya | Edit a mesh, assign a material and export an asset. |
+| Layout | InDesign and Affinity Publisher | Link text frames, place artwork and export a multipage PDF. |

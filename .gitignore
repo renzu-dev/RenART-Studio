@@ -1,0 +1,15 @@
+/target/
+/dist/
+/canvas/assets/RenART.ico
+/.vscode/
+/.idea/
+.env
+.env.*
+__pycache__/
+*.zip
+*.rphoto
+*.tmp
+*.lyr
+*.exe
+*.pdb
+.DS_Store

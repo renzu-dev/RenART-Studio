@@ -1,0 +1,95 @@
+name: Test and publish RenART Suite
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: renart-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  portable-core:
+    strategy:
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: cargo test --locked -p renart-core
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - name: Run Windows tests and capture editor workspaces
+        shell: pwsh
+        run: |
+          $env:RENART_PREVIEW_DIR = (New-Item -ItemType Directory -Path dist/screens -Force).FullName
+          cargo test --locked --workspace --release
+      - run: cargo build --locked --workspace --release
+      - run: node --check web/app.js
+      - run: python tools/build_site.py --screens dist/screens
+      - run: python tools/release.py prepare
+      - uses: actions/upload-artifact@v7
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'renzu-dev/RenART-Studio'
+        with:
+          name: release-files
+          path: dist/release/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'renzu-dev/RenART-Studio'
+        with:
+          path: dist/site
+
+  release:
+    needs: [windows, portable-core]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'renzu-dev/RenART-Studio' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-files
+          path: dist/release
+      - name: Publish a new version once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python tools/release.py publish
+
+  deploy:
+    needs: [windows, portable-core]
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'renzu-dev/RenART-Studio' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

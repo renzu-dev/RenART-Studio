@@ -1,0 +1,21 @@
+[package]
+name = "renart-canvas"
+version = "0.4.1"
+default-run="renart-launcher"
+edition = "2021"
+license = "MIT"
+
+[[bin]]
+name="renart-canvas"
+path="src/main.rs"
+
+[[bin]]
+name="renart-launcher"
+path="src/launcher.rs"
+
+[[bin]]
+name="renart-photo"
+path="src/photo.rs"
+
+[dependencies]
+renart-core = { path = "../engine" }

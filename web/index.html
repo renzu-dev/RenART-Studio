@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090a0d">
+  <meta name="description" content="Free, open-source Windows apps for layered graphic design and photo editing. Explore RenART Canvas and Photo, download the suite and see what's next.">
+  <title>RenART Suite — Open-source creative tools for Windows</title>
+  <link rel="icon" href="assets/RenART.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M1 4 11 2.6v8.6H1zm11.4-1.6L23 1v10.2H12.4zM1 12.6h10v8.7L1 20zm11.4 0H23V23l-10.6-1.5z"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="code" viewBox="0 0 24 24"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14.5 4l-5 16"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand" aria-label="RenART Suite home"><img src="assets/RenART.png" alt="">RenART <span>Suite</span></a>
+    <nav aria-label="Main" id="menu">
+      <a href="#top" aria-current="location">Overview</a><a href="#apps">Apps</a><a href="#roadmap">Roadmap</a><a href="#faq">FAQ</a>
+    </nav>
+    <div class="actions">
+      <a class="repo" href="@@REPO@@" @@SOURCE_ATTR@@>@@SOURCE_LABEL@@ <svg><use href="#up"/></svg></a>
+      <a class="btn small" href="#get"><svg><use href="#download"/></svg>Download</a>
+      <button type="button" id="toggle" aria-label="Toggle navigation" aria-controls="menu" aria-expanded="false"><svg><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <div class="art" aria-hidden="true">
+      <img class="current" src="assets/kingfisher.jpg" alt="" fetchpriority="high">
+      <img src="assets/surf.jpg" alt="" fetchpriority="low">
+    </div>
+    <div class="wrap lead">
+      <div class="eyebrow release"><i></i> RenART Suite <span>v@@VERSION@@</span></div>
+      <h1 id="headline">Creative tools.<br><em>Yours to own.</em></h1>
+      <p>Design layered graphics and edit entire photo shoots with two free, open-source Windows apps built in Rust.</p>
+      <div class="cta">
+        <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
+        <a class="btn outline" href="#apps">Explore apps<svg class="down"><use href="#right"/></svg></a>
+      </div>
+      <div class="meta">Windows x64 <b>·</b> @@SIZE@@ MB ZIP <b>·</b> MIT license</div>
+      <div class="art-controls" role="group" aria-label="Splash artwork">
+        <div class="caption" aria-live="polite"><span id="piece">Kingfisher</span><span id="artist">Canvas</span></div>
+        <button class="round" id="prev" aria-label="Previous artwork"><svg class="left"><use href="#right"/></svg></button>
+        <button class="round" id="next" aria-label="Next artwork"><svg><use href="#right"/></svg></button>
+      </div>
+    </div>
+  </section>
+  <section class="block wrap" id="apps" aria-labelledby="apps-title">
+    <div class="row">
+      <div><div class="eyebrow">Available now</div><h2 id="apps-title">Inside the suite</h2></div>
+      <div class="tabs" role="tablist" aria-label="Explore an app">
+        <button id="t-canvas" role="tab" aria-selected="true" aria-controls="canvas"><img src="assets/Canvas.png" alt="">Canvas</button>
+        <button id="t-photo" role="tab" aria-selected="false" aria-controls="photo" tabindex="-1"><img src="assets/Photo.png" alt="">Photo</button>
+        <button id="t-launcher" role="tab" aria-selected="false" aria-controls="launcher" tabindex="-1"><img src="assets/RenART.png" alt="">Launcher</button>
+      </div>
+    </div>
+    <article role="tabpanel" class="showcase" id="canvas" aria-labelledby="t-canvas">
+      <button class="shot" aria-label="Enlarge Canvas screenshot"><img src="assets/Canvas-screen.png" alt="Canvas editing a layered After Glow poster with tools and layer controls"><svg><use href="#expand"/></svg></button>
+      <div class="copy"><h3><img src="assets/Canvas.png" alt="">RenART Canvas</h3>
+        <p>Build a thumbnail, poster or composite one layer at a time. Keep your text, masks and original artwork editable in a single project.</p>
+        <ul><li>Isolate a subject with the lasso or color wand, then paint and soften its mask.</li>
+        <li>Mix type, gradients and brushwork with 12 blend modes.</li>
+        <li>Save a LYR master, exchange compatible PSD layers or export a PNG or JPEG.</li></ul>
+        <p class="tip">Press <kbd>P</kbd> to check your thumbnail at a smaller size.</p>
+      </div>
+    </article>
+    <article role="tabpanel" class="showcase" id="photo" aria-labelledby="t-photo" hidden>
+      <button class="shot" aria-label="Enlarge Photo screenshot"><img src="assets/Photo-screen.png" alt="Photo in Develop mode with a breaking wave, filmstrip, histogram and adjustment sliders"><svg><use href="#expand"/></svg></button>
+      <div class="copy"><h3><img src="assets/Photo.png" alt="">RenART Photo</h3>
+        <p>Take a folder of photos from first picks to final exports. Your catalog stores edits separately so the original files stay untouched.</p>
+        <ul><li>Rate, flag and filter a shoot in the Library.</li>
+        <li>Adjust light and color, sample white balance and compare edits side by side.</li>
+        <li>Sync settings across picks and export JPEG, PNG and TIFF copies together.</li></ul>
+        <p class="tip">Press <kbd>Y</kbd> to drag a divider across the before and after views.</p>
+      </div>
+    </article>
+    <article role="tabpanel" class="showcase" id="launcher" aria-labelledby="t-launcher" hidden>
+      <button class="shot" aria-label="Enlarge Launcher screenshot"><img src="assets/Launcher-screen.png" alt="RenART Launcher showing two available editors and six planned applications"><svg><use href="#expand"/></svg></button>
+      <div class="copy"><h3><img src="assets/RenART.png" alt="">RenART Launcher</h3>
+        <p>Open the suite in one place. Choose an editor or jump straight into an existing file.</p>
+        <ul><li>Start Canvas with a preset or custom dimensions.</li>
+        <li>Import a shoot or resume a saved catalog in Photo.</li>
+        <li>Launch either editor directly from its own Apps folder if you prefer.</li></ul>
+        <p class="tip">Use the arrow keys to choose an app and <kbd>Enter</kbd> to open it.</p>
+      </div>
+    </article>
+  </section>
+  <section class="band" id="roadmap" aria-labelledby="road-title">
+    <div class="wrap block">
+      <div class="eyebrow">Roadmap</div><h2 id="road-title">What’s next</h2>
+      <p class="intro">Video is next on the roadmap. All six planned apps will share the Rust engine and editing controls you already know from Canvas and Photo.</p>
+      <ul class="future">
+        <li><img src="assets/Video.png" alt=""><h3>Video</h3>Cut clips, sync sound and place title graphics.</li>
+        <li><img src="assets/Animation.png" alt=""><h3>Animation</h3>Animate layers with keyframes and export sequences.</li>
+        <li><img src="assets/Vector.png" alt=""><h3>Vector</h3>Draw paths, lettering and scalable artwork.</li>
+        <li><img src="assets/Audio.png" alt=""><h3>Audio</h3>Record, edit and mix multiple tracks.</li>
+        <li><img src="assets/3D.png" alt=""><h3>3D</h3>Model, light and render scenes.</li>
+        <li><img src="assets/Layout.png" alt=""><h3>Layout</h3>Arrange type and images across pages.</li>
+      </ul>
+    </div>
+  </section>
+  <section id="faq" class="wrap block questions" aria-labelledby="faq-title">
+    <div><div class="eyebrow">FAQ</div><h2 id="faq-title">Good to know</h2></div>
+    <div>
+      <details open><summary>Can I use RenART for commercial work?</summary><p>Yes. The suite is free to use, including for paid projects. The MIT license also allows you to modify and distribute the software. Keep the included copyright and license notice with copies or substantial portions of it.</p></details>
+      <details><summary>Do I need an account or a connection?</summary><p>Both editors run locally without a sign-in. Canvas saves self-contained LYR projects. Photo saves an RPHOTO catalog that points to your originals, so back up the photos and catalog together. Save often while working in this preview.</p></details>
+      <details><summary>Can I open Photoshop files?</summary><p>Canvas can read and write layered 8-bit RGB PSD files with basic pixel masks. Complex effects and groups may look different, and text comes through as pixels. Keep your editable LYR master. Photo reads rendered artwork and writes a single-layer PSD.</p></details>
+      <details><summary>Does Photo support RAW files?</summary><p>Some camera formats open through installed Windows codecs, sometimes as rendered previews. Photo currently works in 8-bit RGB. For predictable input, use an RGB TIFF, JPEG or PNG.</p></details>
+      <details><summary>How do I move from Photo to Canvas?</summary><p>After developing a shot, choose <strong>Open in Canvas</strong> in Photo. Choose a folder for the rendered PNG, then add your type and graphics in Canvas. Save a new LYR project to keep those layers editable.</p></details>
+      <details><summary>How can I help improve the suite?</summary><p>Try a real project. Share reproducible steps and a sample you have permission to distribute when reporting a bug. The source includes the build guide, tests and contribution guidelines.</p></details>
+    </div>
+  </section>
+  <section class="get" id="get" aria-labelledby="get-title">
+    <div class="wrap block">
+      <div class="eyebrow">Windows preview &nbsp; / &nbsp; v@@VERSION@@</div>
+      <h2 id="get-title">Get RenART Suite</h2>
+      <p>Extract the whole ZIP, then open <strong>RenART-Launcher.exe</strong>.<br>Keep the Apps folder beside the launcher.</p>
+      <div class="cta">
+        <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
+        <a class="btn outline" href="@@SOURCE@@" download="@@SOURCE_NAME@@"><svg><use href="#code"/></svg>Source ZIP</a>
+      </div>
+      <div class="meta">Windows x64 <b>·</b> @@SIZE@@ MB ZIP <b>·</b> Unsigned preview</div>
+      @@UPDATES@@
+      <details class="checksum"><summary>Verify Windows download</summary><p>Compare the SHA-256 of the downloaded ZIP with this value.</p><code>@@HASH@@</code></details>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="#top" class="brand"><img src="assets/RenART.png" alt="">RenART <span>Suite</span></a>
+  <span>© 2026 RenART Suite contributors</span>
+  <button id="license">MIT license</button>
+  <a class="repo" href="@@REPO@@" @@SOURCE_ATTR@@>@@SOURCE_LABEL@@ <svg><use href="#up"/></svg></a>
+</footer>
+<dialog id="lightbox" aria-label="App screenshot"><button class="round dismiss" aria-label="Close screenshot"><svg><use href="#close"/></svg></button><img alt=""></dialog>
+<dialog id="terms" aria-label="MIT license"><button class="round dismiss" aria-label="Close license"><svg><use href="#close"/></svg></button><pre>@@LICENSE@@</pre></dialog>
+</body>
+</html>
