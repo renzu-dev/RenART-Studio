@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="Free, open-source Windows apps for layered graphic design and photo editing. Explore RenART Canvas and Photo, download the suite and see what's next.">
+  <meta name="description" content="Free, open-source Windows apps for layered graphic design, photography and video editing. Explore RenART Canvas, Photo and Video, download the suite and see what's next.">
   <title>RenART Suite — Open-source creative tools for Windows</title>
   <link rel="icon" href="assets/RenART.png">
   <link rel="stylesheet" href="style.css">
@@ -43,7 +43,7 @@
     <div class="wrap lead">
       <div class="eyebrow release"><i></i> RenART Suite <span>v@@VERSION@@</span></div>
       <h1 id="headline">Creative tools.<br><em>Yours to own.</em></h1>
-      <p>Design layered graphics and edit entire photo shoots with two free, open-source Windows apps built in Rust.</p>
+      <p>Design graphics, develop photos and cut video with three free, open-source Windows apps built in Rust.</p>
       <div class="cta">
         <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
         <a class="btn outline" href="#apps">Explore apps<svg class="down"><use href="#right"/></svg></a>
@@ -62,6 +62,7 @@
       <div class="tabs" role="tablist" aria-label="Explore an app">
         <button id="t-canvas" role="tab" aria-selected="true" aria-controls="canvas"><img src="assets/Canvas.png" alt="">Canvas</button>
         <button id="t-photo" role="tab" aria-selected="false" aria-controls="photo" tabindex="-1"><img src="assets/Photo.png" alt="">Photo</button>
+        <button id="t-video" role="tab" aria-selected="false" aria-controls="video" tabindex="-1"><img src="assets/Video.png" alt="">Video</button>
         <button id="t-launcher" role="tab" aria-selected="false" aria-controls="launcher" tabindex="-1"><img src="assets/RenART.png" alt="">Launcher</button>
       </div>
     </div>
@@ -85,13 +86,23 @@
         <p class="tip">Press <kbd>Y</kbd> to drag a divider across the before and after views.</p>
       </div>
     </article>
+    <article role="tabpanel" class="showcase" id="video" aria-labelledby="t-video" hidden>
+      <button class="shot" aria-label="Enlarge Video screenshot"><img src="assets/Video-screen.png" alt="Video demonstration timeline with a title over a wave, three clips and a soundtrack"><svg><use href="#expand"/></svg></button>
+      <div class="copy"><h3><img src="assets/Video.png" alt="">RenART Video</h3>
+        <p>Cut a sequence, bring in a transparent title from Canvas and mix music with the original sound.</p>
+        <ul><li>Drag clips to reorder them or press <kbd>S</kbd> to split at the playhead.</li>
+        <li>Place a timed PSD or LYR overlay and fine-tune its opacity.</li>
+        <li>Export landscape, square or vertical MP4 at 30 fps. Share picture cuts as EDL or OpenTimelineIO.</li></ul>
+        <p class="tip">Install FFmpeg and FFprobe separately. Try the six-second Coastal-study.rvideo project in the Examples folder.</p>
+      </div>
+    </article>
     <article role="tabpanel" class="showcase" id="launcher" aria-labelledby="t-launcher" hidden>
-      <button class="shot" aria-label="Enlarge Launcher screenshot"><img src="assets/Launcher-screen.png" alt="RenART Launcher showing two available editors and six planned applications"><svg><use href="#expand"/></svg></button>
+      <button class="shot" aria-label="Enlarge Launcher screenshot"><img src="assets/Launcher-screen.png" alt="RenART Launcher showing three available editors and five planned applications"><svg><use href="#expand"/></svg></button>
       <div class="copy"><h3><img src="assets/RenART.png" alt="">RenART Launcher</h3>
         <p>Open the suite in one place. Choose an editor or jump straight into an existing file.</p>
         <ul><li>Start Canvas with a preset or custom dimensions.</li>
         <li>Import a shoot or resume a saved catalog in Photo.</li>
-        <li>Launch either editor directly from its own Apps folder if you prefer.</li></ul>
+        <li>Start a cut in Video or resume an existing timeline.</li></ul>
         <p class="tip">Use the arrow keys to choose an app and <kbd>Enter</kbd> to open it.</p>
       </div>
     </article>
@@ -99,9 +110,8 @@
   <section class="band" id="roadmap" aria-labelledby="road-title">
     <div class="wrap block">
       <div class="eyebrow">Roadmap</div><h2 id="road-title">What’s next</h2>
-      <p class="intro">Video is next on the roadmap. All six planned apps will share the Rust engine and editing controls you already know from Canvas and Photo.</p>
+      <p class="intro">Animation is next. The five planned apps will share the Rust engine and familiar controls from Canvas, Photo and Video.</p>
       <ul class="future">
-        <li><img src="assets/Video.png" alt=""><h3>Video</h3>Cut clips, sync sound and place title graphics.</li>
         <li><img src="assets/Animation.png" alt=""><h3>Animation</h3>Animate layers with keyframes and export sequences.</li>
         <li><img src="assets/Vector.png" alt=""><h3>Vector</h3>Draw paths, lettering and scalable artwork.</li>
         <li><img src="assets/Audio.png" alt=""><h3>Audio</h3>Record, edit and mix multiple tracks.</li>
@@ -114,8 +124,9 @@
     <div><div class="eyebrow">FAQ</div><h2 id="faq-title">Good to know</h2></div>
     <div>
       <details open><summary>Can I use RenART for commercial work?</summary><p>Yes. The suite is free to use, including for paid projects. The MIT license also allows you to modify and distribute the software. Keep the included copyright and license notice with copies or substantial portions of it.</p></details>
-      <details><summary>Do I need an account or a connection?</summary><p>Both editors run locally without a sign-in. Canvas saves self-contained LYR projects. Photo saves an RPHOTO catalog that points to your originals, so back up the photos and catalog together. Save often while working in this preview.</p></details>
-      <details><summary>Can I open Photoshop files?</summary><p>Canvas can read and write layered 8-bit RGB PSD files with basic pixel masks. Complex effects and groups may look different, and text comes through as pixels. Keep your editable LYR master. Photo reads rendered artwork and writes a single-layer PSD.</p></details>
+      <details><summary>Do I need an account or a connection?</summary><p>All three editors run locally without a sign-in. Canvas saves self-contained LYR projects. Photo catalogs and Video projects reference your original media. Keep those files together. Save often while working in this preview.</p></details>
+      <details><summary>Can I open Photoshop files?</summary><p>Canvas can read and write layered 8-bit RGB PSD files with basic pixel masks. Complex effects and groups may look different, and text comes through as pixels. Keep your editable LYR master. Photo reads rendered artwork and writes a single-layer PSD. Video reads PSD artwork as a single image for a still or a timed title.</p></details>
+      <details><summary>What do I need for Video?</summary><p>Install a full Windows FFmpeg build with FFprobe, libx264 and AAC. Put ffmpeg.exe and ffprobe.exe on PATH or beside RenART-Video.exe in Apps/Video, then restart the launcher. The ZIP includes VIDEO.md with setup instructions. This first release supports 40 picture clips, one graphic overlay and one soundtrack in addition to the clip audio.</p></details>
       <details><summary>Does Photo support RAW files?</summary><p>Some camera formats open through installed Windows codecs, sometimes as rendered previews. Photo currently works in 8-bit RGB. For predictable input, use an RGB TIFF, JPEG or PNG.</p></details>
       <details><summary>How do I move from Photo to Canvas?</summary><p>After developing a shot, choose <strong>Open in Canvas</strong> in Photo. Choose a folder for the rendered PNG, then add your type and graphics in Canvas. Save a new LYR project to keep those layers editable.</p></details>
       <details><summary>How can I help improve the suite?</summary><p>Try a real project. Share reproducible steps and a sample you have permission to distribute when reporting a bug. The source includes the build guide, tests and contribution guidelines.</p></details>
@@ -125,7 +136,7 @@
     <div class="wrap block">
       <div class="eyebrow">Windows preview &nbsp; / &nbsp; v@@VERSION@@</div>
       <h2 id="get-title">Get RenART Suite</h2>
-      <p>Extract the whole ZIP, then open <strong>RenART-Launcher.exe</strong>.<br>Keep the Apps folder beside the launcher.</p>
+      <p>Extract the whole ZIP, then open <strong>RenART-Launcher.exe</strong>.<br>Keep the Apps folder beside the launcher.<br>Video requires FFmpeg and FFprobe, available separately.</p>
       <div class="cta">
         <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
         <a class="btn outline" href="@@SOURCE@@" download="@@SOURCE_NAME@@"><svg><use href="#code"/></svg>Source ZIP</a>

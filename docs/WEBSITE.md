@@ -17,6 +17,8 @@ Add `--offline` to the build command to create a portable `dist/RenART-Suite.htm
 
 Update web/index.html for site copy and layout. The workflow supplies fresh application screenshots from the Windows tests. The Windows ZIP checksum and size are calculated during packaging. Bump the version in the Rust manifests and Cargo.lock for a new release and update the quick-start and compatibility documents.
 
+The Windows package also includes a six-second Video practice project. The two stills come from canvas/assets. The compressed layered title in docs/Opening.psd.gz comes from Opening.psd written by the Video workspace test when RENART_PREVIEW_DIR is set. Keep those sources and the sample filenames in tools/build_site.py in sync when changing the sample.
+
 ## Publication
 
 The suite version comes from the Canvas and engine manifests. For each release, use the same new three-part version in both manifests, refresh Cargo.lock and add a section headed `## X.Y.Z — YYYY-MM-DD` above older versions in CHANGELOG.md. Write notes for the people using the apps. Add any migration instructions and compatibility limits. Run `py tools/release.py prepare` after building the site to check the notes and prepare archives locally.

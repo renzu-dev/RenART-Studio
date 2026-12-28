@@ -1,4 +1,4 @@
-# RenART Photo 0.4.1
+# RenART Photo 0.5.0
 
 ## Develop a shoot
 

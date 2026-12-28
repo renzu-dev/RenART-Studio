@@ -1,16 +1,17 @@
 # RenART Suite
 
-**Free Windows tools for layered graphics and photo editing.** Use Canvas to make a thumbnail, poster or composite. Use Photo to sort a shoot and develop a whole set of images. Both apps run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
+**Three free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo and cut a video with the same artwork in Video. All three run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
 
 [**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
 
-![RenART Launcher showing the two available apps and planned suite](docs/Launcher.png)
+![RenART Launcher showing three available editors and planned suite](docs/Launcher.png)
 
 ## Getting started
 
 1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for both ZIP archives.
 2. Extract the **entire ZIP**. Keep the Apps folder beside **RenART-Launcher.exe**.
-3. Open the launcher and choose **Canvas** or **Photo**. Both apps also have their own executable in the Apps folder.
+3. Open the launcher and choose **Canvas**, **Photo** or **Video**. Each also has a direct shortcut target in the Apps folder.
+4. For **Video**, install FFmpeg and FFprobe separately. See the [setup guide](VIDEO.md#set-up-once).
 
 [Quick start](START-HERE.md) · [File compatibility](INTERCHANGE.md) · [Roadmap](ROADMAP.md)
 
@@ -34,6 +35,16 @@ Save a local **RPHOTO** catalog with **Ctrl+S**. It references your original pho
 
 [Photo guide](PHOTO.md) · [File support](PHOTO.md#file-support)
 
+## Video
+
+![RenART Video with a title over a wave, three picture clips, source audio and music](docs/Video.png)
+
+Import movies and stills. Drag the edges to trim, press **S** to split a shot, then reorder clips on the timeline. Use **+ Artwork** for a transparent Canvas or PSD title and **+ Audio** for a music or narration track. Press **Space** to review, **Ctrl+S** to save an **RVIDEO** project and **Ctrl+E** to export an MP4.
+
+The Windows ZIP includes **Examples/Coastal-study.rvideo**, a six-second practice project with two stills and a layered title. The screenshot shows a separate demonstration timeline with illustrative waveforms. Real media displays peaks from its audio.
+
+[Video guide](VIDEO.md) · [EDL and OpenTimelineIO](INTERCHANGE.md#video)
+
 ## Shared controls
 
 | Gesture | Result |
@@ -44,21 +55,22 @@ Save a local **RPHOTO** catalog with **Ctrl+S**. It references your original pho
 | Esc during a drag | Cancel the change |
 | Ctrl+Z | Undo the last completed edit |
 
-During a drag both editors show a smaller live preview and skip outdated requests. Detail returns on release. Exports use the source and final settings. [How the sliders work](docs/INTERACTION.md)
+During a drag Canvas and Photo show a smaller live preview and skip outdated requests. Detail returns on release. Exports use the source and final settings. [How the sliders work](docs/INTERACTION.md)
 
 ## Preview limits
 
 - Canvas supports a subset of layered 8-bit RGB PSD documents. Complex effects, groups and smart objects may render differently. Photo reads rendered artwork and exports a single-layer PSD.
 - Photo works in 8-bit RGB. Camera support depends on the Windows codecs installed on the machine. It does not include a native RAW development pipeline.
+- Video needs a local FFmpeg build with FFprobe, libx264 and AAC. This first version supports 30 fps, up to 40 picture cuts, one artwork overlay and one soundtrack in addition to clip audio.
 - Save often. There is no automatic crash recovery. Keep a backup before trying the preview on important work.
 
 ## What's next
 
-Video is next on the [roadmap](ROADMAP.md). Animation, Vector, Audio, 3D and Layout are also planned. These six apps currently appear as previews in the launcher.
+Animation is next on the [roadmap](ROADMAP.md). Vector, Audio, 3D and Layout are also planned. These five apps appear as previews in the launcher.
 
 ## Build and contribute
 
-Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all three binaries together.
+Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all four binaries together.
 
 ~~~powershell
 cargo fmt --all -- --check

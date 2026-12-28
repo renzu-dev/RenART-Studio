@@ -1,4 +1,17 @@
-# File compatibility in RenART Suite 0.4.1
+# File compatibility in RenART Suite 0.5.0
+
+## Video
+
+| Format | Open | Write | What transfers |
+| --- | --- | --- | --- |
+| RVIDEO | Yes | Yes | File references, source trims, cut order, audio levels, timed artwork and soundtrack, opacity and format. Media stays on disk. |
+| CMX 3600 EDL | Subset | Subset | Consecutive V cuts at 30 fps non-drop. Each event needs a SOURCE FILE or FROM CLIP NAME comment. The first record in becomes timeline zero. No gaps, dissolves, speed effects or audio events. |
+| OpenTimelineIO OTIO | No | Yes | One V1 track with source ranges and external references. Artwork overlays and audio mixing stay in RVIDEO. Validate relinking with the receiving editor. |
+| MP4, MOV, M4V, MKV, AVI, WebM, MTS, M2TS, MPG, MPEG | Yes | MP4 | Decoding depends on local FFmpeg codecs. MP4 uses H.264 and stereo AAC at 48 kHz. |
+| WAV, MP3, M4A, AAC, FLAC, OGG, Opus | Yes | Mixed into MP4 | One independent soundtrack in addition to the first audio stream from each cut. |
+| PNG, JPEG, TIFF, BMP, PSD, LYR | Yes | Rendered in MP4 | Still or timed artwork. Video composites supported PSD and LYR layers into one image. Edit individual layers in Canvas. |
+
+The [Video guide](VIDEO.md) covers installation and limits. Keep RVIDEO as the master. Project and exchange files can include absolute local media paths. Native Premiere Pro and Resolve projects are unsupported.
 
 ## Photo
 

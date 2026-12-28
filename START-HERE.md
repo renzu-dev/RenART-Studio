@@ -1,12 +1,16 @@
-# RenART Suite 0.4.1
+# RenART Suite 0.5.0
 
-Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas** or **Photo**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The six additional cards describe planned tools.
+Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo** or **Video**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The five additional cards describe planned tools.
 
 ## Smooth adjustments
 
 Drag the handle to adjust or click the track to jump. Hold Shift while dragging for one-tenth speed, even after starting a drag. Press Esc to restore the starting value. A completed drag makes one undo step. Double-click to reset a tone slider to zero or opacity and mask density to 100%. Hold Ctrl and turn the wheel over the track for individual steps.
 
-During a drag, both editors use a smaller live image and skip superseded requests. Detail returns automatically after release. Exports always render from the source and current settings.
+During a drag, Canvas and Photo use a smaller live image and skip superseded requests. Detail returns automatically after release. Exports always render from the source and current settings.
+
+## Video
+
+Video uses a separate FFmpeg installation. Put **ffmpeg.exe** and **ffprobe.exe** on PATH or next to **Apps/Video/RenART-Video.exe**. Choose **Open project** and select **Examples/Coastal-study.rvideo**, or drop in a movie to start. Use **Space** to play, **S** to split and **Ctrl+E** to export. Keep source files with your saved project. See the [Video guide](VIDEO.md) for setup, music, artwork, editing and keyboard shortcuts.
 
 ## Photo
 
@@ -23,7 +27,7 @@ For a direct shortcut, use **Apps/Canvas/RenART-Canvas.exe** with the blue layer
 - In **Masks**, choose Reveal all, Hide all or Mask from selection. Click the mask thumbnail to return here later. Paint to hide or reveal using brush radius, hardness and opacity. Esc returns to pixel editing. Invert swaps covered and clear regions. Density reduces mask strength and Enabled toggles its effect.
 - **Soften edges** applies one undoable feather pass at the chosen pixel radius. Load mask as selection reads the underlying coverage. A new selection can replace an existing mask.
 
-This Windows x64 preview is unsigned. Use Save As for older projects if you need them in an earlier release. Canvas 0.4 opens LYR v1, v2 and v3 and writes v3.
+This Windows x64 preview is unsigned. Use Save As for older projects if you need them in an earlier release. Canvas opens LYR v1, v2 and v3 and writes v3.
 
 
 ## Make a thumbnail

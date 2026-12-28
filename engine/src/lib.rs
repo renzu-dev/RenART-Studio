@@ -8,6 +8,7 @@ mod mask;
 pub mod project;
 pub mod psd;
 mod rows;
+pub mod timeline;
 pub mod tools;
 use std::{
     collections::{HashSet, VecDeque},

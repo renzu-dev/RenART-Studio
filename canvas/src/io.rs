@@ -231,6 +231,10 @@ pub fn choose(hwnd: H, save: bool, ext: &str) -> Option<PathBuf> {
         let mut raw = vec![0u16; 32768];
         let mut d: Dialog = zeroed();
         let filter = wide(match ext {
+            "rvideo"=>"RenART Video project\0*.rvideo\0",
+            "video"=>"RenART Video or CMX edits\0*.rvideo;*.edl\0Movies and images\0*.mp4;*.mov;*.mkv;*.avi;*.webm;*.m4v;*.png;*.jpg;*.jpeg;*.psd;*.lyr\0",
+            "mp4"=>"H.264 movie (*.mp4)\0*.mp4\0",
+            "edl"=>"CMX 3600 picture cuts (*.edl)\0*.edl\0",
             "rphoto"=>"RenART Photo catalog\0*.rphoto\0",
             "photo"=>"Photo catalogs and images\0*.rphoto;*.lyr;*.psd;*.png;*.jpg;*.jpeg;*.bmp;*.tif;*.tiff;*.dng;*.nef;*.cr2;*.cr3;*.arw;*.orf;*.rw2;*.raf;*.heic;*.webp\0",
             "lyr" if save => "Layered project (*.lyr)\0*.lyr\0",

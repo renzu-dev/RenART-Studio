@@ -1,5 +1,6 @@
 """Assemble RenART for GitHub Pages. Requires Python 3.11 or higher."""
 import argparse
+import gzip
 from base64 import b64encode
 from html.parser import HTMLParser
 import hashlib
@@ -20,8 +21,12 @@ EXES = {
     "RenART-Launcher.exe": "renart-launcher.exe",
     "Apps/Canvas/RenART-Canvas.exe": "renart-canvas.exe",
     "Apps/Photo/RenART-Photo.exe": "renart-photo.exe",
+    "Apps/Video/RenART-Video.exe": "renart-video.exe",
 }
-CAPTURES = {"Launcher": "launcher-1100.png", "Canvas": "renart-1366.png", "Photo": "photo-develop.png"}
+CAPTURES = {"Launcher": "launcher-1100.png", "Canvas": "renart-1366.png",
+            "Photo": "photo-develop.png", "Video": "video-edit.png"}
+GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "LICENSE", "INTERCHANGE.md")
+SAMPLE = ("Coastal-study.rvideo", "Opening.psd", "surf.jpg", "kingfisher.jpg")
 
 
 def sha(data):
@@ -30,8 +35,17 @@ def sha(data):
 
 def package(win):
     files = {path: (ROOT / "target/release" / exe).read_bytes() for path, exe in EXES.items()}
-    for name in ("START-HERE.md", "PHOTO.md", "LICENSE", "INTERCHANGE.md"):
+    for name in GUIDES:
         files[name] = (ROOT / name).read_bytes()
+    for name in ("surf.jpg", "kingfisher.jpg"):
+        files["Examples/" + name] = (ROOT / "canvas/assets" / name).read_bytes()
+    files["Examples/Opening.psd"] = gzip.decompress((ROOT / "docs/Opening.psd.gz").read_bytes())
+    files["Examples/Coastal-study.rvideo"] = (
+        b"RenART-Video-1\t3\n"
+        b"V1\t0\t0\t105\t100\tsurf.jpg\n"
+        b"V1\t0\t0\t75\t100\tkingfisher.jpg\n"
+        b"V2\t8\t0\t86\t100\tOpening.psd\n"
+    )
     files["SHA256SUMS.txt"] = "".join(f"{sha(data)}  {path}\n" for path, data in files.items()).encode()
     with ZipFile(win, "w", ZIP_DEFLATED) as z:
         for path, data in files.items():
@@ -69,7 +83,7 @@ class CheckPage(HTMLParser):
 
 def verify_windows(win):
     prefix = PREFIX + "-Windows-x64/"
-    required = set(EXES) | {"LICENSE", "START-HERE.md", "PHOTO.md", "INTERCHANGE.md"}
+    required = set(EXES) | set(GUIDES) | {"Examples/" + name for name in SAMPLE}
     with ZipFile(win) as z:
         expected = {prefix + path for path in required | {"SHA256SUMS.txt"}}
         if set(z.namelist()) != expected or len(z.namelist()) != len(expected):
@@ -148,7 +162,8 @@ def build(site, args):
                     "--output=" + str(src), "HEAD"], cwd=ROOT, check=True)
     with ZipFile(src) as z:
         required = ["Cargo.toml", "canvas/src/main.rs", "engine/src/lib.rs", "web/index.html",
-                    "LICENSE", ".github/workflows/check.yml", "tools/build_site.py"]
+                    "LICENSE", ".github/workflows/check.yml", "tools/build_site.py",
+                    "canvas/src/video.rs", "engine/src/timeline.rs", "VIDEO.md", "docs/Opening.psd.gz"]
         if z.testzip() or not all(PREFIX + "/" + name in z.namelist() for name in required):
             raise ValueError("Expected a committed source checkout")
     assets = site / "assets"

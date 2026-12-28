@@ -15,6 +15,8 @@ mod desktop;
 #[allow(dead_code)]
 mod draw;
 #[cfg(windows)]
+mod file_ui;
+#[cfg(windows)]
 #[path = "photo/files.rs"]
 mod files;
 #[cfg(windows)]

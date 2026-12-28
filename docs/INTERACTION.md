@@ -14,7 +14,9 @@ Reuse the Slide, Wheel, thumb and Preview components in canvas/src/controls.rs. 
 
 Keep authoritative settings separate from temporary preview pixels. Update the controls immediately, pass an immutable snapshot to the worker, and retain only the latest pending request. Consume completed previews on the UI thread. Invalidate outdated work before a new gesture, a source change, an undo, a cancellation or a final render. Always sample the release position, even when the last motion event was coalesced. Save one history entry for a real change. Ensure export and other pixel readers can obtain the exact result immediately.
 
-Both apps use a live preview up to 800 pixels on the long edge. Photo reuses the ungraded crop and caches thumbnails. Canvas reuses a scaled layer stack and a precomposited backdrop for the current drag. On release, Photo restores its working preview up to 1,800 pixels and Canvas restores the full document composite. The engine processes independent row bands on up to six CPU threads when the image is large enough. No external runtime is required.
+Video uses the same gesture handling for its audio and artwork sliders. Its preview worker requests a frame at the playhead and skips superseded requests. Playback streams reduced frames and 48 kHz stereo in bounded queues. Export uses the same cut list and media at the selected output dimensions.
+
+Canvas and Photo use a live preview up to 800 pixels on the long edge. Photo reuses the ungraded crop and caches thumbnails. Canvas reuses a scaled layer stack and a precomposited backdrop for the current drag. On release, Photo restores its working preview up to 1,800 pixels and Canvas restores the full document composite. The engine processes independent row bands on up to six CPU threads when the image is large enough. No external runtime is required.
 
 ## Reproducing the measurements
 

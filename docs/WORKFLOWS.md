@@ -11,13 +11,14 @@ Before starting each editor, verify the relevant workflow in public product docu
 - **Canvas** uses the layered thumbnail workflow. References include [ArtCraft PhotoCraft](https://getartcraft.com/apps/photocraft) and [Photoshop selection tools](https://helpx.adobe.com/photoshop/desktop/make-selections/get-started-selections/selection-tools-overview.html). See [contributing](../CONTRIBUTING.md).
 - **Photo** takes its startup flow, paths, shortcuts, native text fields and grading controls from Canvas. The [Lightroom Classic Develop guide](https://helpx.adobe.com/lightroom-classic/desktop/process-and-develop-photos/develop-module-tools.html) informed Library and Develop navigation, comparison and sync. [Capture One export recipes](https://support.captureone.com/hc/en-us/articles/360021057158-Export-Recipes) informed the choice of several outputs in one job. RenART uses six fixed recipes, an original referenced catalog and a single-photo comparison divider.
 
+- **Video** follows the [Premiere trim and split workflow](https://helpx.adobe.com/premiere/desktop/edit-projects/intro-to-editing/edit-video-in-premiere.html) and [DaVinci Resolve Edit](https://www.blackmagicdesign.com/products/davinciresolve/edit) for a media pool, program viewer, inspector and timeline. Compare a two-shot cut, timed overlay, shifted music, export and reopen. Use [OpenTimelineIO architecture](https://opentimelineio.readthedocs.io/en/latest/tutorials/architecture.html) for interchange.
+
 ## Planned studies
 
 The pairs below are starting points for future research. Each workflow ends in a testable deliverable.
 
 | App | Professional references to check | First test |
 | --- | --- | --- |
-| Video | Premiere Pro and DaVinci Resolve | Trim and reorder clips, align audio, add a PSD title and export a cut. |
 | Animation | After Effects and Toon Boom Harmony | Animate artwork with keyframes, preview timing and export an alpha sequence. |
 | Vector | Illustrator and Affinity Designer | Draw paths, combine shapes and exchange a scalable logo. |
 | Audio | REAPER and Audition | Record, trim, crossfade and mix down two tracks. |
