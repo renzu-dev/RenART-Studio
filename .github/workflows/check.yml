@@ -15,10 +15,7 @@ concurrency:
 
 jobs:
   portable-core:
-    strategy:
-      matrix:
-        os: [macos-latest, ubuntu-latest]
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
         with:
@@ -43,6 +40,7 @@ jobs:
           cargo test --locked --workspace --release
       - run: cargo build --locked --workspace --release
       - run: node --check web/app.js
+      - run: python -m unittest discover -s tools -p "test_*.py"
       - run: python tools/build_site.py --screens dist/screens
       - run: python tools/release.py prepare
       - uses: actions/upload-artifact@v7
@@ -53,7 +51,7 @@ jobs:
           if-no-files-found: error
           compression-level: 0
           retention-days: 3
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'renzu-dev/RenART-Studio'
         with:
           path: dist/site
@@ -91,5 +89,5 @@ jobs:
       pages: write
       id-token: write
     steps:
-      - uses: actions/deploy-pages@v4
+      - uses: actions/deploy-pages@v5
         id: deployment

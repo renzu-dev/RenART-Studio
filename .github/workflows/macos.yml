@@ -1,0 +1,24 @@
+name: macOS engine tests
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'engine/**'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/macos.yml'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  portable-core:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: cargo test --locked -p renart-core

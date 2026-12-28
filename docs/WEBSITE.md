@@ -1,6 +1,6 @@
 # Website and downloads
 
-The public site and its source and Windows packages come from the same commit. The workflow runs the portable engine tests on macOS and Linux, then requires those checks and the Windows build to pass before deployment. Pull requests only run checks. Use the Actions tab to diagnose any failed build.
+The public site and its source and Windows packages come from the same commit. Windows tests, the release build and the Linux engine tests must pass before deployment. A separate macOS workflow checks the portable engine on pull requests and relevant changes to main. Pull requests only run checks. Use the Actions tab to diagnose any failed build.
 
 ## Preview the current commit
 
