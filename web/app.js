@@ -44,6 +44,7 @@ one('#next').onclick = () => cycle(1);
 
 const tabs = all('[role="tab"]');
 function select(tab) {
+  if (tab.id !== 't-audio') one('#audio audio')?.pause();
   tabs.forEach(button => {
     const current = button === tab;
     button.setAttribute('aria-selected', String(current));

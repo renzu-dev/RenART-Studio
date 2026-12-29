@@ -86,7 +86,7 @@ impl App {
             s.label(rect(x, y - 48, 645, 88), "RenART Vector", FG, 62, 650, 0);
             s.label(
                 rect(x + 3, y + 54, 415, 30),
-                "Vector illustration     /     0.7.0",
+                "Vector illustration     /     0.8.0",
                 ACC,
                 19,
                 500,
@@ -107,7 +107,7 @@ impl App {
         s.label(rect(x + 48, y, 345, 37), "RenART Vector", FG, 23, 600, 0);
         s.label(
             rect(w - x - 210, y, 210, 37),
-            "Windows x64    /    0.7.0",
+            "Windows x64    /    0.8.0",
             DIM,
             14,
             400,
@@ -872,7 +872,7 @@ impl App {
             }
         }
     }
-    pub fn cursor(&self) -> usize {
+    pub fn cursor(&self, _x: i32, _y: i32) -> usize {
         match self.tool {
             Tool::Text => 32513,
             Tool::Pan => 32646,

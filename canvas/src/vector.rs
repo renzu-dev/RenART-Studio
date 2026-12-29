@@ -12,7 +12,11 @@ mod art;
 #[cfg(windows)]
 mod controls;
 #[cfg(windows)]
-#[path = "vector/desktop.rs"]
+const REPEAT_KEYS: bool = true;
+#[cfg(windows)]
+const EDITOR_NAME: &str = "RenART Vector";
+#[cfg(windows)]
+#[path = "editor_window.rs"]
 mod desktop;
 #[cfg(windows)]
 #[allow(dead_code)]

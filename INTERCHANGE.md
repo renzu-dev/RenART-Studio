@@ -1,4 +1,16 @@
-# File compatibility in RenART Suite 0.7.0
+# File compatibility in RenART Suite 0.8.0
+
+## Audio
+
+| Format | Read | Write | Scope |
+| --- | --- | --- | --- |
+| RAUDIO v1 | Yes | Yes | All original decoded audio used by clips, edit boundaries, fades, reverse, track controls, effects, tempo and master. Audio is embedded once per source. |
+| WAV | Yes | Yes | Mono and stereo PCM 8, 16, 24 or 32-bit and float32 input at 8 to 192 kHz. Linear rate conversion. Output is 48 kHz stereo PCM16. |
+| FLAC and MP3 | FFmpeg | FFmpeg | MP3 output uses libmp3lame at 256 kbps. FLAC preserves the mixed PCM16 samples. |
+| M4A, AAC, OGG, Opus, AIFF, MP4, MOV, WebM | FFmpeg | No | Decode the first audio stream only. Codec availability depends on the local build. |
+| REAPER RPP and Audacity LOF | No | Basic | Full track stems create a new folder. Each nonempty channel is rendered to a separate WAV from time zero. The exchange files reference these siblings. No individual clip edits, automation or plug-ins. Verify in the destination app. |
+
+The audio engine mixes at 48 kHz with floating-point processing and stores stereo 16-bit source audio. It accepts up to 24 tracks, 512 clips and 30 minutes of source audio. Only the editable session retains clip boundaries and live effect settings. AAF, AUP3 and SESX are outside this preview.
 
 ## Vector
 

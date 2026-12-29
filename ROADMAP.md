@@ -1,6 +1,6 @@
 # RenART Suite roadmap
 
-Canvas, Photo, Video, Animation and Vector ship as separate Windows executables with the same Rust engine. Audio is next in the planned sequence. The [workflow references](docs/WORKFLOWS.md) describe how to build each new app consistently. Check the [interchange guide](INTERCHANGE.md) for current support.
+Canvas, Photo, Video, Animation, Vector and Audio ship as separate Windows executables with the same Rust engine. 3D is next in the planned sequence. The [workflow references](docs/WORKFLOWS.md) describe how to build each new app consistently. Check the [interchange guide](INTERCHANGE.md) for current support.
 
 | Application | First usable workflow | Format targets |
 | --- | --- | --- |
@@ -9,7 +9,7 @@ Canvas, Photo, Video, Animation and Vector ship as separate Windows executables 
 | Video | Available. Cut clips, align audio, place a rendered PSD or LYR title and export MP4. Next add relinking, more frame rates, transitions and multiple overlay tracks. | RVIDEO, CMX 3600 picture cuts and OpenTimelineIO picture export. Expand OTIO to import, test with other editors and explore Final Cut Pro XML. |
 | Animation | Available. Animate layers on the stage, retime keys, compare poses and render transparent loops. Next explore independent property keys, curve editing and drawing exposures. | RANIM projects, layered LYR and PSD input, animated Lottie export, APNG, PNG sequences, MP4 and PSD or OpenRaster snapshots. |
 | Vector | Available. Draw paths, combine objects, outline lettering, position layered artwork and export a scalable illustration. Next explore live text, nested groups and broader SVG paint support. | SVG read and write, vector PDF export, transparent PNG and raster-layer PSD or LYR exchange. |
-| Audio | Record, edit and mix tracks. | WAV, FLAC, AAF exchange and a local session file. |
+| Audio | Available. Record a take, trim and mix tracks or export a passage. Next explore simultaneous playback during recording, device selection and longer sessions. | RAUDIO sessions, native PCM WAV, optional FFmpeg for FLAC and MP3, rendered stems with basic RPP and LOF export. Evaluate AAF exchange. |
 | 3D | Model, light and render a scene. | glTF, GLB, OBJ and layered image textures. |
 | Layout | Arrange multipage publications. | IDML exchange, PDF and placed PSD artwork. |
 

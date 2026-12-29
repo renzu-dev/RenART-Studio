@@ -1,5 +1,6 @@
 #![forbid(unsafe_code)]
 //! A small desktop-independent layer stack. Pixels are straight-alpha 0xAARRGGBB.
+pub mod audio;
 pub mod color;
 pub mod develop;
 pub mod exchange;

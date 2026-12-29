@@ -103,7 +103,7 @@ impl App {
             s.label(rect(x, y - 48, 645, 88), "RenART Animation", FG, 62, 650, 0);
             s.label(
                 rect(x + 3, y + 54, 415, 30),
-                "Motion design     /     0.7.0",
+                "Motion design     /     0.8.0",
                 ACC,
                 19,
                 500,
@@ -124,7 +124,7 @@ impl App {
         s.label(rect(x + 48, y, 345, 37), "RenART Animation", FG, 23, 600, 0);
         s.label(
             rect(w - x - 210, y, 210, 37),
-            "Windows x64    /    0.7.0",
+            "Windows x64    /    0.8.0",
             DIM,
             14,
             400,

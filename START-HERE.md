@@ -1,12 +1,16 @@
-# RenART Suite 0.7.0
+# RenART Suite 0.8.0
 
-Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation** or **Vector**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The three additional cards describe planned tools.
+Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector** or **Audio**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The two additional cards describe planned tools.
 
 ## Smooth adjustments
 
 Drag the handle to adjust or click the track to jump. Hold Shift while dragging for one-tenth speed, even after starting a drag. Press Esc to restore the starting value. A completed drag makes one undo step. Double-click to reset a tone slider to zero or opacity and mask density to 100%. Hold Ctrl and turn the wheel over the track for individual steps.
 
 During a drag, Canvas and Photo use a smaller live image and skip superseded requests. Detail returns automatically after release. Exports always render from the source and current settings.
+
+## Audio
+
+Choose **Open example** to hear After Hours. Press **Space** to play or pause. Select a clip and press **S** to split. Drag on the ruler to select a range. **Ctrl+S** saves all source audio in one RAUDIO session and **Ctrl+E** opens export options. Press **R** to confirm recording on the selected track. Playback pauses while recording. The direct shortcut is **Apps/Audio/RenART-Audio.exe**. See the [Audio guide](AUDIO.md).
 
 ## Vector
 

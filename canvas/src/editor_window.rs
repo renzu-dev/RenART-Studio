@@ -36,7 +36,7 @@ unsafe extern "system" fn proc(hwnd: H, msg: u32, wp: usize, lp: H) -> H {
 fn window() -> Result<H> {
     unsafe {
         let instance = GetModuleHandleW(null());
-        let name = wide("RenARTVector01");
+        let name = wide(format!("{}01", crate::EDITOR_NAME.replace(' ', "")));
         let class = Class {
             style: 11,
             proc,
@@ -59,7 +59,7 @@ fn window() -> Result<H> {
         let hwnd = CreateWindowExW(
             0,
             name.as_ptr(),
-            wide("RenART Vector").as_ptr(),
+            wide(crate::EDITOR_NAME).as_ptr(),
             style,
             (sw - w) / 2,
             ((sh - h) / 2 - 20).max(0),
@@ -271,7 +271,7 @@ pub fn run() -> Result<()> {
                         0,
                         match hit {
                             Some(A::Slider(_)) => 32644,
-                            Some(A::Stage) => app.cursor(),
+                            Some(A::Stage) => app.cursor(x, y),
                             Some(_) => 32649,
                             None => 32512,
                         } as P,
@@ -309,7 +309,14 @@ pub fn run() -> Result<()> {
                         None
                     }
                 }
-                0x100 if !app.dragging() => app.shortcut(m.wp, key(17), key(16)),
+                0x100
+                    if !app.dragging()
+                        && (m.lp & (1 << 30) == 0
+                            || matches!(m.wp, 37..=40)
+                            || crate::REPEAT_KEYS) =>
+                {
+                    app.shortcut(m.wp, key(17), key(16))
+                }
                 _ => {
                     TranslateMessage(&m);
                     DispatchMessageW(&m);
@@ -317,6 +324,7 @@ pub fn run() -> Result<()> {
                 }
             };
             if let Some(a) = action {
+                let (x, y) = if m.msg == 0x100 { (64, 44) } else { (x, y) };
                 if let Err(e) = app.action(a, x, y, m.msg == 0x203) {
                     message(h, &e, 0x30);
                 }

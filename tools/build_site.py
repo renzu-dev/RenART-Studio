@@ -24,11 +24,13 @@ EXES = {
     "Apps/Video/RenART-Video.exe": "renart-video.exe",
     "Apps/Animation/RenART-Animation.exe": "renart-animation.exe",
     "Apps/Vector/RenART-Vector.exe": "renart-vector.exe",
+    "Apps/Audio/RenART-Audio.exe": "renart-audio.exe",
 }
 CAPTURES = {"Launcher": "launcher-1100.png", "Canvas": "renart-1366.png",
             "Photo": "photo-develop.png", "Video": "video-edit.png",
-            "Animation": "animation-edit.png", "Vector": "vector-edit.png"}
-GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "VECTOR.md", "LICENSE", "INTERCHANGE.md")
+            "Animation": "animation-edit.png", "Vector": "vector-edit.png",
+            "Audio": "audio-edit.png"}
+GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "VECTOR.md", "AUDIO.md", "LICENSE", "INTERCHANGE.md")
 SAMPLE = ("Coastal-study.rvideo", "Opening.psd", "surf.jpg", "kingfisher.jpg")
 
 
@@ -113,6 +115,10 @@ def embed(site, page):
         return f"data:image/{kind};base64," + b64encode(image.read_bytes()).decode()
 
     page = re.sub(r"assets/[\w-]+\.(jpg|png)", data_uri, page)
+    audio = site / "assets/after-hours.wav"
+    if audio.is_file():
+        player = "data:audio/wav;base64," + b64encode(audio.read_bytes()).decode()
+        page = page.replace("assets/after-hours.wav", player)
     for name in ("windows.zip", "source.zip"):
         data = b64encode((site / "downloads" / name).read_bytes()).decode()
         page = page.replace(f'href="downloads/{name}"', f'href="#get" data-zip="{name}"')
@@ -142,6 +148,11 @@ def render(site, offline=False):
             f'<div class="updates"><a href="{REPO}/releases/latest">Latest release ↗</a>'
             f'<a href="{REPO}/blob/main/CHANGELOG.md">Changelog ↗</a></div>'
         ),
+        "AUDIO_PLAYER": (
+            '<p class="tip">Listen to <strong>After Hours</strong>, the built-in five-track session.</p>'
+            '<audio aria-label="After Hours mix" controls preload="none" src="assets/after-hours.wav"></audio>'
+            if (site / "assets/after-hours.wav").is_file() else ""
+        ),
         "SOURCE_ATTR": f'download="{source_name}"' if offline else "",
     }
     page = (ROOT / "web/index.html").read_text("utf8")
@@ -168,7 +179,8 @@ def build(site, args):
                     "LICENSE", ".github/workflows/check.yml", "tools/build_site.py",
                     "canvas/src/video.rs", "engine/src/timeline.rs", "VIDEO.md", "docs/Opening.psd.gz",
                     "canvas/src/animation.rs", "engine/src/motion.rs", "ANIMATION.md",
-                    "canvas/src/vector.rs", "engine/src/vector.rs", "VECTOR.md"]
+                    "canvas/src/vector.rs", "engine/src/vector.rs", "VECTOR.md",
+                    "canvas/src/audio.rs", "engine/src/audio.rs", "AUDIO.md"]
         if z.testzip() or not all(PREFIX + "/" + name in z.namelist() for name in required):
             raise ValueError("Expected a committed source checkout")
     assets = site / "assets"
@@ -179,6 +191,8 @@ def build(site, args):
         shutil.copyfile(ROOT / f"icons/{name}.png", assets / f"{name}.png")
     for name in ("kingfisher.jpg", "surf.jpg"):
         shutil.copyfile(ROOT / "canvas/assets" / name, assets / name)
+    if args.screens:
+        shutil.copyfile(args.screens / "After-Hours.wav", assets / "after-hours.wav")
     for name, file in CAPTURES.items():
         image = args.screens / file if args.screens else ROOT / "docs" / (name + ".png")
         shutil.copyfile(image, assets / (name + "-screen.png"))

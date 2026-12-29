@@ -1,16 +1,16 @@
 # RenART Suite
 
-**Five free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation and draw scalable artwork in Vector. All five run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
+**Six free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector and mix sound in Audio. All six run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
 
 [**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
 
-![RenART Launcher showing five available editors and planned suite](docs/Launcher.png)
+![RenART Launcher showing six available editors and planned suite](docs/Launcher.png)
 
 ## Getting started
 
 1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for both ZIP archives.
 2. Extract the **entire ZIP**. Keep the Apps folder beside **RenART-Launcher.exe**.
-3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation** or **Vector**. Each also has a direct shortcut target in the Apps folder.
+3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation**, **Vector** or **Audio**. Each also has a direct shortcut target in the Apps folder.
 4. For **Video**, install FFmpeg and FFprobe separately. See the [setup guide](VIDEO.md#set-up-once).
 
 [Quick start](START-HERE.md) · [File compatibility](INTERCHANGE.md) · [Roadmap](ROADMAP.md)
@@ -65,6 +65,16 @@ Save **SVG** to keep the paths editable. Export a vector PDF, transparent PNG, o
 
 [Vector guide](VECTOR.md) · [SVG and PDF compatibility](INTERCHANGE.md#vector)
 
+## Audio
+
+![RenART Audio with After Hours open, five tracks, electric keys and channel effects](docs/Audio.png)
+
+Open **After Hours** from Audio’s home screen and press **Space**. Click **S** on a track to hear it alone. Drag on the ruler and press **L** to loop a passage. Select a clip and press **S** on the keyboard to split it. To record a voiceover, select a new track, press **R** and confirm. **Ctrl+S** saves a self-contained RAUDIO session.
+
+Mix with gain, pan, EQ, compression and echo. **Ctrl+E** exports stereo WAV, optional MP3 or FLAC, or a folder of aligned WAV tracks with REAPER and Audacity exchange files.
+
+[Audio guide](AUDIO.md) · [Listen to After Hours](https://renzu-dev.github.io/RenART-Studio/#audio) · [Audio compatibility](INTERCHANGE.md#audio)
+
 ## Shared controls
 
 | Gesture | Result |
@@ -84,15 +94,16 @@ During a drag Canvas and Photo show a smaller live preview and skip outdated req
 - Video needs a local FFmpeg build with FFprobe, libx264 and AAC. This first version supports 30 fps, up to 40 picture cuts, one artwork overlay and one soundtrack in addition to clip audio.
 - Animation bakes text and masks into each layer. Only MP4 needs FFmpeg with libx264. Lottie is export only.
 - Vector supports a subset of SVG. Text becomes editable outlines. Placed PSD and LYR layers retain pixels. PDF is export only.
+- Audio supports 24 tracks and 30 minutes of source audio per session at 48 kHz, 16-bit stereo. Recording pauses playback. WAV works on its own. Compressed formats require FFmpeg.
 - Save often. There is no automatic crash recovery. Keep a backup before trying the preview on important work.
 
 ## What's next
 
-Audio is next on the [roadmap](ROADMAP.md), followed by 3D and Layout. Their launcher cards show previews.
+3D is next on the [roadmap](ROADMAP.md), followed by Layout. Their launcher cards show previews.
 
 ## Build and contribute
 
-Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all six binaries together.
+Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all seven binaries together.
 
 ~~~powershell
 cargo fmt --all -- --check

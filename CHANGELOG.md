@@ -2,6 +2,17 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.8.0 — 2026-12-29
+
+**RenART Audio** joins the suite as the sixth Windows editor. Open **Audio → Open example** and press **Space** to hear After Hours, an original five-track session.
+
+- Record from the default Windows microphone, import media, trim and split clips, reverse takes and crossfade overlapping ends. Playback pauses during recording.
+- Mix up to 24 tracks with pan, gain, mute, solo, live meters, EQ, compression and echo. Drag along the ruler to loop or export a passage.
+- Save editable RAUDIO sessions with embedded audio. Export stereo WAV for Video or separate WAV tracks with basic REAPER RPP and Audacity LOF arrangements. MP3 and FLAC require FFmpeg.
+- The launcher opens Audio directly or with an existing project. The Audio guide covers shortcuts, file compatibility and limits.
+
+**Upgrade** — Extract the entire unsigned Windows x64 preview into a fresh folder. Keep Apps next to RenART-Launcher.exe. Existing suite projects need no conversion. Save a new session after recording to keep your takes.
+
 ## 0.7.0 — 2026-12-29
 
 **RenART Vector** is the fifth editor in the Windows suite. Start with a blank page or explore the 25-object **Ascent** mountain illustration.

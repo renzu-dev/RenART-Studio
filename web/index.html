@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="Free, open-source Windows apps for layered graphic design, photography, video editing, animation and vector illustration. Explore all five editors, download the suite and see what's next.">
+  <meta name="description" content="Free, open-source Windows apps for layered graphic design, photography, video editing, animation, vector illustration and audio mixing. Explore all six editors, download the suite and see what's next.">
   <title>RenART Suite — Open-source creative tools for Windows</title>
   <link rel="icon" href="assets/RenART.png">
   <link rel="stylesheet" href="style.css">
@@ -43,7 +43,7 @@
     <div class="wrap lead">
       <div class="eyebrow release"><i></i> RenART Suite <span>v@@VERSION@@</span></div>
       <h1 id="headline">Creative tools.<br><em>Yours to own.</em></h1>
-      <p>Design graphics, develop photos, cut video, animate layers and draw vector art with five free, open-source Windows apps built in Rust.</p>
+      <p>Design graphics, develop photos, cut video, animate layers, draw vector art and mix audio with six free, open-source Windows apps built in Rust.</p>
       <div class="cta">
         <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
         <a class="btn outline" href="#apps">Explore apps<svg class="down"><use href="#right"/></svg></a>
@@ -65,6 +65,7 @@
         <button id="t-video" role="tab" aria-selected="false" aria-controls="video" tabindex="-1"><img src="assets/Video.png" alt="">Video</button>
         <button id="t-animation" role="tab" aria-selected="false" aria-controls="animation" tabindex="-1"><img src="assets/Animation.png" alt="">Animation</button>
         <button id="t-vector" role="tab" aria-selected="false" aria-controls="vector" tabindex="-1"><img src="assets/Vector.png" alt="">Vector</button>
+        <button id="t-audio" role="tab" aria-selected="false" aria-controls="audio" tabindex="-1"><img src="assets/Audio.png" alt="">Audio</button>
         <button id="t-launcher" role="tab" aria-selected="false" aria-controls="launcher" tabindex="-1"><img src="assets/RenART.png" alt="">Launcher</button>
       </div>
     </div>
@@ -118,15 +119,26 @@
         <p class="tip">Press <kbd>A</kbd> and double-click a curve to insert a point without changing its shape.</p>
       </div>
     </article>
+    <article role="tabpanel" class="showcase" id="audio" aria-labelledby="t-audio" hidden>
+      <button class="shot" aria-label="Enlarge Audio screenshot"><img src="assets/Audio-screen.png" alt="After Hours in RenART Audio with five color-coded waveforms and the electric keys channel selected"><svg><use href="#expand"/></svg></button>
+      <div class="copy"><h3><img src="assets/Audio.png" alt="">RenART Audio</h3>
+        <p>Record a voiceover, cut a podcast or build a soundtrack for Video. Save the session with every take inside.</p>
+        <ul><li>Trim clips, split at the playhead and crossfade overlapping takes.</li>
+        <li>Balance up to 24 tracks with live meters, EQ, compression and echo.</li>
+        <li>Drag across the ruler to loop or export a passage. Send a stereo WAV to Video or export separate track stems.</li></ul>
+        @@AUDIO_PLAYER@@
+      </div>
+    </article>
     <article role="tabpanel" class="showcase" id="launcher" aria-labelledby="t-launcher" hidden>
-      <button class="shot" aria-label="Enlarge Launcher screenshot"><img src="assets/Launcher-screen.png" alt="RenART Launcher showing five available editors and three planned applications"><svg><use href="#expand"/></svg></button>
+      <button class="shot" aria-label="Enlarge Launcher screenshot"><img src="assets/Launcher-screen.png" alt="RenART Launcher showing six available editors and two planned applications"><svg><use href="#expand"/></svg></button>
       <div class="copy"><h3><img src="assets/RenART.png" alt="">RenART Launcher</h3>
         <p>Open the suite in one place. Choose an editor or jump straight into an existing file.</p>
         <ul><li>Start Canvas with a preset or custom dimensions.</li>
         <li>Import a shoot or resume a saved catalog in Photo.</li>
         <li>Start a cut in Video or resume an existing timeline.</li>
         <li>Open Animation to keyframe artwork or continue a RANIM project.</li>
-        <li>Start an illustration or open compatible SVG files in Vector.</li></ul>
+        <li>Start an illustration or open compatible SVG files in Vector.</li>
+        <li>Record a take or open an Audio session.</li></ul>
         <p class="tip">Use the arrow keys to choose an app and <kbd>Enter</kbd> to open it.</p>
       </div>
     </article>
@@ -134,9 +146,8 @@
   <section class="band" id="roadmap" aria-labelledby="road-title">
     <div class="wrap block">
       <div class="eyebrow">Roadmap</div><h2 id="road-title">What’s next</h2>
-      <p class="intro">Audio is next. Each of the three planned apps will use the suite’s Rust engine and shared controls.</p>
+      <p class="intro">3D is next. Both planned apps will use the suite’s Rust engine and shared controls.</p>
       <ul class="future">
-        <li><img src="assets/Audio.png" alt=""><h3>Audio</h3>Record, edit and mix multiple tracks.</li>
         <li><img src="assets/3D.png" alt=""><h3>3D</h3>Model, light and render scenes.</li>
         <li><img src="assets/Layout.png" alt=""><h3>Layout</h3>Arrange type and images across pages.</li>
       </ul>
@@ -146,10 +157,11 @@
     <div><div class="eyebrow">FAQ</div><h2 id="faq-title">Good to know</h2></div>
     <div>
       <details open><summary>Can I use RenART for commercial work?</summary><p>Yes. The suite is free to use, including for paid projects. The MIT license also allows you to modify and distribute the software. Keep the included copyright and license notice with copies or substantial portions of it.</p></details>
-      <details><summary>Do I need an account or a connection?</summary><p>All five editors run locally without a sign-in. Canvas and Animation embed artwork in their LYR and RANIM projects. Vector saves editable SVGs with embedded images. Photo catalogs and Video projects reference your original media. Keep those files together. Save often while working in this preview.</p></details>
+      <details><summary>Do I need an account or a connection?</summary><p>All six editors run locally without a sign-in. Canvas and Animation embed artwork in their LYR and RANIM projects. Vector embeds images in SVG. Audio embeds source recordings in RAUDIO sessions. Photo catalogs and Video projects reference your original media. Keep those files together. Save often while working in this preview.</p></details>
       <details><summary>Can I open Photoshop files?</summary><p>Canvas can read and write layered 8-bit RGB PSD files with basic pixel masks. Complex effects and groups may look different, and text comes through as pixels. Keep your editable LYR master. Photo reads rendered artwork and writes a single-layer PSD. Video reads PSD artwork as a single image for a still or a timed title. Animation keeps supported layers on separate tracks and bakes masks and text into pixels. Vector places supported layers as separate images.</p></details>
       <details><summary>What do I need for Video?</summary><p>Install a full Windows FFmpeg build with FFprobe, libx264 and AAC. Put ffmpeg.exe and ffprobe.exe on PATH or beside RenART-Video.exe in Apps/Video, then restart the launcher. The ZIP includes VIDEO.md with setup instructions. This first release supports 40 picture clips, one graphic overlay and one soundtrack in addition to the clip audio.</p></details>
       <details><summary>Can I export a transparent animation?</summary><p>Choose Animated PNG or a PNG sequence in Animation. Both preserve transparency without extra software. For a silent MP4 with a black background, install FFmpeg with libx264 on PATH or next to RenART-Animation.exe.</p></details>
+      <details><summary>Does Audio need FFmpeg?</summary><p>Recording, playback, WAV import and export, sessions and track stems work without FFmpeg. For MP3, FLAC and other compressed files, put ffmpeg.exe on PATH or beside RenART-Audio.exe. The recorder uses your default Windows microphone and asks before each take. Playback pauses while recording.</p></details>
       <details><summary>Can I edit an existing SVG?</summary><p>Vector supports common paths, shapes, simple transforms, groups and embedded PNGs. Outline text and expand complex effects in the source editor first. Check how the file looks before saving a new copy. PDF is an export format.</p></details>
       <details><summary>Does Photo support RAW files?</summary><p>Some camera formats open through installed Windows codecs, sometimes as rendered previews. Photo currently works in 8-bit RGB. For predictable input, use an RGB TIFF, JPEG or PNG.</p></details>
       <details><summary>How do I move from Photo to Canvas?</summary><p>After developing a shot, choose <strong>Open in Canvas</strong> in Photo. Choose a folder for the rendered PNG, then add your type and graphics in Canvas. Save a new LYR project to keep those layers editable.</p></details>

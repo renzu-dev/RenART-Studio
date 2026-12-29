@@ -10,12 +10,23 @@ cargo build --workspace --release --locked
 .\target\release\renart-launcher.exe
 ~~~
 
-Build all six binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
+Build all seven binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
 
 ~~~powershell
 .\target\release\renart-canvas.exe --render .\cover.lyr .\cover.psd
 .\target\release\renart-canvas.exe --render .\cover.psd .\cover.png
 ~~~
+
+Audio renders a session or converts a local audio file to a new output path. The built-in example works without external codecs. Use a new directory ending in .stems for a stem export.
+
+~~~powershell
+.\target\release\renart-audio.exe --render --example After-Hours.raudio
+.\target\release\renart-audio.exe --render After-Hours.raudio mix.wav
+.\target\release\renart-audio.exe --render After-Hours.raudio project.stems
+cargo test --release --locked --bin renart-audio silent_playback -- --ignored
+~~~
+
+The last command uses the default output device for a silent playback test. No automated test opens a microphone. The workspace tests simulate bounded input and exercise clip editing, the example, save and export. Run tools/test_audio.py through unittest discovery with the other format checks.
 
 Vector can render an SVG from the command line. The output path must be new. Choose .svg, .pdf, .png, .psd or .lyr. Use the same capture workflow as Animation to exercise the independent vector export checks.
 
@@ -58,7 +69,10 @@ On macOS or Linux, use **cargo test --locked -p renart-core** to exercise the pl
 | canvas/src/animation.rs and canvas/src/animation/ | Animation editor, sample, preview and output jobs |
 | engine/src/vector.rs and engine/src/vector/ | Cubic paths, selection geometry, Boolean operations, SVG exchange and PDF export |
 | canvas/src/vector.rs and canvas/src/vector/ | Vector workspace, input tools, type outlines, GDI+ renderer and sample art |
-| canvas/src/file_ui.rs | Shared Photo, Video, Animation and Vector file dialogs, recent files and text I/O |
+| engine/src/audio.rs and engine/src/audio/ | Immutable takes, editing, waveform peaks, effects, session codec and WAV |
+| canvas/src/audio.rs and canvas/src/audio/ | Multitrack workspace, playback, capture and file exchange |
+| canvas/src/editor_window.rs | Shared Vector and Audio event loop, keyboard handling and inline fields |
+| canvas/src/file_ui.rs | Shared Photo, Video, Animation, Vector and Audio file dialogs, recent files and text I/O |
 | canvas/src/launcher.rs | Native application selector and desktop process launch |
 | canvas/src/icons.rs, dock.rs and inspector.rs | Toolbar, dock, color and mask interaction |
 | canvas/src/desktop.rs and win.rs | Message loop, platform bindings and native controls |

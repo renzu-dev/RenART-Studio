@@ -38,6 +38,12 @@ fn main() {
         rel,
     );
     emit(
+        "renart-audio",
+        include_bytes!("../icons/Audio.ico"),
+        machine,
+        rel,
+    );
+    emit(
         "renart-vector",
         include_bytes!("../icons/Vector.ico"),
         machine,
