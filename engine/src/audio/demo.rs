@@ -86,7 +86,7 @@ fn voice(lane: usize, beat: usize, t: f32, noise: f32) -> f32 {
                 3 => c[3] + 12,
                 6 => c[2] + 12,
                 10 => c[3] + 12,
-                _ => c[4] + if bar % 2 == 0 { 0 } else { 12 },
+                _ => c[4] + if bar.is_multiple_of(2) { 0 } else { 12 },
             };
             let f = note(pitch);
             (sine(f, z) + 0.27 * sine(2.001 * f, z)) * (z * 95.).min(1.) * (-11. * z).exp() * 0.29

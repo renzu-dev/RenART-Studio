@@ -639,7 +639,7 @@ impl App {
                 rect(head, y, stage.w(), self.lane - 1),
                 if selected {
                     0x232931
-                } else if row % 2 == 0 {
+                } else if row.is_multiple_of(2) {
                     0x1b1f25
                 } else {
                     0x191d22
@@ -717,7 +717,7 @@ impl App {
         for n in self.view.div_ceil(step)..=(self.view + self.span) / step {
             let frame = n * step;
             let x = self.px(frame);
-            let major = n % skip == 0;
+            let major = n.is_multiple_of(skip);
             if x >= stage.r {
                 continue;
             }
