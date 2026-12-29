@@ -13,13 +13,14 @@ Before starting each editor, verify the relevant workflow in public product docu
 
 - **Video** follows the [Premiere trim and split workflow](https://helpx.adobe.com/premiere/desktop/edit-projects/intro-to-editing/edit-video-in-premiere.html) and [DaVinci Resolve Edit](https://www.blackmagicdesign.com/products/davinciresolve/edit) for a media pool, program viewer, inspector and timeline. Compare a two-shot cut, timed overlay, shifted music, export and reopen. Use [OpenTimelineIO architecture](https://opentimelineio.readthedocs.io/en/latest/tutorials/architecture.html) for interchange.
 
+- **Animation** uses [After Effects keyframe interpolation](https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/keyframe-interpolation.html) and [Harmony onion skin](https://docs.toonboom.com/help/harmony-24/essentials/paperless-animation/enable-onion-skin.html) as references. Test transform keys, holds, in-betweens, retiming and neighboring poses. Compare the PNG sequence with decoded animation frames and the [Lottie keyframe specification](https://lottie.github.io/lottie-spec/latest/specs/properties/).
+
 ## Planned studies
 
 The pairs below are starting points for future research. Each workflow ends in a testable deliverable.
 
 | App | Professional references to check | First test |
 | --- | --- | --- |
-| Animation | After Effects and Toon Boom Harmony | Animate artwork with keyframes, preview timing and export an alpha sequence. |
 | Vector | Illustrator and Affinity Designer | Draw paths, combine shapes and exchange a scalable logo. |
 | Audio | REAPER and Audition | Record, trim, crossfade and mix down two tracks. |
 | 3D | Blender and Maya | Edit a mesh, assign a material and export an asset. |

@@ -12,14 +12,14 @@ fn xml(s: &str) -> String {
         .replace('>', "&gt;")
         .replace('"', "&quot;")
 }
-fn json(s: &str) -> String {
+pub(crate) fn json(s: &str) -> String {
     s.chars()
         .filter(|c| !c.is_control())
         .collect::<String>()
         .replace('\\', "\\\\")
         .replace('"', "\\\"")
 }
-fn data(w: &mut impl Write, png: &[u8]) -> Result<()> {
+pub(crate) fn data(w: &mut impl Write, png: &[u8]) -> Result<()> {
     const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     w.write_all(b"data:image/png;base64,")?;
     let mut buf = [0; 4096];

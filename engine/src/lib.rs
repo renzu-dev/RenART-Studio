@@ -5,6 +5,7 @@ pub mod develop;
 pub mod exchange;
 mod inflate;
 mod mask;
+pub mod motion;
 pub mod project;
 pub mod psd;
 mod rows;

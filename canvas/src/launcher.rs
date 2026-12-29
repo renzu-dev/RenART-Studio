@@ -13,6 +13,9 @@ mod draw;
 #[allow(dead_code)]
 mod io;
 #[cfg(windows)]
+#[path = "animation/art.rs"]
+mod orbit;
+#[cfg(windows)]
 mod win;
 #[cfg(windows)]
 fn main() {
@@ -83,7 +86,7 @@ mod app {
             "Motion design",
             "Animate layered artwork with timing and keyframes.",
             0xffaf41,
-            None
+            Some("RenART-Animation.exe")
         ),
         app!(
             "Vector",
@@ -158,6 +161,7 @@ mod app {
         art: Image,
         surf: Image,
         shutter: Image,
+        orbit: Image,
     }
     fn icon(s: &Surface, img: &Image, x: i32, y: i32, size: i32) {
         s.shade(rect(x, y, size, size), |u, v, bg| {
@@ -193,6 +197,7 @@ mod app {
                     .collect::<Result<_>>()?,
                 art: io::splash()?,
                 shutter: crate::art::shutter()?,
+                orbit: crate::orbit::eclipse()?,
                 surf: io::memory_image(include_bytes!("../assets/surf.jpg"))?,
             })
         }
@@ -218,8 +223,10 @@ mod app {
                     }
                 }
                 Action::File => {
-                    let index = if self.selected <= 2 { self.selected } else { 0 };
-                    if let Some(path) = io::choose(h, false, ["lyr", "photo", "video"][index]) {
+                    let index = if self.selected <= 3 { self.selected } else { 0 };
+                    if let Some(path) =
+                        io::choose(h, false, ["lyr", "photo", "video", "ranim"][index])
+                    {
                         open(index, Some(&path))?
                     }
                 }
@@ -228,6 +235,8 @@ mod app {
         }
         fn button(&mut self, s: &Surface, r: R, a: Action, title: &str, primary: bool) {
             let c = match (primary, self.over == Some(a)) {
+                (true, true) if self.selected == 3 => 0xbc6324,
+                (true, false) if self.selected == 3 => 0x9d4e15,
                 (true, true) if self.selected == 2 => 0x9653ed,
                 (true, false) if self.selected == 2 => 0x7738cc,
                 (true, true) if self.selected == 1 => 0x128878,
@@ -258,7 +267,7 @@ mod app {
             s.label(rect(x + 49, 0, 180, header), "RenART Suite", FG, 20, 600, 0);
             s.label(
                 rect(x + width - 240, 0, 240, header),
-                "Windows x64      /      0.5.0",
+                "Windows x64      /      0.6.0",
                 SUB,
                 13,
                 450,
@@ -270,9 +279,11 @@ mod app {
             let a = &APPS[self.selected];
             let c = a.accent;
             s.rounded(hero, 0x0a0d12, 0x343a43, 24);
-            if self.selected <= 2 {
+            if self.selected <= 3 {
                 let art = if self.selected == 0 {
                     &self.art
+                } else if self.selected == 3 {
+                    &self.orbit
                 } else if self.selected == 2 {
                     &self.shutter
                 } else {
@@ -357,7 +368,9 @@ mod app {
                 rect(left, by, 149, 39),
                 Action::Start,
                 if launch {
-                    if self.selected == 2 {
+                    if self.selected == 3 {
+                        "Launch Animation"
+                    } else if self.selected == 2 {
                         "Launch Video"
                     } else if self.selected == 1 {
                         "Launch Photo"
@@ -390,7 +403,7 @@ mod app {
             );
             s.label(
                 rect(x + width - 235, hero.b, 235, heading),
-                "3 available     /     5 planned",
+                "4 available     /     4 planned",
                 SUB,
                 13,
                 450,
@@ -620,6 +633,7 @@ mod app {
                 (820, 570, 0),
                 (1080, 755, 1),
                 (1090, 775, 2),
+                (1110, 775, 3),
                 (1000, 705, 5),
             ] {
                 let mut s = Surface::new(w, h)?;
@@ -641,7 +655,8 @@ mod app {
             home.activate(0, Action::Start)?;
             assert_eq!(home.selected, 0);
             assert_eq!(APPS[2].binary, Some("RenART-Video.exe"));
-            for i in 3..8 {
+            assert_eq!(APPS[3].binary, Some("RenART-Animation.exe"));
+            for i in 4..8 {
                 assert!(resolve(Path::new("."), i).is_none())
             }
             Ok(())

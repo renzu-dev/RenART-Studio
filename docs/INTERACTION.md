@@ -36,3 +36,7 @@ Each timing case moves a slider through 24 positions in a 1440 × 900 workspace.
 These are individual release-build runs on a Windows host reporting 28 logical processors. Results vary with hardware, window size and content. Photo reached a peak working set of about 37 MiB in a separate hidden-window check with one photo and 300 queued mouse movements. That check covers catalog persistence and source integrity. Large shoots and more complex layers can use substantially more memory.
 
 For release checks, include a rapid reversal, loss of capture, an unchanged drag, the two extrema, entry into fine mode mid-gesture, an immediate undo, switching photos while rendering and a saved output compared to a fresh render. Keep the control responsive when the preview cannot keep up.
+
+Animation uses the same slider gestures on all five transform values. A drag begins from the selected pose. Cancel restores the original track, including whether a key existed. One completed drag takes one undo step. Keys stop one frame before their neighbors. The rotation handle tracks full turns across the ±180° boundary and snaps to 15° with Shift.
+
+The preview worker limits the longer edge to 640 pixels while dragging or playing and 1280 when paused. Playback follows elapsed time. Onion skin only appears while paused. Export samples every frame at the project dimensions on a separate worker.

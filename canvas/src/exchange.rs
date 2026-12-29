@@ -5,7 +5,7 @@ use std::{
     io::{self as stdio, BufWriter, Write},
     path::{Path, PathBuf},
 };
-struct TemporaryPng(PathBuf);
+pub(crate) struct TemporaryPng(PathBuf);
 impl Drop for TemporaryPng {
     fn drop(&mut self) {
         let _ = fs::remove_file(&self.0);
@@ -15,7 +15,7 @@ impl Drop for TemporaryPng {
     }
 }
 impl TemporaryPng {
-    fn create() -> stdio::Result<Self> {
+    pub(crate) fn create() -> stdio::Result<Self> {
         let id = std::process::id();
         for n in 0..128 {
             let dir = std::env::temp_dir().join(format!("renart-export-{id}-{n}"));
@@ -27,7 +27,7 @@ impl TemporaryPng {
         }
         Err(stdio::Error::other("Could not create a temporary folder."))
     }
-    fn encode(&self, im: &Image) -> stdio::Result<Vec<u8>> {
+    pub(crate) fn encode(&self, im: &Image) -> stdio::Result<Vec<u8>> {
         io::export(im, &self.0).map_err(stdio::Error::other)?;
         fs::read(&self.0)
     }

@@ -1,16 +1,16 @@
 # RenART Suite
 
-**Three free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo and cut a video with the same artwork in Video. All three run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
+**Four free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video and animate layered artwork in Animation. All four run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
 
 [**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
 
-![RenART Launcher showing three available editors and planned suite](docs/Launcher.png)
+![RenART Launcher showing four available editors and planned suite](docs/Launcher.png)
 
 ## Getting started
 
 1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for both ZIP archives.
 2. Extract the **entire ZIP**. Keep the Apps folder beside **RenART-Launcher.exe**.
-3. Open the launcher and choose **Canvas**, **Photo** or **Video**. Each also has a direct shortcut target in the Apps folder.
+3. Open the launcher and choose **Canvas**, **Photo**, **Video** or **Animation**. Each also has a direct shortcut target in the Apps folder.
 4. For **Video**, install FFmpeg and FFprobe separately. See the [setup guide](VIDEO.md#set-up-once).
 
 [Quick start](START-HERE.md) · [File compatibility](INTERCHANGE.md) · [Roadmap](ROADMAP.md)
@@ -45,6 +45,16 @@ The Windows ZIP includes **Examples/Coastal-study.rvideo**, a six-second practic
 
 [Video guide](VIDEO.md) · [EDL and OpenTimelineIO](INTERCHANGE.md#video)
 
+## Animation
+
+![RenART Animation with the Orbit title, transform handles and a five-layer timeline](docs/Animation.png)
+
+Open **Orbit example** and press **Space**. Select **Ice moon** and press **P** to see its path. Drag a key to change the timing or move the artwork to set a new pose. Animate the position, scale, rotation and opacity of separate PSD and Canvas layers. Check the spacing with onion skin.
+
+Keep a self-contained **RANIM** project. Export transparent animated PNGs, numbered PNGs, animated Lottie JSON or an MP4. Save the current frame as a PNG or a layered PSD or OpenRaster file.
+
+[Animation guide](ANIMATION.md) · [Exchange formats](INTERCHANGE.md#animation)
+
 ## Shared controls
 
 | Gesture | Result |
@@ -62,15 +72,16 @@ During a drag Canvas and Photo show a smaller live preview and skip outdated req
 - Canvas supports a subset of layered 8-bit RGB PSD documents. Complex effects, groups and smart objects may render differently. Photo reads rendered artwork and exports a single-layer PSD.
 - Photo works in 8-bit RGB. Camera support depends on the Windows codecs installed on the machine. It does not include a native RAW development pipeline.
 - Video needs a local FFmpeg build with FFprobe, libx264 and AAC. This first version supports 30 fps, up to 40 picture cuts, one artwork overlay and one soundtrack in addition to clip audio.
+- Animation bakes text and masks into each layer. Only MP4 needs FFmpeg with libx264. Lottie is export only.
 - Save often. There is no automatic crash recovery. Keep a backup before trying the preview on important work.
 
 ## What's next
 
-Animation is next on the [roadmap](ROADMAP.md). Vector, Audio, 3D and Layout are also planned. These five apps appear as previews in the launcher.
+Vector is next on the [roadmap](ROADMAP.md), followed by Audio, 3D and Layout. Their launcher cards show previews.
 
 ## Build and contribute
 
-Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all four binaries together.
+Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all five binaries together.
 
 ~~~powershell
 cargo fmt --all -- --check

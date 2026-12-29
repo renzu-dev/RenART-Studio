@@ -2,6 +2,18 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.6.0 — 2026-12-28
+
+**RenART Animation** joins Canvas, Photo and Video as the fourth Windows editor.
+
+- Start from a blank stage, bring in separate PSD or Canvas layers, or open **Orbit example** to explore a four-second title sequence. RANIM projects embed the artwork.
+- Animate position, scale, rotation and opacity with stage handles, precise sliders and numeric entry. Drag to retime keys, choose Linear, Ease or Hold, and check poses with onion skin and motion paths.
+- Rotate through full turns, snap to 15° with Shift, cancel a drag with Esc or undo it in one step. Keys stop at their neighbors.
+- Render transparent animated PNG loops and PNG sequences, export embedded Lottie image layers or make a silent H.264 MP4. Export the current frame as PNG, PSD or OpenRaster.
+- Launch directly or through the updated launcher. The website includes an Animation workspace preview and the ZIP includes ANIMATION.md.
+
+**Upgrade** — Extract the entire Windows ZIP into a fresh folder. Keep the Apps folder beside RenART-Launcher.exe. Existing projects need no conversion. Keep original artwork for editable text and masks. Animation only requires a separate FFmpeg installation for MP4. Video still needs FFmpeg and FFprobe.
+
 ## 0.5.0 — 2026-12-28
 
 **RenART Video** joins Canvas and Photo in the Windows x64 suite.

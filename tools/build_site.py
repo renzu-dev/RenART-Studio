@@ -22,10 +22,12 @@ EXES = {
     "Apps/Canvas/RenART-Canvas.exe": "renart-canvas.exe",
     "Apps/Photo/RenART-Photo.exe": "renart-photo.exe",
     "Apps/Video/RenART-Video.exe": "renart-video.exe",
+    "Apps/Animation/RenART-Animation.exe": "renart-animation.exe",
 }
 CAPTURES = {"Launcher": "launcher-1100.png", "Canvas": "renart-1366.png",
-            "Photo": "photo-develop.png", "Video": "video-edit.png"}
-GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "LICENSE", "INTERCHANGE.md")
+            "Photo": "photo-develop.png", "Video": "video-edit.png",
+            "Animation": "animation-edit.png"}
+GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "LICENSE", "INTERCHANGE.md")
 SAMPLE = ("Coastal-study.rvideo", "Opening.psd", "surf.jpg", "kingfisher.jpg")
 
 
@@ -163,7 +165,8 @@ def build(site, args):
     with ZipFile(src) as z:
         required = ["Cargo.toml", "canvas/src/main.rs", "engine/src/lib.rs", "web/index.html",
                     "LICENSE", ".github/workflows/check.yml", "tools/build_site.py",
-                    "canvas/src/video.rs", "engine/src/timeline.rs", "VIDEO.md", "docs/Opening.psd.gz"]
+                    "canvas/src/video.rs", "engine/src/timeline.rs", "VIDEO.md", "docs/Opening.psd.gz",
+                    "canvas/src/animation.rs", "engine/src/motion.rs", "ANIMATION.md"]
         if z.testzip() or not all(PREFIX + "/" + name in z.namelist() for name in required):
             raise ValueError("Expected a committed source checkout")
     assets = site / "assets"

@@ -10,11 +10,18 @@ cargo build --workspace --release --locked
 .\target\release\renart-launcher.exe
 ~~~
 
-Build all four binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
+Build all five binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
 
 ~~~powershell
 .\target\release\renart-canvas.exe --render .\cover.lyr .\cover.psd
 .\target\release\renart-canvas.exe --render .\cover.psd .\cover.png
+~~~
+
+For Animation, the built-in Orbit example can be saved to RANIM and rendered from PowerShell. Use new output paths. Run the Windows tests with RENART_PREVIEW_DIR set to an existing directory and then run the Python tests in the same session to verify the APNG, Lottie and OpenRaster fixtures. The sample MP4 needs FFmpeg with libx264.
+
+~~~powershell
+.\target\release\renart-animation.exe --render .\Orbit.ranim .\Orbit.apng
+.\target\release\renart-animation.exe --render .\Orbit.ranim .\Orbit.mp4
 ~~~
 
 For the Video integration test, install FFmpeg with FFprobe, libx264, AAC and the lavfi input on PATH. It generates test media locally, compares the monitor to a decoded MP4, checks audio timing and tests cancellation. Video's command-line renderer expects a new output file and returns a nonzero exit code on failure.
@@ -41,7 +48,9 @@ On macOS or Linux, use **cargo test --locked -p renart-core** to exercise the pl
 | canvas/src/photo.rs and canvas/src/photo/ | Photo application, WIC reader, catalogs, batch exports and UI |
 | engine/src/timeline.rs | Frame arithmetic, sequence validation, RVIDEO persistence, CMX edits and OTIO export |
 | canvas/src/video.rs and canvas/src/video/ | Video desktop, timeline, FFmpeg preview and export, Windows audio |
-| canvas/src/file_ui.rs | Shared Photo and Video file dialogs, recent files and text I/O |
+| engine/src/motion.rs | Pose evaluation, transforms, compositing, RANIM persistence and Lottie |
+| canvas/src/animation.rs and canvas/src/animation/ | Animation editor, sample, preview and output jobs |
+| canvas/src/file_ui.rs | Shared Photo, Video and Animation file dialogs, recent files and text I/O |
 | canvas/src/launcher.rs | Native application selector and desktop process launch |
 | canvas/src/icons.rs, dock.rs and inspector.rs | Toolbar, dock, color and mask interaction |
 | canvas/src/desktop.rs and win.rs | Message loop, platform bindings and native controls |

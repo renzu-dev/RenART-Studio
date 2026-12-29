@@ -231,6 +231,10 @@ pub fn choose(hwnd: H, save: bool, ext: &str) -> Option<PathBuf> {
         let mut raw = vec![0u16; 32768];
         let mut d: Dialog = zeroed();
         let filter = wide(match ext {
+            "ranim" if save=>"RenART Animation project\0*.ranim\0",
+            "ranim"=>"Animation and artwork\0*.ranim;*.psd;*.lyr;*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.bmp\0Animation projects\0*.ranim\0",
+            "apng"=>"Animated PNG\0*.apng\0",
+            "frames"=>"New PNG sequence folder\0*.*\0",
             "rvideo"=>"RenART Video project\0*.rvideo\0",
             "video"=>"RenART Video or CMX edits\0*.rvideo;*.edl\0Movies and images\0*.mp4;*.mov;*.mkv;*.avi;*.webm;*.m4v;*.png;*.jpg;*.jpeg;*.psd;*.lyr\0",
             "mp4"=>"H.264 movie (*.mp4)\0*.mp4\0",

@@ -1,4 +1,18 @@
-# File compatibility in RenART Suite 0.5.0
+# File compatibility in RenART Suite 0.6.0
+
+## Animation
+
+| Format | Open | Write | Scope |
+| --- | --- | --- | --- |
+| RANIM | Yes | Yes | Artwork, transform tracks, timing, frame rate, stage and layer settings. Keep as the editable master. |
+| PSD, LYR | Yes | PSD snapshot | Supported layers have independent tracks. Text, masks and adjustments become pixels. Export clips the current pose to stage bounds. |
+| PNG, JPEG, TIFF, BMP | Yes | PNG | Still artwork. PNG export writes one composite frame at the playhead. |
+| APNG, PNG sequence | No animation import | Yes | Repeating animated PNG or numbered RGBA images in a new .frames folder. |
+| Lottie JSON | No | Yes | Embedded PNG image layers with position, scale, rotation, opacity and timing. Player support for images and blends varies. |
+| MP4 | No | Yes | H.264 over black, silent, via an external FFmpeg build with libx264. |
+| OpenRaster | No | Yes | Current pose as a layered ORA file without keyframes. |
+
+See the [Animation guide](ANIMATION.md) for rendering and timing. Project exchange with After Effects and Animate is unsupported.
 
 ## Video
 

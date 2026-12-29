@@ -85,7 +85,7 @@ ul{list-style:none;padding:0}
 kbd{font:600 13px "Segoe UI",sans-serif;padding:1px 6px;background:#1d2027;border:1px solid #363b45;border-radius:5px;color:#eaeefa}
 .band{background:#101216;border-block:1px solid var(--line)}
 .intro{margin:18px 0 0;max-width:43em}
-.future{display:grid;grid-template-columns:repeat(5,1fr);gap:24px;margin-top:44px}
+.future{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:44px}
 .future li{font-size:15px}
 .future img{width:50px}
 .future h3{font-size:22px;letter-spacing:-.03em;color:var(--ink);margin:17px 0 10px}
@@ -118,6 +118,9 @@ dialog img{max-width:95vw;max-height:92vh}
 .dismiss{position:absolute;top:10px;right:10px;background:#090a0def;z-index:1}
 pre{font:14px/1.55 Consolas,monospace;white-space:pre-wrap;padding:32px 24px;max-width:100%}
 body:has(dialog[open]){overflow:hidden}
+@media(max-width:1200px){
+  .row{align-items:flex-start;flex-direction:column;gap:23px}
+}
 @media(max-width:1130px){
   :root{--gutter:5vw}
   .showcase{grid-template-columns:1.4fr 1fr;gap:32px}
@@ -125,7 +128,7 @@ body:has(dialog[open]){overflow:hidden}
   .art img{width:75%;object-position:39% center}
   .art:after{background:linear-gradient(90deg,#020305 23%,#020305cf 39%,transparent 66%),linear-gradient(0deg,#040509c9,transparent 25%)}
   .lead>p{max-width:23em}
-  .future{grid-template-columns:repeat(3,1fr);gap:34px}
+  .future{grid-template-columns:repeat(2,1fr);gap:34px}
 }
 @media(max-width:930px){
   .row{align-items:stretch;flex-direction:column;gap:23px}
@@ -174,7 +177,7 @@ body:has(dialog[open]){overflow:hidden}
   .actions .small{font-size:13px;height:35px;padding:0 11px}
   .meta{font-size:13px;gap:8px}
   .row{align-items:stretch;flex-direction:column;gap:23px}
-  .tabs{align-self:stretch;justify-content:space-between;max-width:490px}
+  .tabs{align-self:stretch;justify-content:space-between;max-width:600px}
   .tabs button{font-size:14px;padding:10px 6px;gap:6px;flex:1;justify-content:center}
   .tabs img{width:20px}
   .block{padding-block:50px}
@@ -190,8 +193,15 @@ body:has(dialog[open]){overflow:hidden}
   footer>span{order:4;width:100%}
   footer button,footer .repo{font-size:13px}
 }
+@media(max-width:640px){
+  .tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .tabs button{grid-column:span 2}
+  .tabs button:nth-child(n+4){grid-column:span 3}
+}
+@media(max-width:415px){
+  .tabs img{display:none}
+}
 @media(max-width:479px){
-  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .cta{flex-direction:column;width:100%}
   .cta .btn{width:100%;font-size:16px}
   .hero .outline{border:0;background:none;height:40px}
