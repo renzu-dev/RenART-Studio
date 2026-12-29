@@ -38,6 +38,12 @@ fn main() {
         rel,
     );
     emit(
+        "renart-vector",
+        include_bytes!("../icons/Vector.ico"),
+        machine,
+        rel,
+    );
+    emit(
         "renart-animation",
         include_bytes!("../icons/Animation.ico"),
         machine,

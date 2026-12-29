@@ -1,4 +1,16 @@
-# File compatibility in RenART Suite 0.6.0
+# File compatibility in RenART Suite 0.7.0
+
+## Vector
+
+| Format | Open | Write | Scope |
+| --- | --- | --- | --- |
+| SVG | Yes | Yes | Editable project with path geometry, one group level, visibility, locking, solid colors, two-stop vertical gradients and embedded PNGs. Text is outlined. |
+| PDF | No | Yes | Single-page RGB with vector curves, gradient fills and embedded bitmaps. |
+| LYR and PSD | Yes | Yes | Supported artwork layers become embedded images. Exports rasterize each object separately and clip it to the page. |
+| PNG | Yes | Yes | Transparent page at 1×, 2× or 4× within the engine's size limits. |
+| JPEG, TIFF, BMP | Yes | No | Placed or opened as bitmap artwork. |
+
+The [Vector guide](VECTOR.md) describes the SVG subset. Prepare external SVG artwork with text converted to outlines. Check group opacity, strokes and blends before delivery. No native Illustrator or Affinity project import.
 
 ## Animation
 

@@ -16,6 +16,12 @@ mod io;
 #[path = "animation/art.rs"]
 mod orbit;
 #[cfg(windows)]
+#[path = "vector/art.rs"]
+mod peaks;
+#[cfg(windows)]
+#[path = "vector/render.rs"]
+mod render;
+#[cfg(windows)]
 mod win;
 #[cfg(windows)]
 fn main() {
@@ -93,7 +99,7 @@ mod app {
             "Vector design",
             "Create scalable illustrations, paths and lettering.",
             0xff6fb1,
-            None
+            Some("RenART-Vector.exe")
         ),
         app!(
             "Audio",
@@ -162,6 +168,7 @@ mod app {
         surf: Image,
         shutter: Image,
         orbit: Image,
+        peaks: Image,
     }
     fn icon(s: &Surface, img: &Image, x: i32, y: i32, size: i32) {
         s.shade(rect(x, y, size, size), |u, v, bg| {
@@ -198,6 +205,7 @@ mod app {
                 art: io::splash()?,
                 shutter: crate::art::shutter()?,
                 orbit: crate::orbit::eclipse()?,
+                peaks: crate::peaks::cover()?,
                 surf: io::memory_image(include_bytes!("../assets/surf.jpg"))?,
             })
         }
@@ -223,10 +231,12 @@ mod app {
                     }
                 }
                 Action::File => {
-                    let index = if self.selected <= 3 { self.selected } else { 0 };
-                    if let Some(path) =
-                        io::choose(h, false, ["lyr", "photo", "video", "ranim"][index])
-                    {
+                    let index = if self.selected <= 4 { self.selected } else { 0 };
+                    if let Some(path) = io::choose(
+                        h,
+                        false,
+                        ["lyr", "photo", "video", "ranim", "vector"][index],
+                    ) {
                         open(index, Some(&path))?
                     }
                 }
@@ -235,6 +245,8 @@ mod app {
         }
         fn button(&mut self, s: &Surface, r: R, a: Action, title: &str, primary: bool) {
             let c = match (primary, self.over == Some(a)) {
+                (true, true) if self.selected == 4 => 0xbf3b79,
+                (true, false) if self.selected == 4 => 0xa42d66,
                 (true, true) if self.selected == 3 => 0xbc6324,
                 (true, false) if self.selected == 3 => 0x9d4e15,
                 (true, true) if self.selected == 2 => 0x9653ed,
@@ -267,7 +279,7 @@ mod app {
             s.label(rect(x + 49, 0, 180, header), "RenART Suite", FG, 20, 600, 0);
             s.label(
                 rect(x + width - 240, 0, 240, header),
-                "Windows x64      /      0.6.0",
+                "Windows x64      /      0.7.0",
                 SUB,
                 13,
                 450,
@@ -279,9 +291,11 @@ mod app {
             let a = &APPS[self.selected];
             let c = a.accent;
             s.rounded(hero, 0x0a0d12, 0x343a43, 24);
-            if self.selected <= 3 {
+            if self.selected <= 4 {
                 let art = if self.selected == 0 {
                     &self.art
+                } else if self.selected == 4 {
+                    &self.peaks
                 } else if self.selected == 3 {
                     &self.orbit
                 } else if self.selected == 2 {
@@ -368,7 +382,9 @@ mod app {
                 rect(left, by, 149, 39),
                 Action::Start,
                 if launch {
-                    if self.selected == 3 {
+                    if self.selected == 4 {
+                        "Launch Vector"
+                    } else if self.selected == 3 {
                         "Launch Animation"
                     } else if self.selected == 2 {
                         "Launch Video"
@@ -403,7 +419,7 @@ mod app {
             );
             s.label(
                 rect(x + width - 235, hero.b, 235, heading),
-                "4 available     /     4 planned",
+                "5 available     /     3 planned",
                 SUB,
                 13,
                 450,
@@ -634,6 +650,7 @@ mod app {
                 (1080, 755, 1),
                 (1090, 775, 2),
                 (1110, 775, 3),
+                (1120, 775, 4),
                 (1000, 705, 5),
             ] {
                 let mut s = Surface::new(w, h)?;
@@ -656,7 +673,8 @@ mod app {
             assert_eq!(home.selected, 0);
             assert_eq!(APPS[2].binary, Some("RenART-Video.exe"));
             assert_eq!(APPS[3].binary, Some("RenART-Animation.exe"));
-            for i in 4..8 {
+            assert_eq!(APPS[4].binary, Some("RenART-Vector.exe"));
+            for i in 5..8 {
                 assert!(resolve(Path::new("."), i).is_none())
             }
             Ok(())

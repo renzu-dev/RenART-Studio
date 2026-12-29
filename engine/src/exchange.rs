@@ -3,7 +3,7 @@
 use crate::{Document, Image};
 use std::io::{self, Result, Write};
 type Encode<'a> = dyn FnMut(&Image) -> Result<Vec<u8>> + 'a;
-fn xml(s: &str) -> String {
+pub(crate) fn xml(s: &str) -> String {
     s.chars()
         .filter(|ch| !ch.is_control() && !matches!(ch, '\u{fffe}' | '\u{ffff}'))
         .collect::<String>()

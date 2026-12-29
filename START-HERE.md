@@ -1,12 +1,16 @@
-# RenART Suite 0.6.0
+# RenART Suite 0.7.0
 
-Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video** or **Animation**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The four additional cards describe planned tools.
+Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation** or **Vector**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The three additional cards describe planned tools.
 
 ## Smooth adjustments
 
 Drag the handle to adjust or click the track to jump. Hold Shift while dragging for one-tenth speed, even after starting a drag. Press Esc to restore the starting value. A completed drag makes one undo step. Double-click to reset a tone slider to zero or opacity and mask density to 100%. Hold Ctrl and turn the wheel over the track for individual steps.
 
 During a drag, Canvas and Photo use a smaller live image and skip superseded requests. Detail returns automatically after release. Exports always render from the source and current settings.
+
+## Vector
+
+Choose **Ascent example** to explore the editable mountain illustration or **New project** to draw. Use **P** for Pen, **A** for Nodes and **V** for Select. Save an SVG with **Ctrl+S**. **Ctrl+E** exports a PDF, PNG or pixel layers for Canvas and Animation. The direct shortcut is **Apps/Vector/RenART-Vector.exe**. See the [Vector guide](VECTOR.md).
 
 ## Animation
 

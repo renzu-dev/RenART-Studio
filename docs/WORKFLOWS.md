@@ -15,13 +15,14 @@ Before starting each editor, verify the relevant workflow in public product docu
 
 - **Animation** uses [After Effects keyframe interpolation](https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/animation-keyframes/keyframe-interpolation.html) and [Harmony onion skin](https://docs.toonboom.com/help/harmony-24/essentials/paperless-animation/enable-onion-skin.html) as references. Test transform keys, holds, in-betweens, retiming and neighboring poses. Compare the PNG sequence with decoded animation frames and the [Lottie keyframe specification](https://lottie.github.io/lottie-spec/latest/specs/properties/).
 
+- **Vector** uses the [Illustrator Pen workflow](https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html) and [Affinity Boolean operations](https://www.affinity.studio/help/object-control-join/) as references. Test curve handles, shape combinations, grouping and undo. Reopen the 25-object Ascent sample, inspect the SVG with a browser, render the PDF independently and compare both with the exported PNG.
+
 ## Planned studies
 
 The pairs below are starting points for future research. Each workflow ends in a testable deliverable.
 
 | App | Professional references to check | First test |
 | --- | --- | --- |
-| Vector | Illustrator and Affinity Designer | Draw paths, combine shapes and exchange a scalable logo. |
 | Audio | REAPER and Audition | Record, trim, crossfade and mix down two tracks. |
 | 3D | Blender and Maya | Edit a mesh, assign a material and export an asset. |
 | Layout | InDesign and Affinity Publisher | Link text frames, place artwork and export a multipage PDF. |

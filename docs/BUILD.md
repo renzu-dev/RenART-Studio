@@ -10,11 +10,17 @@ cargo build --workspace --release --locked
 .\target\release\renart-launcher.exe
 ~~~
 
-Build all five binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
+Build all six binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
 
 ~~~powershell
 .\target\release\renart-canvas.exe --render .\cover.lyr .\cover.psd
 .\target\release\renart-canvas.exe --render .\cover.psd .\cover.png
+~~~
+
+Vector can render an SVG from the command line. The output path must be new. Choose .svg, .pdf, .png, .psd or .lyr. Use the same capture workflow as Animation to exercise the independent vector export checks.
+
+~~~powershell
+.\target\release\renart-vector.exe --render .\Ascent.svg .\print.pdf
 ~~~
 
 For Animation, the built-in Orbit example can be saved to RANIM and rendered from PowerShell. Use new output paths. Run the Windows tests with RENART_PREVIEW_DIR set to an existing directory and then run the Python tests in the same session to verify the APNG, Lottie and OpenRaster fixtures. The sample MP4 needs FFmpeg with libx264.
@@ -50,7 +56,9 @@ On macOS or Linux, use **cargo test --locked -p renart-core** to exercise the pl
 | canvas/src/video.rs and canvas/src/video/ | Video desktop, timeline, FFmpeg preview and export, Windows audio |
 | engine/src/motion.rs | Pose evaluation, transforms, compositing, RANIM persistence and Lottie |
 | canvas/src/animation.rs and canvas/src/animation/ | Animation editor, sample, preview and output jobs |
-| canvas/src/file_ui.rs | Shared Photo, Video and Animation file dialogs, recent files and text I/O |
+| engine/src/vector.rs and engine/src/vector/ | Cubic paths, selection geometry, Boolean operations, SVG exchange and PDF export |
+| canvas/src/vector.rs and canvas/src/vector/ | Vector workspace, input tools, type outlines, GDI+ renderer and sample art |
+| canvas/src/file_ui.rs | Shared Photo, Video, Animation and Vector file dialogs, recent files and text I/O |
 | canvas/src/launcher.rs | Native application selector and desktop process launch |
 | canvas/src/icons.rs, dock.rs and inspector.rs | Toolbar, dock, color and mask interaction |
 | canvas/src/desktop.rs and win.rs | Message loop, platform bindings and native controls |

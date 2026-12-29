@@ -2,6 +2,17 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.7.0 — 2026-12-29
+
+**RenART Vector** is the fifth editor in the Windows suite. Start with a blank page or explore the 25-object **Ascent** mountain illustration.
+
+- Draw straight and curved paths with the Pen, sketch with the Pencil and reshape outlines with editable nodes and handles. Double-click an edge to insert an anchor.
+- Group, align, rotate and resize objects. Combine two closed shapes with Add, Subtract, Intersect or Exclude. Adjust fill, stroke, gradients, weight and opacity with swatches, hex colors and precise sliders.
+- Save editable SVG files with embedded images. Export a vector PDF, transparent PNG or separate pixel layers in PSD and Canvas LYR. Type converts to outlines. The SVG reader handles common paths and simple styles. Save imported artwork to a new file and check the result.
+- Launch Vector directly or from the updated launcher. The website includes the new workspace and the Windows ZIP includes VECTOR.md.
+
+**Upgrade** — Extract the whole ZIP into a fresh folder and keep Apps beside RenART-Launcher.exe. No existing projects require conversion. Vector needs no separate installation.
+
 ## 0.6.0 — 2026-12-28
 
 **RenART Animation** joins Canvas, Photo and Video as the fourth Windows editor.

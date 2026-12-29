@@ -11,6 +11,7 @@ pub mod psd;
 mod rows;
 pub mod timeline;
 pub mod tools;
+pub mod vector;
 use std::{
     collections::{HashSet, VecDeque},
     sync::Arc,

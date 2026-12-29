@@ -1,6 +1,6 @@
 [package]
 name = "renart-canvas"
-version = "0.6.0"
+version = "0.7.0"
 default-run="renart-launcher"
 edition = "2021"
 license = "MIT"
@@ -24,6 +24,10 @@ path="src/video.rs"
 [[bin]]
 name="renart-animation"
 path="src/animation.rs"
+
+[[bin]]
+name="renart-vector"
+path="src/vector.rs"
 
 [dependencies]
 renart-core = { path = "../engine" }

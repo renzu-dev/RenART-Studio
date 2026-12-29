@@ -40,3 +40,5 @@ For release checks, include a rapid reversal, loss of capture, an unchanged drag
 Animation uses the same slider gestures on all five transform values. A drag begins from the selected pose. Cancel restores the original track, including whether a key existed. One completed drag takes one undo step. Keys stop one frame before their neighbors. The rotation handle tracks full turns across the ±180° boundary and snaps to 15° with Shift.
 
 The preview worker limits the longer edge to 640 pixels while dragging or playing and 1280 when paused. Playback follows elapsed time. Onion skin only appears while paused. Export samples every frame at the project dimensions on a separate worker.
+
+Vector uses one undo step per completed drawing, transform or slider gesture. The preview worker rasterizes only the visible page area, with a 2,048-pixel preview limit on the longest side. The editing overlay draws the original curves and handles. PDF and SVG export directly from the geometry. Transparent PNG and pixel layers are rendered independently at the chosen output size.

@@ -273,6 +273,7 @@ fn gdiplus() -> H {
 }
 macro_rules! gdi_api {
  ($(pub fn $name:ident($($arg:ident:$t:ty),*)$(->$ret:ty)?;)*)=>{$(
+ #[allow(clippy::too_many_arguments)] // Exact Win32 ABI.
  pub unsafe fn $name($($arg:$t),*)$(->$ret)?{
  let proc=GetProcAddress(gdiplus(),concat!(stringify!($name),"\0").as_ptr());
  assert!(!proc.is_null(),"Windows GDI+ is unavailable");
@@ -284,6 +285,29 @@ macro_rules! gdi_api {
 gdi_api! {
  pub fn GdiplusStartup(token:*mut usize,input:*const GdiStart,output:H)->i32;
  pub fn GdiplusShutdown(token:usize);
+ pub fn GdipGetImageGraphicsContext(image:H,graphics:*mut H)->i32;
+ pub fn GdipDeleteGraphics(g:H)->i32;
+ pub fn GdipSetSmoothingMode(g:H,mode:i32)->i32;
+ pub fn GdipSetInterpolationMode(g:H,mode:i32)->i32;
+ pub fn GdipCreatePath2(points:*const renart_core::vector::Pt,kinds:*const u8,n:i32,mode:i32,path:*mut H)->i32;
+ pub fn GdipCreatePath(mode:i32,path:*mut H)->i32;
+ pub fn GdipDeletePath(path:H)->i32;
+ pub fn GdipCreateSolidFill(color:u32,brush:*mut H)->i32;
+ pub fn GdipCreateLineBrush(a:*const renart_core::vector::Pt,b:*const renart_core::vector::Pt,c1:u32,c2:u32,wrap:i32,brush:*mut H)->i32;
+ pub fn GdipFillPath(g:H,brush:H,path:H)->i32;
+ pub fn GdipDeleteBrush(brush:H)->i32;
+ pub fn GdipCreatePen1(color:u32,w:f32,unit:i32,pen:*mut H)->i32;
+ pub fn GdipSetPenLineJoin(pen:H,join:i32)->i32;
+ pub fn GdipSetPenLineCap197819(pen:H,start:i32,end:i32,dash:i32)->i32;
+ pub fn GdipDrawPath(g:H,pen:H,path:H)->i32;
+ pub fn GdipDeletePen(pen:H)->i32;
+ pub fn GdipDrawImagePoints(g:H,bmp:H,pts:*const renart_core::vector::Pt,count:i32)->i32;
+ pub fn GdipCreateFontFamilyFromName(name:P,collection:H,family:*mut H)->i32;
+ pub fn GdipDeleteFontFamily(family:H)->i32;
+ pub fn GdipAddPathString(path:H,text:P,n:i32,family:H,style:i32,em:f32,layout:*const f32,fmt:H)->i32;
+ pub fn GdipGetPointCount(path:H,n:*mut i32)->i32;
+ pub fn GdipGetPathPoints(path:H,p:*mut renart_core::vector::Pt,n:i32)->i32;
+ pub fn GdipGetPathTypes(path:H,p:*mut u8,n:i32)->i32;
  pub fn GdipCreateBitmapFromStream(stream:H,i:*mut H)->i32;
 pub fn GdipCreateBitmapFromFile(file:P,i:*mut H)->i32;
  pub fn GdipCreateBitmapFromHBITMAP(b:H,p:H,i:*mut H)->i32;
