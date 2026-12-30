@@ -1,4 +1,4 @@
-# RenART Suite 0.9.0
+# RenART Suite 0.9.1
 
 Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio** or **3D**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. Layout is planned.
 
@@ -10,7 +10,7 @@ During a drag, Canvas and Photo use a smaller live image and skip superseded req
 
 ## 3D
 
-Choose **Open example** to inspect the Solstice 35 camera. Drag to orbit and scroll to zoom. Pick a finish in Material and adjust the light in Studio. **Ctrl+S** saves an editable R3D scene. **Ctrl+E** exports a static model or still. The direct shortcut is **Apps/3D/RenART-3D.exe**. See the [3D guide](THREED.md).
+Choose **Open example** to inspect the Solstice 35 camera. Drag to orbit and scroll to zoom. Shift-click to work on several parts or press V to reshape a corner. Try a finish in Material and a lighting preset in Studio. **Ctrl+S** saves an editable R3D scene. **Ctrl+E** exports a static model or still. The direct shortcut is **Apps/3D/RenART-3D.exe**. See the [3D guide](THREED.md).
 
 ## Audio
 

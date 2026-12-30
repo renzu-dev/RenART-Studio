@@ -43,7 +43,7 @@ fn dial(name: &str, pos: V, r: f32, h: f32, color: u32) -> Object {
         pos,
         color,
     );
-    o.smooth = false;
+    o.smooth = true;
     o
 }
 fn lens(name: &str, pos: V, r: f32, h: f32, color: u32) -> Object {

@@ -197,7 +197,7 @@ impl<I: Send + 'static> Preview<I> {
         let (s, _) = wake
             .wait_timeout_while(
                 lock.lock().unwrap(),
-                std::time::Duration::from_secs(10),
+                std::time::Duration::from_secs(30),
                 |s| s.request.is_some() || s.busy,
             )
             .unwrap();

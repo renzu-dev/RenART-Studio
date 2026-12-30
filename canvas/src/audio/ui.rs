@@ -181,7 +181,7 @@ impl App {
             label(
                 s,
                 rect(r.l + 50, r.b - 70, 320, 22),
-                "RenART Suite     /     0.9.0",
+                "RenART Suite     /     0.9.1",
                 FG,
             );
             s.frame(r, LINE);

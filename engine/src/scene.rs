@@ -7,13 +7,15 @@ use std::{
     sync::Arc,
 };
 mod geometry;
+mod model;
+pub use model::Selection;
 pub mod gltf;
 mod project;
 mod render;
 mod sample;
 pub use geometry::{primitive, SHAPES};
 pub use project::{from_obj, obj, read, write};
-pub use render::{pick, render, render_until, Quality, View};
+pub use render::{pick, render, render_until, Quality, Renderer, View};
 pub use sample::{cover, solstice};
 pub const MAX_OBJECTS: usize = 256;
 pub const MAX_VERTICES: usize = 300000;
@@ -315,6 +317,15 @@ impl Camera {
         let k = h / self.height() * if self.ortho { 1. } else { self.distance / z };
         Some((w * 0.5 + k * v.dot(right), h * 0.5 - k * v.dot(up)))
     }
+    /// Keep the point under the cursor on the target plane fixed during a dolly.
+    pub fn zoom_at(&mut self, dx: f32, dy: f32, height: f32, steps: f32) {
+        let distance = (self.distance * 0.88f32.powf(steps)).clamp(0.05, 50000.);
+        let target = self.target + self.plane(dx, dy, height) * (1. - distance / self.distance);
+        if target.valid() {
+            self.target = target;
+            self.distance = distance;
+        }
+    }
     pub fn plane(self, dx: f32, dy: f32, height: f32) -> V {
         let [right, up, _] = self.axes();
         (right * dx - up * dy) * (self.height() / height.max(1.))
@@ -412,10 +423,14 @@ impl Scene {
         Ok(())
     }
     pub fn frame(&mut self, only: Option<usize>) {
+        self.frame_selection(only.into_iter().collect(), 1.)
+    }
+    pub fn frame_selection(&mut self, selection: Selection, aspect: f32) {
+        let all = selection.count() == 0;
         let mut lo = ONE * 1e14;
         let mut hi = -lo;
         for (i, o) in self.objects.iter().enumerate() {
-            if o.visible && only.is_none_or(|j| j == i) {
+            if o.visible && (all || selection.contains(i)) {
                 let (a, b) = o.bounds();
                 lo = lo.min(a);
                 hi = hi.max(b)
@@ -426,7 +441,8 @@ impl Scene {
         }
         self.camera.target = (lo + hi) * 0.5;
         self.camera.distance = ((hi - lo).len() * 0.56
-            / (self.camera.fov.to_radians() * 0.5).sin())
+            / (self.camera.fov.to_radians() * 0.5).sin()
+            / aspect.clamp(0.05, 1.))
         .clamp(0.1, 50000.);
     }
 }

@@ -79,7 +79,9 @@ Mix with gain, pan, EQ, compression and echo. **Ctrl+E** exports stereo WAV, opt
 
 ![RenART 3D showing the Solstice 35 camera model and its material inspector](docs/3D.png)
 
-Choose **Open example** to explore a camera built from 46 separate parts. Select the enamel shell, change its color and drag to orbit. Open **Studio** to move the light or switch to a square camera frame. To build your own model, add a cube, press **Tab**, click a face and press **E** to extrude it. Save the editable scene as **R3D**.
+Choose **Open example** to explore a camera built from 46 separate parts. Shift-click the dials and try a brass finish. In **Studio**, try the Noir light and store the camera view. Zoom in for a closer look and recall the view before rendering.
+
+To build your own model, add a cube. Press **Tab**, click a face and press **E** to extrude it. Press **V** to drag individual corners. Use **Round mesh** to soften the form. Repeat parts with **Ctrl+D** and distribute three or more along an axis. Save your editable scene as **R3D**.
 
 [3D guide](THREED.md) · [Example project and GLB](https://renzu-dev.github.io/RenART-Studio/#studio3d) · [3D compatibility](INTERCHANGE.md#3d)
 

@@ -92,3 +92,115 @@ fn indexed_with_parent_transform() -> Result<()> {
     assert_eq!(s.objects[0].bounds(), (V(3., 4., 5.), V(5., 5., 5.)));
     Ok(())
 }
+#[test]
+#[ignore = "Local viewport measurement"]
+fn orbit_timing() -> Result<()> {
+    let mut s = solstice();
+    let start = std::time::Instant::now();
+    let mut total = 0;
+    let mut renderer = Renderer::default();
+    for _ in 0..24 {
+        s.camera.yaw += 1.;
+        let im = renderer.frame(
+            &s,
+            390,
+            285,
+            View::default(),
+            Quality::Draft,
+            &std::sync::atomic::AtomicBool::new(false),
+        )?;
+        total += im.pixels[36000] as u64;
+    }
+    println!(
+        "Orbit on Solstice, 390 x 285, {:.1} ms per frame, checksum {total}",
+        start.elapsed().as_secs_f64() * 1000. / 24.
+    );
+    Ok(())
+}
+
+#[test]
+fn split_and_round_preserve_shared_edges_and_seams() -> Result<()> {
+    let mut o = primitive(0);
+    o.edit().faces[0].color = Some(0x123456);
+    let cube = o.mesh.clone();
+    let split = cube.subdivided(false)?;
+    assert_eq!((split.points.len(), split.faces.len()), (26, 24));
+    assert_eq!(split.points[..8], cube.points);
+    assert_eq!(
+        split.faces[0].uv,
+        [[0., 1.], [0.5, 1.], [0.5, 0.5], [0., 0.5]]
+    );
+    assert_eq!(split.faces.iter().filter(|f| f.color.is_some()).count(), 4);
+    let rounded = cube.subdivided(true)?;
+    assert!((rounded.points[0] - cube.points[0] * (5. / 9.)).len() < 1e-5);
+    let mut mesh = primitive(5).mesh.subdivided(true)?;
+    assert_eq!(mesh.points[0], V(-0.75, 0., 0.75));
+    let prev = mesh.clone();
+    mesh.mirror(0);
+    assert_eq!(mesh.normal(0), Y);
+    mesh.mirror(0);
+    assert_eq!(mesh, prev);
+    let bad = o.edit();
+    bad.faces.push(bad.faces[0].clone());
+    assert!(bad.subdivided(true).is_err());
+    assert_eq!(cube.faces.len(), 6);
+    Ok(())
+}
+#[test]
+fn group_rotation_matches_world_axes() {
+    for a in [V(20., 10., -160.), V(0., 90., 0.), V(36., -90., 0.), ZERO] {
+        for delta in [X * 13., Y * 90., Z * 130., V(21., 0., -4.)] {
+            let q = a.rotated_basis(delta);
+            for axis in AXES {
+                assert!(
+                    (axis.rotate(q) - axis.rotate(a).rotate(delta)).len() < 1e-4,
+                    "{a:?} {delta:?} {axis:?}"
+                )
+            }
+        }
+    }
+}
+#[test]
+fn raster_matches_ray_coverage_and_cache_invalidates() -> Result<()> {
+    let mut s = cube();
+    let mut other = primitive(1);
+    other.pos = V(0.85, 0.2, 0.75);
+    s.objects.push(other);
+    let mut renderer = Renderer::default();
+    let stale = std::sync::atomic::AtomicBool::new(false);
+    let view = View {
+        transparent: true,
+        ..View::default()
+    };
+    for i in 0..5 {
+        match i {
+            1 => s.camera.yaw = -22.,
+            2 => s.camera.ortho = true,
+            3 => s.objects[0].visible = false,
+            _ => s.objects[1].rotation.2 = 30.,
+        }
+        let a = renderer.frame(&s, 97, 77, view, Quality::Draft, &stale)?;
+        let b = render(&s, 97, 77, view, Quality::Studio)?;
+        let mut mismatch = 0;
+        for (&x, &y) in a.pixels.iter().zip(b.pixels.iter()) {
+            if matches!(y >> 24, 0 | 255) && (x >> 24) != (y >> 24) {
+                mismatch += 1
+            }
+        }
+        assert!(mismatch <= 2, "{i} {mismatch}");
+        assert_eq!(
+            b,
+            renderer.frame(&s, 97, 77, view, Quality::Studio, &stale)?
+        );
+    }
+    s.objects[1].edit().points[10].0 += 1.5;
+    assert_eq!(
+        renderer.frame(&s, 97, 77, view, Quality::Studio, &stale)?,
+        render(&s, 97, 77, view, Quality::Studio)?
+    );
+    stale.store(true, std::sync::atomic::Ordering::Relaxed);
+    assert!(renderer
+        .frame(&s, 97, 77, view, Quality::Studio, &stale)
+        .is_err());
+    Ok(())
+}

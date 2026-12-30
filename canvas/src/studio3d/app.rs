@@ -12,6 +12,7 @@ use std::{
     time::Instant,
 };
 use A::*;
+mod model;
 #[cfg(test)]
 mod tests;
 mod ui;
@@ -43,6 +44,19 @@ pub enum A {
     Reset,
     Ground,
     Mode(bool),
+    Points,
+    Handle(usize),
+    All,
+    Only,
+    Show,
+    Subdivide(bool),
+    Mirror(usize),
+    Align(usize, bool),
+    Finish(usize),
+    Light(usize),
+    CopySurface,
+    Store,
+    Recall,
     Tool(usize),
     Stage,
     Axis(usize),
@@ -78,6 +92,8 @@ struct Edit {
     scene: Scene,
     id: Option<usize>,
     face: Option<usize>,
+    vertex: Option<usize>,
+    others: Selection,
     rev: u64,
 }
 impl Edit {
@@ -98,6 +114,8 @@ struct Drag {
     kind: usize,
     slide: Option<(usize, Slide)>,
     axis: Option<usize>,
+    toggle: bool,
+    handle: bool,
 }
 struct Job(
     Scene,
@@ -125,6 +143,20 @@ impl Range {
         )
     }
 }
+const LIGHTS: [(f32, f32, f32, f32, f32, u32); 4] = [
+    (-38., 48., 1.6, 0.47, 1., 0x334159),
+    (58., 36., 2.2, 0.12, 1.1, 0x171a22),
+    (-20., 64., 1.05, 0.73, 1.04, 0xbfc4cb),
+    (-112., 22., 2.8, 0.31, 1.06, 0x563c49),
+];
+const FINISHES: [(&str, u32, f32, f32); 6] = [
+    ("Porcelain", 0xf0eade, 0., 0.22),
+    ("Graphite", 0x353944, 0.45, 0.36),
+    ("Silver", 0xd3dce7, 1., 0.17),
+    ("Brass", 0xe4b659, 0.88, 0.26),
+    ("Copper", 0xd97647, 0.94, 0.23),
+    ("Ceramic blue", 0x2184b5, 0.09, 0.18),
+];
 const SIZES: [(u32, u32); 5] = [
     (1920, 1080),
     (1280, 720),
@@ -148,6 +180,8 @@ pub struct App {
     redo: Vec<Edit>,
     tool: usize,
     face_mode: bool,
+    points: bool,
+    bookmark: Option<Camera>,
     tab: usize,
     grid: bool,
     wire: bool,
@@ -178,12 +212,13 @@ pub struct App {
 }
 impl App {
     pub fn new(h: H) -> Result<Self> {
+        let mut renderer = Renderer::default();
         Ok(Self {
             h,
             splash: true,
             field: None,
             home: true,
-            cover: cover(880, 500)?,
+            cover: io::memory_image(include_bytes!("../../assets/solstice.png"))?,
             edit: Edit::default(),
             path: None,
             title: String::new(),
@@ -194,6 +229,8 @@ impl App {
             redo: vec![],
             tool: 0,
             face_mode: false,
+            points: false,
+            bookmark: None,
             tab: 0,
             grid: true,
             wire: false,
@@ -213,8 +250,9 @@ impl App {
             over: None,
             drag: None,
             wheel: Wheel::default(),
-            preview: Preview::new(h, |Job(s, w, h, v, q, stale)| {
-                render_until(&s, w, h, v, q, &stale)
+            preview: Preview::new(h, move |Job(s, w, h, v, q, stale)| {
+                renderer
+                    .frame(&s, w, h, v, q, &stale)
                     .unwrap_or_else(|_| Image::new(1, 1, 0xff27282b).unwrap())
             })?,
             frame: None,
@@ -247,12 +285,16 @@ impl App {
         self.splash = false;
         self.tool = 0;
         self.face_mode = false;
+        self.points = false;
         self.tab = 0;
         self.grid = true;
         self.wire = false;
         self.framed = false;
+        self.bookmark = None;
+        self.alpha = false;
+        self.size = 0;
         self.status =
-            "Drag to orbit    /    Shift to pan    /    Wheel to zoom    /    Click to select"
+            "Drag to orbit    /    Shift-drag to pan    /    Wheel to zoom    /    Shift-click to add parts"
                 .into();
     }
     fn reveal(&mut self) {
@@ -264,10 +306,14 @@ impl App {
             .min(self.edit.scene.objects.len().saturating_sub(self.rows))
     }
     fn commit(&mut self, before: Edit) -> Result<()> {
+        self.draft = None;
         self.refresh = true;
         if let Err(e) = self.edit.scene.validate() {
             self.edit = before;
             return Err(e);
+        }
+        if self.edit.scene == before.scene {
+            return Ok(());
         }
         self.serial += 1;
         self.edit.rev = self.serial;
@@ -361,10 +407,10 @@ impl App {
                     let mut o = primitive(5);
                     o.rotation.0 = 90.;
                     o.scale.0 = im.w as f32 / im.h as f32;
-                    e.id = Some(e.scene.objects.len());
+                    e.focus(Some(e.scene.objects.len()));
                     e.scene.objects.push(o)
                 }
-                e.selected()?.texture = Some(im);
+                e.many(|o| o.texture = Some(im.clone()))?;
                 Ok(())
             })?;
             self.tab = 1;
@@ -395,8 +441,7 @@ impl App {
             self.reset(Scene::default(), "Untitled", None)
         }
         self.change(|e| {
-            e.id = Some(e.scene.objects.len());
-            e.face = None;
+            e.focus(Some(e.scene.objects.len()));
             e.scene.objects.extend(batch.objects);
             e.scene.frame(None);
             Ok(())
@@ -443,6 +488,7 @@ impl App {
                 _ if self.home => return None,
                 90 if !shift => Undo,
                 89 | 90 => Redo,
+                65 => All,
                 68 => Duplicate,
                 69 => Export,
                 _ => return None,
@@ -457,7 +503,8 @@ impl App {
             71 => Tool(2),
             82 => Tool(3),
             83 => Tool(4),
-            9 => Mode(!self.face_mode),
+            9 => Mode(!self.face_mode && !self.points),
+            86 => Points,
             70 => Frame,
             65 => Fit,
             69 if self.face_mode => Extrude,
@@ -466,7 +513,7 @@ impl App {
             80 => Ortho,
             49..=52 => Angle(k - 49),
             46 if self.face_mode => DropFace,
-            46 => Remove,
+            46 if !self.points => Remove,
             113 => Rename,
             112 => Help,
             _ => return None,
@@ -506,13 +553,18 @@ impl App {
                 .min(self.edit.scene.objects.len().saturating_sub(self.rows))
         }
         if self.stage.has(x, y) {
-            let steps = self.wheel.ticks(100, d);
-            if steps == 0 {
-                return;
-            }
+            let r = self.stage;
             let old = self.edit.clone();
             let c = &mut self.edit.scene.camera;
-            c.distance = (c.distance * 0.88f32.powi(steps as i32)).clamp(0.05, 50000.);
+            c.zoom_at(
+                (x - r.l) as f32 - r.w() as f32 * 0.5,
+                (y - r.t) as f32 - r.h() as f32 * 0.5,
+                r.h() as f32,
+                f32::from(d) / 120.,
+            );
+            if old.scene.camera == *c {
+                return;
+            }
             if self.draft.is_none() || self.edit.rev == self.saved || !self.redo.is_empty() {
                 let _ = self.commit(old);
             }
@@ -541,6 +593,13 @@ impl App {
             20 => (0.01, 0.95, 0.01, self.inset),
             21 => (-180., 180., 0.1, s.camera.yaw),
             22 => (-90., 90., 0.1, s.camera.pitch),
+            23..=25 => (
+                -5.,
+                5.,
+                0.01,
+                o?.mesh.points.get(self.edit.vertex?)?.get(i - 23),
+            ),
+            26..=28 => (-10., 10., 0.01, self.edit.pivot(false, false)?.get(i - 26)),
             _ => return None,
         };
         Some(Range {
@@ -556,8 +615,8 @@ impl App {
             0..=2 => self.edit.selected()?.pos.set(i, v),
             3..=5 => self.edit.selected()?.rotation.set(i - 3, v),
             6..=8 => self.edit.selected()?.scale.set(i - 6, v),
-            9 => self.edit.selected()?.metal = v,
-            10 => self.edit.selected()?.rough = v,
+            9 => self.edit.many(|o| o.metal = v)?,
+            10 => self.edit.many(|o| o.rough = v)?,
             11 => s.sun = v,
             12 => s.elevation = v,
             13 => s.power = v,
@@ -570,6 +629,18 @@ impl App {
             20 => self.inset = v,
             21 => s.camera.yaw = v,
             22 => s.camera.pitch = v,
+            23..=25 => {
+                let id = self.edit.vertex.ok_or("Select a vertex first.")?;
+                self.edit.selected()?.edit().points[id].set(i - 23, v)
+            }
+            26..=28 => {
+                let p = self
+                    .edit
+                    .pivot(false, false)
+                    .ok_or("Select an object first.")?;
+                let delta = AXES[i - 26] * (v - p.get(i - 26));
+                self.edit.many(|o| o.pos = o.pos + delta)?
+            }
             _ => return Err(BAD.into()),
         }
         self.refresh = true;
@@ -591,7 +662,7 @@ impl App {
         };
         let v = text.trim().parse::<f32>().map_err(|_| "Enter a number.")?;
         let (min, max) = match i {
-            0..=2 | 16 => (-99999., 99999.),
+            0..=2 | 16 | 23..=28 => (-99999., 99999.),
             6..=8 => (0.001, 10000.),
             18 => (0.05, 50000.),
             _ => (r.min, r.max),
@@ -624,7 +695,9 @@ impl App {
 
     fn begin(&mut self, a: A, x: i32, y: i32) {
         let axis = if let Axis(i) = a { Some(i) } else { None };
-        let kind = if key(16) && self.tool == 0 {
+        let kind = if matches!(a, Handle(_)) {
+            2
+        } else if key(16) && self.tool == 0 {
             1
         } else {
             self.tool
@@ -636,6 +709,8 @@ impl App {
             kind,
             slide: None,
             axis,
+            toggle: key(16) || key(17),
+            handle: matches!(a, Handle(_)),
         })
     }
     pub fn motion(&mut self, x: i32, y: i32) {
@@ -643,7 +718,13 @@ impl App {
         if let Some((i, slider)) = &mut d.slide {
             let i = *i;
             let n = slider.update(x, key(16));
-            if let Some(r) = self.range(i) {
+            if n == slider.original {
+                self.edit = d.start.clone();
+                if matches!(i, 19 | 20) {
+                    let _ = self.set(i, n as f32 * 0.01);
+                }
+                self.refresh = true;
+            } else if let Some(r) = self.range(i) {
                 let _ = self.set(i, (n as f32 * r.step).clamp(r.min, r.max));
             }
             return;
@@ -664,48 +745,13 @@ impl App {
                 c.pitch = (cam.pitch + dy * 0.38).clamp(-90., 90.)
             }
             1 => c.target = cam.target - v,
-            _ => {
-                if let (Some(prev), Ok(o)) = (d.start.obj(), self.edit.selected()) {
-                    let axis = d.axis.or_else(|| (0..3).find(|&i| key(88 + i as i32)));
-                    match d.kind {
-                        2 => {
-                            o.pos = prev.pos
-                                + if let Some(i) = axis {
-                                    let a = AXES[i];
-                                    let [right, up, _] = cam.axes();
-                                    let k = a.dot(right).powi(2) + a.dot(up).powi(2);
-                                    if k > 0.02 {
-                                        a * (a.dot(v) / k)
-                                    } else {
-                                        a * (-dy * cam.height() / self.stage.h() as f32)
-                                    }
-                                } else {
-                                    v
-                                };
-                            if key(17) {
-                                for i in 0..3 {
-                                    o.pos.set(i, (o.pos.get(i) * 10.).round() * 0.1)
-                                }
-                            }
-                        }
-                        3 => {
-                            let i = axis.unwrap_or(1);
-                            let n = prev.rotation.get(i) + (dx - dy) * 0.5;
-                            o.rotation
-                                .set(i, wrap(if key(17) { (n / 15.).round() * 15. } else { n }))
-                        }
-                        _ => {
-                            let scale = ((dx - dy) * 0.009).exp();
-                            for i in 0..3 {
-                                if axis.is_none_or(|j| j == i) {
-                                    o.scale
-                                        .set(i, (prev.scale.get(i) * scale).clamp(0.001, 10000.))
-                                }
-                            }
-                        }
-                    }
-                }
-            }
+            _ => d.transform(
+                &mut self.edit,
+                self.face_mode,
+                self.points,
+                self.stage.h() as f32,
+                (dx, dy),
+            ),
         }
         self.refresh = true
     }
@@ -726,25 +772,8 @@ impl App {
             if let Err(err) = self.commit(d.start) {
                 self.status = err
             }
-        } else if d.slide.is_none() && d.axis.is_none() {
-            let r = self.stage;
-            let result = pick(
-                &self.edit.scene,
-                (d.x - r.l) as f32 / r.w() as f32,
-                (d.y - r.t) as f32 / r.h() as f32,
-                r.w() as f32 / r.h() as f32,
-            );
-            if let Some((i, f)) = result {
-                self.edit.id = Some(i);
-                self.edit.face = Some(f);
-                self.reveal();
-                if self.face_mode {
-                    self.tab = 0
-                }
-            } else {
-                self.edit.id = None;
-                self.edit.face = None
-            }
+        } else if d.slide.is_none() && d.axis.is_none() && !d.handle {
+            self.pick_at(d.x, d.y, d.toggle)
         }
     }
     pub fn action(&mut self, a: A, x: i32, y: i32, double: bool) -> Result<()> {
@@ -820,9 +849,10 @@ impl App {
                 }
             }
             Help => {
-                message(self.h,"Click an object or face to select it. Drag to orbit (Q), Shift-drag to pan, wheel to zoom. F frames selection. A frames all.\n\nG moves, R rotates, S scales. Drag a colored axis or hold X, Y or Z. Ctrl snaps translation or rotation. Esc cancels.\n\nTab toggles face mode. Select a face, then E extrudes or I insets. Face depth uses local units. F2 renames. Ctrl+D duplicates.\n\nShift slows sliders. Click a number to type. Ctrl+wheel nudges. Ctrl+Shift+S saves a copy. Ctrl+E exports the active view. Use Camera frame to check the crop.",0x40);
+                message(self.h,"Shift-click adds or removes objects. Ctrl+A selects visible parts. V selects vertices. Drag a point or use G.\n\nClick an object or face to select it. Drag to orbit (Q), Shift-drag to pan, wheel to zoom. F frames selection. A frames all.\n\nG moves, R rotates, S scales. Drag a colored axis or hold X, Y or Z. Ctrl snaps translation or rotation. Esc cancels.\n\nTab toggles face mode. Select a face, then E extrudes or I insets. Face depth uses local units. F2 renames. Ctrl+D duplicates.\n\nShift slows sliders. Click a number to type. Ctrl+wheel nudges. Ctrl+Shift+S saves a copy. Ctrl+E exports the active view. Use Camera frame to check the crop.",0x40);
             }
             Undo | Redo => {
+                self.draft = None;
                 if a == Undo {
                     if let Some(e) = self.undo.pop_back() {
                         self.redo.push(std::mem::replace(&mut self.edit, e))
@@ -831,6 +861,10 @@ impl App {
                     self.undo.push_back(std::mem::replace(&mut self.edit, e))
                 }
                 self.reveal();
+                if self.edit.others.count() > 0 {
+                    self.points = false;
+                    self.face_mode = false
+                }
                 self.refresh = true
             }
             Insert(i) => {
@@ -841,19 +875,22 @@ impl App {
                         o.pos.1 = e.scene.floor_y;
                         o.scale = V(3., 1., 3.)
                     }
-                    e.id = Some(e.scene.objects.len());
+                    e.focus(Some(e.scene.objects.len()));
                     e.face = None;
                     e.scene.objects.push(o);
                     Ok(())
                 })?;
                 self.tab = 0;
                 self.face_mode = false;
+                self.points = false;
                 self.tool = 2;
             }
             Select(i) => {
                 if i < self.edit.scene.objects.len() {
-                    self.edit.id = Some(i);
-                    self.edit.face = None;
+                    self.edit.select(
+                        i,
+                        !double && !self.points && !self.face_mode && (key(16) || key(17)),
+                    );
                     self.refresh = true;
                     if double {
                         self.action(Rename, x, y, false)?
@@ -874,47 +911,135 @@ impl App {
                 }
             }
             Duplicate => {
-                self.change(|e| {
-                    let mut o = e.selected()?.clone();
-                    o.name = format!("{} copy", o.name.chars().take(94).collect::<String>());
-                    o.pos.0 += 0.4;
-                    e.id = Some(e.scene.objects.len());
-                    e.scene.objects.push(o);
-                    e.face = None;
-                    Ok(())
-                })?;
+                self.change(Edit::duplicate)?;
                 self.tool = 2;
-                self.face_mode = false
+                self.face_mode = false;
+                self.points = false;
+                self.tab = 0
             }
             Remove => self.change(|e| {
-                if let Some(id) = e.id {
-                    e.scene.objects.remove(id);
-                    e.id = e.scene.objects.len().checked_sub(1).map(|v| v.min(id));
-                    e.face = None
-                }
+                e.delete();
                 Ok(())
             })?,
             Ground | Reset | Pivot | Smooth | ClearTexture => self.change(|e| {
                 let floor = e.scene.floor_y;
-                let o = e.selected()?;
-                match a {
+                let smooth = !e.obj().is_some_and(|o| o.smooth);
+                let bottom = e
+                    .ids()
+                    .indices()
+                    .map(|i| e.scene.objects[i].bounds().0 .1)
+                    .fold(f32::INFINITY, f32::min);
+                e.many(|o| match a {
                     Reset => {
                         o.pos = ZERO;
                         o.rotation = ZERO;
                         o.scale = ONE
                     }
                     Pivot => o.center_pivot(),
-                    Smooth => o.smooth = !o.smooth,
-                    Ground => o.pos.1 += floor - o.bounds().0 .1,
+                    Smooth => o.smooth = smooth,
+                    Ground => o.pos.1 += floor - bottom,
                     _ => o.texture = None,
+                })
+            })?,
+            Mode(_) | Points => {
+                self.points = a == Points;
+                self.face_mode = a == Mode(true);
+                self.edit.others = Selection::default();
+                self.edit.vertex = None;
+                self.tab = 0;
+                self.tool = 0;
+                self.refresh = true;
+                self.status=if self.points{"Click a face to find its nearest vertex    /    Drag a point to move it    /    G for axis handles"}else if self.face_mode{"Select a face    /    E extrudes    /    I insets    /    G, R, S transform the face"}else{"Shift-click to select several objects    /    Ctrl+A selects all visible objects"}.into()
+            }
+            Handle(i) => {
+                if self.points && self.edit.obj().is_some_and(|o| i < o.mesh.points.len()) {
+                    self.edit.vertex = Some(i);
+                    self.begin(a, x, y);
+                    self.refresh = true
+                }
+            }
+            All => {
+                let ids: Selection = self
+                    .edit
+                    .scene
+                    .objects
+                    .iter()
+                    .enumerate()
+                    .filter_map(|(i, o)| o.visible.then_some(i))
+                    .collect();
+                let active = self
+                    .edit
+                    .id
+                    .filter(|&i| ids.contains(i))
+                    .or_else(|| ids.indices().next());
+                self.edit.focus(active);
+                self.edit.others = ids;
+                if let Some(i) = active {
+                    self.edit.others.toggle(i)
+                }
+                self.points = false;
+                self.face_mode = false;
+                self.tab = 0;
+                self.reveal();
+                self.refresh = true
+            }
+            Only | Show => self.change(|e| {
+                let ids = e.ids();
+                if a == Only && e.id.is_none() {
+                    return Err("Select an object first.".into());
+                }
+                for (i, o) in e.scene.objects.iter_mut().enumerate() {
+                    o.visible = a == Show || ids.contains(i)
                 }
                 Ok(())
             })?,
-            Mode(face) => {
-                self.face_mode = face;
-                self.tab = 0;
-                self.tool = 0;
-                self.refresh = true
+            Subdivide(smooth) => self.change(|e| e.divide(smooth))?,
+            Mirror(i) => self.change(|e| e.many(|o| o.edit().mirror(i)))?,
+            Align(i, space) => self.change(|e| e.align(i, space))?,
+            Finish(i) => self.change(|e| {
+                let (_, color, metal, rough) = FINISHES[i];
+                e.many(|o| {
+                    o.color = color;
+                    o.metal = metal;
+                    o.rough = rough
+                })
+            })?,
+            CopySurface => self.change(|e| {
+                let active = e.selected()?.clone();
+                e.many(|o| {
+                    o.color = active.color;
+                    o.metal = active.metal;
+                    o.rough = active.rough;
+                    o.texture = active.texture.clone()
+                })
+            })?,
+            Light(i) => self.change(|e| {
+                let s = &mut e.scene;
+                (
+                    s.sun,
+                    s.elevation,
+                    s.power,
+                    s.ambient,
+                    s.exposure,
+                    s.background,
+                ) = LIGHTS[i];
+                Ok(())
+            })?,
+            Store => {
+                self.bookmark = Some(self.edit.scene.camera);
+                self.status = "View stored for this session.".into()
+            }
+            Recall => {
+                if let Some(c) = self.bookmark {
+                    self.change(|e| {
+                        e.scene.camera = c;
+                        Ok(())
+                    })?
+                }
+            }
+            Tool(3 | 4) if self.points => {
+                self.status =
+                    "Vertices use Move. Switch to Face or Object to rotate and scale.".into()
             }
             Tool(i) => {
                 self.tool = i;
@@ -922,10 +1047,20 @@ impl App {
                 self.status=if i>1{"Drag in the viewport    /    X, Y, Z constrain    /    Ctrl snaps move and rotate    /    Esc cancels"}else{"Click to select    /    Drag to navigate    /    Wheel to zoom"}.into()
             }
             Stage | Axis(_) => self.begin(a, x, y),
-            Fit | Frame => self.change(|e| {
-                e.scene.frame(if a == Frame { e.id } else { None });
-                Ok(())
-            })?,
+            Fit | Frame => {
+                let aspect = self.stage.w() as f32 / self.stage.h().max(1) as f32;
+                self.change(|e| {
+                    e.scene.frame_selection(
+                        if a == Frame {
+                            e.ids()
+                        } else {
+                            Selection::default()
+                        },
+                        aspect,
+                    );
+                    Ok(())
+                })?
+            }
             Angle(i) => self.change(|e| {
                 let c = &mut e.scene.camera;
                 (c.yaw, c.pitch) = [(0., 0.), (90., 0.), (0., 90.), (35., 26.)][i];
@@ -987,6 +1122,8 @@ impl App {
                         kind: 0,
                         slide: Some((i, range.slide(*r))),
                         axis: None,
+                        toggle: false,
+                        handle: false,
                     });
                     self.motion(x, y)
                 }
@@ -1015,7 +1152,7 @@ impl App {
                     self.paint = c
                 } else {
                     self.change(|e| {
-                        e.selected()?.color = c;
+                        e.many(|o| o.color = c)?;
                         Ok(())
                     })?
                 }
@@ -1051,6 +1188,7 @@ impl App {
                 let (depth, inset, color) = (self.depth, self.inset, self.paint);
                 self.change(|e| {
                     let i = e.face.ok_or("Click a face in the viewport first.")?;
+                    e.vertex = None;
                     let m = e.selected()?.edit();
                     match a {
                         DropFace => {
@@ -1063,15 +1201,7 @@ impl App {
                         PaintFace | ClearFace => {
                             m.faces[i].color = (a == PaintFace).then_some(color)
                         }
-                        Flip => {
-                            let f = &mut m.faces[i];
-                            let count = f.count();
-                            f.ids[..count].reverse();
-                            f.uv[..count].reverse();
-                            if count == 3 {
-                                f.ids[3] = f.ids[2]
-                            }
-                        }
+                        Flip => m.faces[i].reverse(),
                         Inset => m.edit_face(i, 0., 1. - inset, true)?,
                         _ => {
                             if depth.abs() < 0.0001 {

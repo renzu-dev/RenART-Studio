@@ -2,6 +2,18 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.9.1 — 2026-12-29
+
+**RenART 3D** makes it easier to refine individual parts, line up an assembly and light a product shot.
+
+- Shift-click to select several objects. Move, rotate, scale, duplicate, align and distribute them together. Isolate hides everything outside the selection, including in exports.
+- Press V to move a vertex or enter exact coordinates. Transform a face, mirror a mesh, or subdivide with straight edges or Catmull-Clark smoothing.
+- Try six material finishes and four lighting setups. Store a camera view for the current session and recall it after close-up edits.
+- Zoom toward the pointer, even with small wheel movements. The preview reuses unchanged geometry and draws a faster draft during gestures. The launcher and 3D editor now load the example artwork from a bundled render.
+- Stills and settled previews gain reflections, contact shading and smoother texture sampling.
+
+Extract the complete ZIP into a new folder. Existing 0.9.0 R3D projects open without conversion. Lighting and surface changes can affect new renders of those projects. Keep previous exports for visual comparison. See [the updated 3D guide](https://github.com/renzu-dev/RenART-Studio/blob/v0.9.1/THREED.md).
+
 ## 0.9.0 — 2026-12-29
 
 **RenART 3D** is the seventh Windows editor. Choose **3D → Open example** to explore Solstice 35, a 46-part camera model. Try a different enamel finish, move the light and export a product shot.

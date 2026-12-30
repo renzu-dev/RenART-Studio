@@ -212,7 +212,7 @@ mod app {
                 orbit: crate::orbit::eclipse()?,
                 peaks: crate::peaks::cover()?,
                 sound: crate::sound::cover()?,
-                studio: renart_core::scene::cover(720, 380)?,
+                studio: io::memory_image(include_bytes!("../assets/solstice.png"))?,
                 surf: io::memory_image(include_bytes!("../assets/surf.jpg"))?,
             })
         }
@@ -290,7 +290,7 @@ mod app {
             s.label(rect(x + 49, 0, 180, header), "RenART Suite", FG, 20, 600, 0);
             s.label(
                 rect(x + width - 240, 0, 240, header),
-                "Windows x64      /      0.9.0",
+                "Windows x64      /      0.9.1",
                 SUB,
                 13,
                 450,

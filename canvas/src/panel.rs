@@ -69,7 +69,7 @@ impl Editor {
             s.fill(rect(x + 36, y + sh / 2 + 53, 45, 2), BLUE);
             s.label(
                 rect(x + 36, y + sh - 75, 240, 23),
-                "RenART Canvas    /    0.9.0",
+                "RenART Canvas    /    0.9.1",
                 0xdddddf,
                 14,
                 500,
@@ -92,7 +92,7 @@ impl Editor {
         s.label(rect(68, 0, 190, 60), "RenART Canvas", FG, 18, 600, 0);
         s.label(
             rect(w - 235, 0, 133, 60),
-            "Version 0.9.0",
+            "Version 0.9.1",
             MUTED,
             13,
             400,
