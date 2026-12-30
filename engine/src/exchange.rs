@@ -20,8 +20,11 @@ pub(crate) fn json(s: &str) -> String {
         .replace('"', "\\\"")
 }
 pub(crate) fn data(w: &mut impl Write, png: &[u8]) -> Result<()> {
-    const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     w.write_all(b"data:image/png;base64,")?;
+    base64(w, png)
+}
+pub(crate) fn base64(w: &mut impl Write, png: &[u8]) -> Result<()> {
+    const TABLE: &[u8] = b"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
     let mut buf = [0; 4096];
     for part in png.chunks(3072) {
         for (bytes, b) in part.chunks(3).zip(buf.chunks_mut(4)) {

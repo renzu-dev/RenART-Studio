@@ -231,7 +231,12 @@ pub fn choose(hwnd: H, save: bool, ext: &str) -> Option<PathBuf> {
         let mut raw = vec![0u16; 32768];
         let mut d: Dialog = zeroed();
         let filter = wide(match ext {
-            "audio"=>"Audio sessions and media\0*.raudio;*.wav;*.mp3;*.m4a;*.flac;*.aac;*.ogg;*.opus;*.aiff;*.mp4;*.mov;*.webm\0RenART Audio\0*.raudio\0",
+            "scene"=>"3D scenes and models\0*.r3d;*.glb;*.gltf;*.obj\0RenART 3D\0*.r3d\0",
+              "r3d"=>"RenART 3D project\0*.r3d\0",
+              "glb"=>"Binary glTF\0*.glb\0",
+              "gltf"=>"Embedded glTF\0*.gltf\0",
+              "obj"=>"Wavefront OBJ\0*.obj\0",
+              "audio"=>"Audio sessions and media\0*.raudio;*.wav;*.mp3;*.m4a;*.flac;*.aac;*.ogg;*.opus;*.aiff;*.mp4;*.mov;*.webm\0RenART Audio\0*.raudio\0",
               "raudio"=>"RenART Audio session\0*.raudio\0",
               "wav"=>"Stereo WAV\0*.wav\0",
               "flac"=>"FLAC audio\0*.flac\0",

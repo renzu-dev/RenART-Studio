@@ -1,16 +1,16 @@
 # RenART Suite
 
-**Six free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector and mix sound in Audio. All six run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
+**Seven free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector, mix sound in Audio and render models in 3D. All seven run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
 
 [**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
 
-![RenART Launcher showing six available editors and planned suite](docs/Launcher.png)
+![RenART Launcher showing seven available editors and the planned Layout app](docs/Launcher.png)
 
 ## Getting started
 
 1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for both ZIP archives.
 2. Extract the **entire ZIP**. Keep the Apps folder beside **RenART-Launcher.exe**.
-3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation**, **Vector** or **Audio**. Each also has a direct shortcut target in the Apps folder.
+3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio** or **3D**. Each also has a direct shortcut target in the Apps folder.
 4. For **Video**, install FFmpeg and FFprobe separately. See the [setup guide](VIDEO.md#set-up-once).
 
 [Quick start](START-HERE.md) · [File compatibility](INTERCHANGE.md) · [Roadmap](ROADMAP.md)
@@ -75,6 +75,14 @@ Mix with gain, pan, EQ, compression and echo. **Ctrl+E** exports stereo WAV, opt
 
 [Audio guide](AUDIO.md) · [Listen to After Hours](https://renzu-dev.github.io/RenART-Studio/#audio) · [Audio compatibility](INTERCHANGE.md#audio)
 
+## 3D
+
+![RenART 3D showing the Solstice 35 camera model and its material inspector](docs/3D.png)
+
+Choose **Open example** to explore a camera built from 46 separate parts. Select the enamel shell, change its color and drag to orbit. Open **Studio** to move the light or switch to a square camera frame. To build your own model, add a cube, press **Tab**, click a face and press **E** to extrude it. Save the editable scene as **R3D**.
+
+[3D guide](THREED.md) · [Example project and GLB](https://renzu-dev.github.io/RenART-Studio/#studio3d) · [3D compatibility](INTERCHANGE.md#3d)
+
 ## Shared controls
 
 | Gesture | Result |
@@ -85,7 +93,7 @@ Mix with gain, pan, EQ, compression and echo. **Ctrl+E** exports stereo WAV, opt
 | Esc during a drag | Cancel the change |
 | Ctrl+Z | Undo the last completed edit |
 
-During a drag Canvas and Photo show a smaller live preview and skip outdated requests. Detail returns on release. Exports use the source and final settings. [How the sliders work](docs/INTERACTION.md)
+During a drag Canvas, Photo and 3D show a smaller live preview and skip outdated requests. Detail returns on release. Exports use the source and final settings. [How the sliders work](docs/INTERACTION.md)
 
 ## Preview limits
 
@@ -94,16 +102,17 @@ During a drag Canvas and Photo show a smaller live preview and skip outdated req
 - Video needs a local FFmpeg build with FFprobe, libx264 and AAC. This first version supports 30 fps, up to 40 picture cuts, one artwork overlay and one soundtrack in addition to clip audio.
 - Animation bakes text and masks into each layer. Only MP4 needs FFmpeg with libx264. Lottie is export only.
 - Vector supports a subset of SVG. Text becomes editable outlines. Placed PSD and LYR layers retain pixels. PDF is export only.
+- 3D supports static models up to 200,000 triangles and one embedded glTF buffer. The CPU renderer produces stills. PSD textures are flattened.
 - Audio supports 24 tracks and 30 minutes of source audio per session at 48 kHz, 16-bit stereo. Recording pauses playback. WAV works on its own. Compressed formats require FFmpeg.
 - Save often. There is no automatic crash recovery. Keep a backup before trying the preview on important work.
 
 ## What's next
 
-3D is next on the [roadmap](ROADMAP.md), followed by Layout. Their launcher cards show previews.
+Layout is next on the [roadmap](ROADMAP.md). Its launcher card is a preview.
 
 ## Build and contribute
 
-Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all seven binaries together.
+Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all eight binaries together.
 
 ~~~powershell
 cargo fmt --all -- --check

@@ -1,6 +1,6 @@
 # RenART Suite roadmap
 
-Canvas, Photo, Video, Animation, Vector and Audio ship as separate Windows executables with the same Rust engine. 3D is next in the planned sequence. The [workflow references](docs/WORKFLOWS.md) describe how to build each new app consistently. Check the [interchange guide](INTERCHANGE.md) for current support.
+Canvas, Photo, Video, Animation, Vector, Audio and 3D ship as separate Windows executables with the same Rust engine. Layout is next in the planned sequence. The [workflow references](docs/WORKFLOWS.md) describe how to build each new app consistently. Check the [interchange guide](INTERCHANGE.md) for current support.
 
 | Application | First usable workflow | Format targets |
 | --- | --- | --- |
@@ -10,7 +10,7 @@ Canvas, Photo, Video, Animation, Vector and Audio ship as separate Windows execu
 | Animation | Available. Animate layers on the stage, retime keys, compare poses and render transparent loops. Next explore independent property keys, curve editing and drawing exposures. | RANIM projects, layered LYR and PSD input, animated Lottie export, APNG, PNG sequences, MP4 and PSD or OpenRaster snapshots. |
 | Vector | Available. Draw paths, combine objects, outline lettering, position layered artwork and export a scalable illustration. Next explore live text, nested groups and broader SVG paint support. | SVG read and write, vector PDF export, transparent PNG and raster-layer PSD or LYR exchange. |
 | Audio | Available. Record a take, trim and mix tracks or export a passage. Next explore simultaneous playback during recording, device selection and longer sessions. | RAUDIO sessions, native PCM WAV, optional FFmpeg for FLAC and MP3, rendered stems with basic RPP and LOF export. Evaluate AAF exchange. |
-| 3D | Model, light and render a scene. | glTF, GLB, OBJ and layered image textures. |
+| 3D | Available. Edit transforms and faces, apply textures, light a scene and render a still. Next explore multi-selection and vertex tools. | R3D, static embedded glTF and GLB, OBJ, flattened PSD textures and single-layer PSD export. Explore linked resources and animation. |
 | Layout | Arrange multipage publications. | IDML exchange, PDF and placed PSD artwork. |
 
 Native Premiere Pro, After Effects and Lightroom catalog files are outside current support. Validate each proposed import and export against redistributable fixtures and independent applications. Preserve originals, report unsupported features and offer the saved PSD composite as a fallback where available.

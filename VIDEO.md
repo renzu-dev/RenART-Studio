@@ -1,4 +1,4 @@
-# RenART Video 0.8.0
+# RenART Video 0.9.0
 
 Cut footage, place a title from Canvas and mix a soundtrack. Video works locally on Windows x64. Start it in RenART Launcher or run **Apps/Video/RenART-Video.exe**.
 

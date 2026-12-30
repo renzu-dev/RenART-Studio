@@ -10,12 +10,18 @@ cargo build --workspace --release --locked
 .\target\release\renart-launcher.exe
 ~~~
 
-Build all seven binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
+Build all eight binaries before starting the launcher. For a scripted export, use a new destination filename. The source can be LYR or PSD. Errors show a native dialog and return a nonzero exit code.
 
 ~~~powershell
 .\target\release\renart-canvas.exe --render .\cover.lyr .\cover.psd
 .\target\release\renart-canvas.exe --render .\cover.psd .\cover.png
 ~~~
+
+3D accepts a scene or the built-in example. Command-line stills use the 1920 × 1080 studio view. Use a new destination path.
+
+    renart-3d.exe --render --example Solstice.r3d
+    renart-3d.exe --render Solstice.r3d camera.glb
+    renart-3d.exe --render Solstice.r3d camera.png
 
 Audio renders a session or converts a local audio file to a new output path. The built-in example works without external codecs. Use a new directory ending in .stems for a stem export.
 
@@ -71,8 +77,10 @@ On macOS or Linux, use **cargo test --locked -p renart-core** to exercise the pl
 | canvas/src/vector.rs and canvas/src/vector/ | Vector workspace, input tools, type outlines, GDI+ renderer and sample art |
 | engine/src/audio.rs and engine/src/audio/ | Immutable takes, editing, waveform peaks, effects, session codec and WAV |
 | canvas/src/audio.rs and canvas/src/audio/ | Multitrack workspace, playback, capture and file exchange |
-| canvas/src/editor_window.rs | Shared Vector and Audio event loop, keyboard handling and inline fields |
-| canvas/src/file_ui.rs | Shared Photo, Video, Animation, Vector and Audio file dialogs, recent files and text I/O |
+| engine/src/scene.rs and engine/src/scene/ | Editable meshes, materials, CPU rendering, R3D and static model exchange |
+| canvas/src/studio3d.rs and canvas/src/studio3d/ | 3D viewport, selection, inspector, preview and export |
+| canvas/src/editor_window.rs | Shared Vector, Audio and 3D event loop, keyboard handling and inline fields |
+| canvas/src/file_ui.rs | Shared Photo, Video, Animation, Vector, Audio and 3D file dialogs, recent files and text I/O |
 | canvas/src/launcher.rs | Native application selector and desktop process launch |
 | canvas/src/icons.rs, dock.rs and inspector.rs | Toolbar, dock, color and mask interaction |
 | canvas/src/desktop.rs and win.rs | Message loop, platform bindings and native controls |

@@ -1,4 +1,4 @@
-# RenART Animation 0.8.0
+# RenART Animation 0.9.0
 
 Open **Animation** from RenART Launcher or start **Apps/Animation/RenART-Animation.exe** directly. Projects and rendering stay on your computer. The built-in example and transparent exports work without installing any codecs.
 

@@ -10,6 +10,7 @@ pub mod motion;
 pub mod project;
 pub mod psd;
 mod rows;
+pub mod scene;
 pub mod timeline;
 pub mod tools;
 pub mod vector;

@@ -116,7 +116,7 @@ mod app {
             "3D modeling",
             "Model, light and render three-dimensional scenes.",
             0xffcf4a,
-            None
+            Some("RenART-3D.exe")
         ),
         app!(
             "Layout",
@@ -173,6 +173,7 @@ mod app {
         orbit: Image,
         peaks: Image,
         sound: Image,
+        studio: Image,
     }
     fn icon(s: &Surface, img: &Image, x: i32, y: i32, size: i32) {
         s.shade(rect(x, y, size, size), |u, v, bg| {
@@ -211,6 +212,7 @@ mod app {
                 orbit: crate::orbit::eclipse()?,
                 peaks: crate::peaks::cover()?,
                 sound: crate::sound::cover()?,
+                studio: renart_core::scene::cover(720, 380)?,
                 surf: io::memory_image(include_bytes!("../assets/surf.jpg"))?,
             })
         }
@@ -236,11 +238,11 @@ mod app {
                     }
                 }
                 Action::File => {
-                    let index = if self.selected <= 5 { self.selected } else { 0 };
+                    let index = if self.selected <= 6 { self.selected } else { 0 };
                     if let Some(path) = io::choose(
                         h,
                         false,
-                        ["lyr", "photo", "video", "ranim", "vector", "audio"][index],
+                        ["lyr", "photo", "video", "ranim", "vector", "audio", "scene"][index],
                     ) {
                         open(index, Some(&path))?
                     }
@@ -250,6 +252,8 @@ mod app {
         }
         fn button(&mut self, s: &Surface, r: R, a: Action, title: &str, primary: bool) {
             let c = match (primary, self.over == Some(a)) {
+                (true, true) if self.selected == 6 => 0xbc7815,
+                (true, false) if self.selected == 6 => 0x975804,
                 (true, true) if self.selected == 5 => 0x42823a,
                 (true, false) if self.selected == 5 => 0x356831,
                 (true, true) if self.selected == 4 => 0xbf3b79,
@@ -286,7 +290,7 @@ mod app {
             s.label(rect(x + 49, 0, 180, header), "RenART Suite", FG, 20, 600, 0);
             s.label(
                 rect(x + width - 240, 0, 240, header),
-                "Windows x64      /      0.8.0",
+                "Windows x64      /      0.9.0",
                 SUB,
                 13,
                 450,
@@ -298,9 +302,11 @@ mod app {
             let a = &APPS[self.selected];
             let c = a.accent;
             s.rounded(hero, 0x0a0d12, 0x343a43, 24);
-            if self.selected <= 5 {
+            if self.selected <= 6 {
                 let art = if self.selected == 0 {
                     &self.art
+                } else if self.selected == 6 {
+                    &self.studio
                 } else if self.selected == 5 {
                     &self.sound
                 } else if self.selected == 4 {
@@ -391,7 +397,9 @@ mod app {
                 rect(left, by, 149, 39),
                 Action::Start,
                 if launch {
-                    if self.selected == 5 {
+                    if self.selected == 6 {
+                        "Launch 3D"
+                    } else if self.selected == 5 {
                         "Launch Audio"
                     } else if self.selected == 4 {
                         "Launch Vector"
@@ -430,7 +438,7 @@ mod app {
             );
             s.label(
                 rect(x + width - 235, hero.b, 235, heading),
-                "6 available     /     2 planned",
+                "7 available     /     1 planned",
                 SUB,
                 13,
                 450,
@@ -663,6 +671,7 @@ mod app {
                 (1110, 775, 3),
                 (1120, 775, 4),
                 (1000, 705, 5),
+                (1112, 770, 6),
             ] {
                 let mut s = Surface::new(w, h)?;
                 home.selected = i;
@@ -678,17 +687,16 @@ mod app {
                     )?
                 }
             }
-            home.activate(0, Action::App(6))?;
-            assert_eq!(home.selected, 6);
+            home.activate(0, Action::App(7))?;
+            assert_eq!(home.selected, 7);
             home.activate(0, Action::Start)?;
             assert_eq!(home.selected, 0);
             assert_eq!(APPS[2].binary, Some("RenART-Video.exe"));
             assert_eq!(APPS[3].binary, Some("RenART-Animation.exe"));
             assert_eq!(APPS[4].binary, Some("RenART-Vector.exe"));
             assert_eq!(APPS[5].binary, Some("RenART-Audio.exe"));
-            for i in 6..8 {
-                assert!(resolve(Path::new("."), i).is_none())
-            }
+            assert_eq!(APPS[6].binary, Some("RenART-3D.exe"));
+            assert!(resolve(Path::new("."), 7).is_none());
             Ok(())
         }
     }

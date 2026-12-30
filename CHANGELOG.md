@@ -2,6 +2,17 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.9.0 — 2026-12-29
+
+**RenART 3D** is the seventh Windows editor. Choose **3D → Open example** to explore Solstice 35, a 46-part camera model. Try a different enamel finish, move the light and export a product shot.
+
+- Build with seven starting shapes. Move along an axis, inset, extrude, push, flip or assign a face color. Undo works on completed gestures.
+- Adjust roughness and metallic response. Apply a flattened PSD or Canvas texture. Use the active camera frame for stills up to 4K.
+- Save self-contained R3D projects. Import and export static OBJ, GLB and embedded glTF models. Export PNG, JPEG or single-layer PSD and LYR renders.
+- Launch 3D from the updated launcher or directly with its own icon. The website includes the example project, GLB and a screenshot.
+
+Extract the whole ZIP into a new folder. Keep existing projects and original media. No migration is required. See [the 3D guide](https://github.com/renzu-dev/RenART-Studio/blob/v0.9.0/THREED.md) for supported formats and limits.
+
 ## 0.8.0 — 2026-12-29
 
 **RenART Audio** joins the suite as the sixth Windows editor. Open **Audio → Open example** and press **Space** to hear After Hours, an original five-track session.

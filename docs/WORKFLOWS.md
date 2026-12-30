@@ -17,12 +17,13 @@ Before starting each editor, verify the relevant workflow in public product docu
 
 - **Vector** uses the [Illustrator Pen workflow](https://helpx.adobe.com/illustrator/using/tool-techniques/pen-tool.html) and [Affinity Boolean operations](https://www.affinity.studio/help/object-control-join/) as references. Test curve handles, shape combinations, grouping and undo. Reopen the 25-object Ascent sample, inspect the SVG with a browser, render the PDF independently and compare both with the exported PNG.
 
+- **Audio** uses the shared editor controls for arranging clips, recording and mixing. Reference workflows include [Audition multitrack editing](https://helpx.adobe.com/uk/audition/desktop/mixing-multitrack-sessions/arranging-editing-multitrack-clips.html) and [Audacity LOF](https://manual.audacityteam.org/man/lof_files.html). After Hours exercises track stems and mix export.
+- **3D** uses the Canvas home and inspector pattern with a scene list and viewport. Study [Blender face extrusion](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/extrude_faces.html), [Maya material assignment](https://help.autodesk.com/view/MAYAUL/2026/ENU/?guid=GUID-D41AF807-F7CB-447E-BACC-7F0867C14E8D) and the [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html). In Solstice 35 select and extrude a face, undo, adjust a material and export the model. Check vertex bounds, unit normals, UV counts and triangle totals independently.
+
 ## Planned studies
 
 The pairs below are starting points for future research. Each workflow ends in a testable deliverable.
 
 | App | Professional references to check | First test |
 | --- | --- | --- |
-| Audio | REAPER and Audition | Record, trim, crossfade and mix down two tracks. |
-| 3D | Blender and Maya | Edit a mesh, assign a material and export an asset. |
 | Layout | InDesign and Affinity Publisher | Link text frames, place artwork and export a multipage PDF. |

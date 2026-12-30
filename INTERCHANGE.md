@@ -1,4 +1,16 @@
-# File compatibility in RenART Suite 0.8.0
+# File compatibility in RenART Suite 0.9.0
+
+## 3D
+
+| Format | Open | Export | Scope |
+| --- | --- | --- | --- |
+| R3D v1 | Yes | Yes | Editable meshes, materials, visibility, embedded textures, active camera and lighting. |
+| Wavefront OBJ | Yes | Yes | Positions, UVs, object and group names, triangles and quads. Larger convex polygons import as a triangle fan. Relative indices supported. No MTL or vertex normals. |
+| GLB and embedded glTF 2.0 | Subset | Subset | Static triangle primitives in one embedded buffer. Float positions and UV0, optional unsigned indices, node transforms, basic metallic and roughness factors, base color and embedded image textures. Export uses visible objects, world-space vertices, normals, UVs and PNG textures. |
+| PNG, JPEG | Texture | Still | PNG can preserve a transparent background. JPEG uses the studio background. |
+| PSD and LYR | Composite | Still | Reads the rendered artwork as a texture. Writes a single rendered raster layer. |
+
+3D reads the default glTF scene, bakes node transforms, rebuilds normals and creates a separate object for each primitive. Material groups can split a mesh. Textures cover the base color. Exchange does not preserve the working camera, lighting, material extensions, alpha modes, animation, skins or morphs. External buffers, linked images, compressed geometry, sparse accessors and required extensions are unsupported. Save R3D to retain the editable scene. See [3D](THREED.md).
 
 ## Audio
 

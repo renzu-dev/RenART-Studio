@@ -1,12 +1,16 @@
-# RenART Suite 0.8.0
+# RenART Suite 0.9.0
 
-Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector** or **Audio**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. The two additional cards describe planned tools.
+Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio** or **3D**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. Layout is planned.
 
 ## Smooth adjustments
 
 Drag the handle to adjust or click the track to jump. Hold Shift while dragging for one-tenth speed, even after starting a drag. Press Esc to restore the starting value. A completed drag makes one undo step. Double-click to reset a tone slider to zero or opacity and mask density to 100%. Hold Ctrl and turn the wheel over the track for individual steps.
 
 During a drag, Canvas and Photo use a smaller live image and skip superseded requests. Detail returns automatically after release. Exports always render from the source and current settings.
+
+## 3D
+
+Choose **Open example** to inspect the Solstice 35 camera. Drag to orbit and scroll to zoom. Pick a finish in Material and adjust the light in Studio. **Ctrl+S** saves an editable R3D scene. **Ctrl+E** exports a static model or still. The direct shortcut is **Apps/3D/RenART-3D.exe**. See the [3D guide](THREED.md).
 
 ## Audio
 
