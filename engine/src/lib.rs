@@ -5,6 +5,7 @@ pub mod color;
 pub mod develop;
 pub mod exchange;
 mod inflate;
+pub mod layout;
 mod mask;
 pub mod motion;
 pub mod project;

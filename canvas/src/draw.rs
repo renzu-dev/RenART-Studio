@@ -69,7 +69,7 @@ impl Surface {
             std::slice::from_raw_parts_mut(self.data, (self.w * self.h) as usize)
         }
     }
-    #[cfg(test)]
+    #[allow(dead_code)] // Used by Layout exports and shared workspace tests.
     pub fn capture(&mut self) -> Result<Image> {
         let mut img = Image::new(self.w as u32, self.h as u32, 0)?;
         for (d, s) in img.data().iter_mut().zip(self.pixels()) {

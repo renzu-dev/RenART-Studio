@@ -1,12 +1,16 @@
-# RenART Suite 0.9.1
+# RenART Suite 0.10.0
 
-Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio** or **3D**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file. Layout is planned.
+Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio**, **3D** or **Layout**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file.
 
 ## Smooth adjustments
 
 Drag the handle to adjust or click the track to jump. Hold Shift while dragging for one-tenth speed, even after starting a drag. Press Esc to restore the starting value. A completed drag makes one undo step. Double-click to reset a tone slider to zero or opacity and mask density to 100%. Hold Ctrl and turn the wheel over the track for individual steps.
 
 During a drag, Canvas and Photo use a smaller live image and skip superseded requests. Detail returns automatically after release. Exports always render from the source and current settings.
+
+## Layout
+
+Choose **Open example** for the three-page Tideline magazine. Double-click text to edit and press **Ctrl+Enter** to apply. **T** draws a text frame and **Ctrl+I** places artwork. Use **Flow +** to continue an article. Check **Preflight**, save an editable RLAYOUT with **Ctrl+S**, then press **Ctrl+E** for a PDF. The direct shortcut is **Apps/Layout/RenART-Layout.exe**. See the [Layout guide](LAYOUT.md).
 
 ## 3D
 

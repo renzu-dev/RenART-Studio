@@ -85,19 +85,31 @@ struct Field {
     window: H,
     font: H,
     index: usize,
+    multiline: bool,
 }
 impl Field {
     fn new(h: H, index: usize, r: R, value: &str) -> Option<Self> {
         unsafe {
+            // The reserved field accepts full paragraphs and keeps Enter for line breaks.
+            let multiline = index == usize::MAX;
+            let initial = if multiline {
+                value.replace('\n', "\r\n")
+            } else {
+                value.to_owned()
+            };
             let window = CreateWindowExW(
                 0x200,
                 wide("EDIT").as_ptr(),
-                wide(value).as_ptr(),
-                0x50800080,
+                wide(initial).as_ptr(),
+                if multiline { 0x50a01044 } else { 0x50800080 },
                 r.l,
-                r.t + (r.h() - 25) / 2,
+                if multiline {
+                    r.t
+                } else {
+                    r.t + (r.h() - 25) / 2
+                },
                 r.w(),
-                25,
+                if multiline { r.h() } else { 25 },
                 h,
                 0,
                 GetModuleHandleW(null()),
@@ -106,22 +118,23 @@ impl Field {
             if window == 0 {
                 return None;
             }
-            let font = font("Segoe UI", 13, 400);
+            let font = font("Segoe UI", if multiline { 17 } else { 13 }, 400);
             SendMessageW(window, 0x30, font as usize, 1);
-            SendMessageW(window, 0xc5, 112, 0);
+            SendMessageW(window, 0xc5, if multiline { 65530 } else { 112 }, 0);
             SetFocus(window);
             SendMessageW(window, 0xb1, 0, -1);
             Some(Self {
                 window,
                 font,
                 index,
+                multiline,
             })
         }
     }
     fn finish(self, h: H, app: &mut App, commit: bool) -> Result<()> {
-        let mut buf = [0u16; 120];
+        let mut buf = vec![0u16; if self.multiline { 65536 } else { 120 }];
         let n = unsafe {
-            let n = GetWindowTextW(self.window, buf.as_mut_ptr(), 120);
+            let n = GetWindowTextW(self.window, buf.as_mut_ptr(), buf.len() as i32);
             DestroyWindow(self.window);
             DeleteObject(self.font);
             SetFocus(h);
@@ -163,7 +176,13 @@ pub fn run() -> Result<()> {
         let mut field: Option<Field> = None;
         while GetMessageW(&mut m, 0, 0, 0) > 0 {
             if let Some(e) = &field {
-                let key = m.hwnd == e.window && m.msg == 0x100 && matches!(m.wp, 13 | 27 | 9);
+                let editing = m.hwnd == e.window && m.msg == 0x100;
+                if editing && e.multiline && m.wp == 65 && key(17) {
+                    SendMessageW(e.window, 0xb1, 0, -1);
+                    continue;
+                }
+                let key = editing
+                    && (matches!(m.wp, 27 | 9) || (m.wp == 13 && (!e.multiline || key(17))));
                 let outside =
                     m.hwnd == h && matches!(m.msg, 0x201 | 0x203 | 0x20a | 0x233 | ASK_CLOSE);
                 if key || outside {

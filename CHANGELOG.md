@@ -2,6 +2,18 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.10.0 — 2026-12-30
+
+**RenART Layout** is the eighth Windows editor. Open **Layout → Open example** for Tideline, an editable three-page magazine.
+
+- Design pages with linked text frames, multiple columns, picture frames, rectangles, margins, bleed and automatic page numbers.
+- Reorder pages, align frames to guides and check overset text, off-page objects and image resolution before export.
+- Save editable RLAYOUT publications with embedded artwork. Import simple text and page geometry from IDML. Place flattened PSD or Canvas artwork and UTF-8 text.
+- Export a multipage RGB PDF with selectable Western European text or choose a raster PDF for other characters. Send the current page to PNG, JPEG, PSD or LYR.
+- Launch Layout from the suite or its own executable. Download the example project and PDF from the updated site.
+
+Extract the entire ZIP into a new folder. Existing project formats are unchanged. Retain original InDesign documents and linked media. IDML import omits images and complex formatting. See the [Layout guide](https://github.com/renzu-dev/RenART-Studio/blob/v0.10.0/LAYOUT.md) for limits and shortcuts.
+
 ## 0.9.1 — 2026-12-29
 
 **RenART 3D** makes it easier to refine individual parts, line up an assembly and light a product shot.

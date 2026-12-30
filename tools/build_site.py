@@ -25,13 +25,14 @@ EXES = {
     "Apps/Animation/RenART-Animation.exe": "renart-animation.exe",
     "Apps/Vector/RenART-Vector.exe": "renart-vector.exe",
     "Apps/Audio/RenART-Audio.exe": "renart-audio.exe",
+    "Apps/Layout/RenART-Layout.exe": "renart-layout.exe",
     "Apps/3D/RenART-3D.exe": "renart-3d.exe",
 }
 CAPTURES = {"Launcher": "launcher-1100.png", "Canvas": "renart-1366.png",
             "Photo": "photo-develop.png", "Video": "video-edit.png",
             "Animation": "animation-edit.png", "Vector": "vector-edit.png",
-            "Audio": "audio-edit.png", "3D": "3d-edit.png"}
-GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "VECTOR.md", "AUDIO.md", "THREED.md", "LICENSE", "INTERCHANGE.md")
+            "Audio": "audio-edit.png", "3D": "3d-edit.png", "Layout": "layout-edit.png"}
+GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "VECTOR.md", "AUDIO.md", "THREED.md", "LAYOUT.md", "LICENSE", "INTERCHANGE.md")
 SAMPLE = ("Coastal-study.rvideo", "Opening.psd", "surf.jpg", "kingfisher.jpg")
 
 
@@ -120,7 +121,7 @@ def embed(site, page):
     if audio.is_file():
         player = "data:audio/wav;base64," + b64encode(audio.read_bytes()).decode()
         page = page.replace("assets/after-hours.wav", player)
-    for name in ("Solstice.r3d", "Solstice.glb"):
+    for name in ("Solstice.r3d", "Solstice.glb", "Tideline.rlayout", "Tideline.pdf"):
         model = site / "downloads" / name
         if model.is_file():
             url = "data:application/octet-stream;base64," + b64encode(model.read_bytes()).decode()
@@ -153,6 +154,12 @@ def render(site, offline=False):
         "UPDATES": "" if offline else (
             f'<div class="updates"><a href="{REPO}/releases/latest">Latest release ↗</a>'
             f'<a href="{REPO}/blob/main/CHANGELOG.md">Changelog ↗</a></div>'
+        ),
+        "PUBLICATION": (
+            '<p class="tip">Download Tideline &nbsp; '
+            '<a download href="downloads/Tideline.rlayout">Layout project</a> · '
+            '<a download href="downloads/Tideline.pdf">Magazine PDF</a></p>'
+            if (site / "downloads/Tideline.rlayout").is_file() else ""
         ),
         "MODELS": (
             '<p class="tip">Download Solstice 35 &nbsp; '
@@ -193,6 +200,7 @@ def build(site, args):
                     "canvas/src/animation.rs", "engine/src/motion.rs", "ANIMATION.md",
                     "canvas/src/vector.rs", "engine/src/vector.rs", "VECTOR.md",
                     "canvas/src/audio.rs", "engine/src/audio.rs", "AUDIO.md",
+                    "canvas/src/layout.rs", "engine/src/layout.rs", "LAYOUT.md",
                     "canvas/src/studio3d.rs", "engine/src/scene.rs", "THREED.md"]
         if z.testzip() or not all(PREFIX + "/" + name in z.namelist() for name in required):
             raise ValueError("Expected a committed source checkout")
@@ -206,7 +214,7 @@ def build(site, args):
         shutil.copyfile(ROOT / "canvas/assets" / name, assets / name)
     if args.screens:
         shutil.copyfile(args.screens / "After-Hours.wav", assets / "after-hours.wav")
-        for name in ("Solstice.r3d", "Solstice.glb"):
+        for name in ("Solstice.r3d", "Solstice.glb", "Tideline.rlayout", "Tideline.pdf"):
             shutil.copyfile(args.screens / name, downloads / name)
     for name, file in CAPTURES.items():
         image = args.screens / file if args.screens else ROOT / "docs" / (name + ".png")

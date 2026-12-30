@@ -1,4 +1,18 @@
-# File compatibility in RenART Suite 0.9.1
+# File compatibility in RenART Suite 0.10.0
+
+## Layout
+
+| Format | Open or place | Export | Scope |
+| --- | --- | --- | --- |
+| RLAYOUT v1 | Yes | Yes | Editable publication with embedded images and stories, page size, guides, frame order and appearance. |
+| IDML | Import only | No | Basic text recovery from UTF-8 XML in stored or deflated ZIP packages. Up to 16 MiB of supported XML. |
+| INDD, AFPUB | No | No | Native projects are unsupported. Keep originals. |
+| PDF | No | Yes | Multipage RGB, standard Western European type and vector shapes. Optional bleed and trim boxes or a flattened raster PDF. |
+| PSD and LYR | Place composite | Current page | One rendered layer on export. |
+| PNG, JPEG | Place | Current page | Embedded RGB pictures. BMP and TIFF can also be placed. |
+| TXT | Place | No | UTF-8 text in a new frame. |
+
+The IDML importer reads basic equal-sized pages, axis-aligned text frames, simple content and paragraph breaks. Text uses one approximate size and weight per story. It skips graphics, parent pages, tables, complex styles, grouped transforms and external resources. Review line breaks, reading order, unsupported markup and image placement. Save a new RLAYOUT file. Imports have been tested with generated IDML fixtures, not a full publishing round trip. See the [Layout guide](LAYOUT.md).
 
 ## 3D
 

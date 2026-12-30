@@ -1,4 +1,4 @@
-# RenART Audio 0.9.1
+# RenART Audio 0.10.0
 
 Open **Audio** in RenART Launcher or run **Apps/Audio/RenART-Audio.exe**. Audio starts on Home with recent sessions, an import button and a built-in example. No account or downloads are required for the example, recording, playback, WAV editing or project files.
 

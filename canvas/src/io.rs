@@ -231,6 +231,9 @@ pub fn choose(hwnd: H, save: bool, ext: &str) -> Option<PathBuf> {
         let mut raw = vec![0u16; 32768];
         let mut d: Dialog = zeroed();
         let filter = wide(match ext {
+            "layout"=>"RenART Layout and InDesign exchange\0*.rlayout;*.idml\0RenART publication\0*.rlayout\0IDML package\0*.idml\0",
+            "rlayout"=>"RenART publication\0*.rlayout\0",
+            "place"=>"Artwork and text\0*.psd;*.lyr;*.png;*.jpg;*.jpeg;*.tif;*.tiff;*.bmp;*.txt\0",
             "scene"=>"3D scenes and models\0*.r3d;*.glb;*.gltf;*.obj\0RenART 3D\0*.r3d\0",
               "r3d"=>"RenART 3D project\0*.r3d\0",
               "glb"=>"Binary glTF\0*.glb\0",

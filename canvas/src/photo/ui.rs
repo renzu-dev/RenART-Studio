@@ -110,7 +110,7 @@ impl App {
             label(
                 s,
                 rect(x + 36, r.b - 75, 300, 23),
-                "RenART Photo    /    0.9.1",
+                "RenART Photo    /    0.10.0",
                 FG,
             );
             s.label(
@@ -225,7 +225,7 @@ impl App {
         }
         s.label(
             rect(x, h - 59, width, 30),
-            "RenART Suite     /     Photo 0.9.1",
+            "RenART Suite     /     Photo 0.10.0",
             DIM,
             13,
             400,

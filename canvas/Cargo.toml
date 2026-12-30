@@ -1,6 +1,6 @@
 [package]
 name = "renart-canvas"
-version = "0.9.1"
+version = "0.10.0"
 default-run="renart-launcher"
 edition = "2021"
 license = "MIT"
@@ -36,6 +36,10 @@ path="src/audio.rs"
 [[bin]]
 name="renart-3d"
 path="src/studio3d.rs"
+
+[[bin]]
+name="renart-layout"
+path="src/layout.rs"
 
 [dependencies]
 renart-core = { path = "../engine" }

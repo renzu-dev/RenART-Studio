@@ -95,10 +95,22 @@ pub fn zlib(src: &[u8], dst: &mut [u8]) -> Result<()> {
     {
         return Err(BAD.into());
     }
-    let mut input = Input {
-        buf: &src[2..],
-        bit: 0,
-    };
+    let n = deflate(&src[2..], dst)?;
+    let mut a = 1u32;
+    let mut b = 0u32;
+    for &v in dst.iter() {
+        a = (a + v as u32) % 65521;
+        b = (b + a) % 65521
+    }
+    if src.get(n + 2..n + 6) != Some(((b << 16) | a).to_be_bytes().as_slice()) {
+        return Err(BAD.into());
+    }
+    Ok(())
+}
+
+/// Decode one raw deflate stream into a caller-bounded slice.
+pub(crate) fn deflate(src: &[u8], dst: &mut [u8]) -> Result<usize> {
+    let mut input = Input { buf: src, bit: 0 };
     let mut p = 0;
     loop {
         let last = input.read(1)?;
@@ -173,17 +185,10 @@ pub fn zlib(src: &[u8], dst: &mut [u8]) -> Result<()> {
         }
     }
     input.align();
-    let n = input.bit / 8;
-    let mut a = 1u32;
-    let mut b = 0u32;
-    for &v in dst.iter() {
-        a = (a + v as u32) % 65521;
-        b = (b + a) % 65521
-    }
-    if p != dst.len() || input.buf.get(n..n + 4) != Some(((b << 16) | a).to_be_bytes().as_slice()) {
+    if p != dst.len() {
         return Err(BAD.into());
     }
-    Ok(())
+    Ok(input.bit / 8)
 }
 
 #[test]

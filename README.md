@@ -1,16 +1,16 @@
 # RenART Suite
 
-**Seven free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector, mix sound in Audio and render models in 3D. All seven run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
+**Eight free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector, mix sound in Audio, render models in 3D and publish multipage documents in Layout. All eight run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
 
 [**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
 
-![RenART Launcher showing seven available editors and the planned Layout app](docs/Launcher.png)
+![RenART Launcher showing eight available editors](docs/Launcher.png)
 
 ## Getting started
 
 1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for both ZIP archives.
 2. Extract the **entire ZIP**. Keep the Apps folder beside **RenART-Launcher.exe**.
-3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio** or **3D**. Each also has a direct shortcut target in the Apps folder.
+3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio**, **3D** or **Layout**. Each also has a direct shortcut target in the Apps folder.
 4. For **Video**, install FFmpeg and FFprobe separately. See the [setup guide](VIDEO.md#set-up-once).
 
 [Quick start](START-HERE.md) · [File compatibility](INTERCHANGE.md) · [Roadmap](ROADMAP.md)
@@ -85,6 +85,14 @@ To build your own model, add a cube. Press **Tab**, click a face and press **E**
 
 [3D guide](THREED.md) · [Example project and GLB](https://renzu-dev.github.io/RenART-Studio/#studio3d) · [3D compatibility](INTERCHANGE.md#3d)
 
+## Layout
+
+![RenART Layout with Tideline's cover, page thumbnails and type inspector](docs/Layout.png)
+
+Choose **Open example** to edit a three-page field journal. Double-click the masthead, then press **Ctrl+Enter** to apply your changes. On page two, adjust the article’s columns and watch the story flow onto page three. **Preflight** flags text that does not fit and pictures below 144 ppi. Save the publication as **RLAYOUT** or press **Ctrl+E** for a multipage PDF.
+
+[Layout guide](LAYOUT.md) · [Example publication and PDF](https://renzu-dev.github.io/RenART-Studio/#layout) · [IDML and print limits](INTERCHANGE.md#layout)
+
 ## Shared controls
 
 | Gesture | Result |
@@ -105,16 +113,17 @@ During a drag Canvas, Photo and 3D show a smaller live preview and skip outdated
 - Animation bakes text and masks into each layer. Only MP4 needs FFmpeg with libx264. Lottie is export only.
 - Vector supports a subset of SVG. Text becomes editable outlines. Placed PSD and LYR layers retain pixels. PDF is export only.
 - 3D supports static models up to 200,000 triangles and one embedded glTF buffer. The CPU renderer produces stills. PSD textures are flattened.
+- Layout imports a text-only subset of IDML. Standard PDF export uses Western European text. For other characters, choose Raster PDF.
 - Audio supports 24 tracks and 30 minutes of source audio per session at 48 kHz, 16-bit stereo. Recording pauses playback. WAV works on its own. Compressed formats require FFmpeg.
 - Save often. There is no automatic crash recovery. Keep a backup before trying the preview on important work.
 
 ## What's next
 
-Layout is next on the [roadmap](ROADMAP.md). Its launcher card is a preview.
+The [roadmap](ROADMAP.md) covers recovery, editing tools, file compatibility and workflow improvements across the eight editors.
 
 ## Build and contribute
 
-Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all eight binaries together.
+Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all nine binaries together.
 
 ~~~powershell
 cargo fmt --all -- --check

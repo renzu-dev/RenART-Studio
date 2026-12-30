@@ -123,7 +123,7 @@ mod app {
             "Page design",
             "Compose typography and images for print and digital pages.",
             0xff7673,
-            None
+            Some("RenART-Layout.exe")
         ),
     ];
     fn resolve(base: &Path, i: usize) -> Option<PathBuf> {
@@ -174,6 +174,7 @@ mod app {
         peaks: Image,
         sound: Image,
         studio: Image,
+        layout: Image,
     }
     fn icon(s: &Surface, img: &Image, x: i32, y: i32, size: i32) {
         s.shade(rect(x, y, size, size), |u, v, bg| {
@@ -212,6 +213,7 @@ mod app {
                 orbit: crate::orbit::eclipse()?,
                 peaks: crate::peaks::cover()?,
                 sound: crate::sound::cover()?,
+                layout: io::memory_image(include_bytes!("../assets/tideline.png"))?,
                 studio: io::memory_image(include_bytes!("../assets/solstice.png"))?,
                 surf: io::memory_image(include_bytes!("../assets/surf.jpg"))?,
             })
@@ -238,11 +240,13 @@ mod app {
                     }
                 }
                 Action::File => {
-                    let index = if self.selected <= 6 { self.selected } else { 0 };
+                    let index = self.selected;
                     if let Some(path) = io::choose(
                         h,
                         false,
-                        ["lyr", "photo", "video", "ranim", "vector", "audio", "scene"][index],
+                        [
+                            "lyr", "photo", "video", "ranim", "vector", "audio", "scene", "layout",
+                        ][index],
                     ) {
                         open(index, Some(&path))?
                     }
@@ -252,6 +256,8 @@ mod app {
         }
         fn button(&mut self, s: &Surface, r: R, a: Action, title: &str, primary: bool) {
             let c = match (primary, self.over == Some(a)) {
+                (true, true) if self.selected == 7 => 0xca5052,
+                (true, false) if self.selected == 7 => 0xaa3e44,
                 (true, true) if self.selected == 6 => 0xbc7815,
                 (true, false) if self.selected == 6 => 0x975804,
                 (true, true) if self.selected == 5 => 0x42823a,
@@ -290,7 +296,7 @@ mod app {
             s.label(rect(x + 49, 0, 180, header), "RenART Suite", FG, 20, 600, 0);
             s.label(
                 rect(x + width - 240, 0, 240, header),
-                "Windows x64      /      0.9.1",
+                "Windows x64      /      0.10.0",
                 SUB,
                 13,
                 450,
@@ -302,9 +308,11 @@ mod app {
             let a = &APPS[self.selected];
             let c = a.accent;
             s.rounded(hero, 0x0a0d12, 0x343a43, 24);
-            if self.selected <= 6 {
+            {
                 let art = if self.selected == 0 {
                     &self.art
+                } else if self.selected == 7 {
+                    &self.layout
                 } else if self.selected == 6 {
                     &self.studio
                 } else if self.selected == 5 {
@@ -338,25 +346,6 @@ mod app {
                         let amount = ((i as f32 / art_w as f32 - 0.07) * 3.15).clamp(0., 1.);
                         mix(bg, sample, (amount * 255.) as u32)
                     },
-                );
-            } else {
-                let size = (banner * 74 / 100).min(230);
-                let center = (hero.r - width / 5, y + banner / 2);
-                s.shade(hero.inset(12), |i, j, bg| {
-                    let d =
-                        ((i + x + 12 - center.0).pow(2) + (j + y + 12 - center.1).pow(2)) as f32;
-                    mix(
-                        bg,
-                        c,
-                        ((1. - d.sqrt() / ((width / 5) as f32)).max(0.).powi(2) * 77.) as u32,
-                    )
-                });
-                icon(
-                    s,
-                    &self.icons[self.selected],
-                    center.0 - size / 2,
-                    center.1 - size / 2,
-                    size,
                 );
             }
             let left = x + width / 27;
@@ -397,7 +386,9 @@ mod app {
                 rect(left, by, 149, 39),
                 Action::Start,
                 if launch {
-                    if self.selected == 6 {
+                    if self.selected == 7 {
+                        "Launch Layout"
+                    } else if self.selected == 6 {
                         "Launch 3D"
                     } else if self.selected == 5 {
                         "Launch Audio"
@@ -438,7 +429,7 @@ mod app {
             );
             s.label(
                 rect(x + width - 235, hero.b, 235, heading),
-                "7 available     /     1 planned",
+                "8 applications available",
                 SUB,
                 13,
                 450,
@@ -672,6 +663,7 @@ mod app {
                 (1120, 775, 4),
                 (1000, 705, 5),
                 (1112, 770, 6),
+                (1114, 770, 7),
             ] {
                 let mut s = Surface::new(w, h)?;
                 home.selected = i;
@@ -687,10 +679,7 @@ mod app {
                     )?
                 }
             }
-            home.activate(0, Action::App(7))?;
-            assert_eq!(home.selected, 7);
-            home.activate(0, Action::Start)?;
-            assert_eq!(home.selected, 0);
+            assert_eq!(APPS[7].binary, Some("RenART-Layout.exe"));
             assert_eq!(APPS[2].binary, Some("RenART-Video.exe"));
             assert_eq!(APPS[3].binary, Some("RenART-Animation.exe"));
             assert_eq!(APPS[4].binary, Some("RenART-Vector.exe"));

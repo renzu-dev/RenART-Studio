@@ -20,10 +20,4 @@ Before starting each editor, verify the relevant workflow in public product docu
 - **Audio** uses the shared editor controls for arranging clips, recording and mixing. Reference workflows include [Audition multitrack editing](https://helpx.adobe.com/uk/audition/desktop/mixing-multitrack-sessions/arranging-editing-multitrack-clips.html) and [Audacity LOF](https://manual.audacityteam.org/man/lof_files.html). After Hours exercises track stems and mix export.
 - **3D** uses the Canvas home and inspector pattern with a scene list and viewport. Study [Blender face extrusion](https://docs.blender.org/manual/en/latest/modeling/meshes/editing/face/extrude_faces.html), [simple and Catmull-Clark subdivision](https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html), [Maya material assignment](https://help.autodesk.com/view/MAYAUL/2026/ENU/?guid=GUID-D41AF807-F7CB-447E-BACC-7F0867C14E8D) and the [glTF 2.0 specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html). In Solstice 35 select several parts, store the view, adjust a material and recall the camera. Test shared vertex edits and both subdivision modes on a textured cube. Undo each change before exporting the model. Check vertex bounds, unit normals, UV counts and triangle totals independently.
 
-## Planned studies
-
-The pairs below are starting points for future research. Each workflow ends in a testable deliverable.
-
-| App | Professional references to check | First test |
-| --- | --- | --- |
-| Layout | InDesign and Affinity Publisher | Link text frames, place artwork and export a multipage PDF. |
+- **Layout** follows the Canvas home, file dialogs and inspector. Compare [InDesign text threading](https://helpx.adobe.com/indesign/desktop/add-and-manage-text/add-and-import-text/thread-text-frames.html) and [Affinity preflight](https://www.affinity.studio/help/sharing-preflight/). In Tideline make the story overflow, continue it, place artwork and confirm the PDF page order, text and trim box. Use the [IDML specification](https://community.adobe.com/havfw69955/attachments/havfw69955/indesign/632652/1/idml-specification.pdf) for package structure.

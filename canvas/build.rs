@@ -37,6 +37,12 @@ fn main() {
         machine,
         rel,
     );
+    emit(
+        "renart-layout",
+        include_bytes!("../icons/Layout.ico"),
+        machine,
+        rel,
+    );
     emit("renart-3d", include_bytes!("../icons/3D.ico"), machine, rel);
     emit(
         "renart-audio",
