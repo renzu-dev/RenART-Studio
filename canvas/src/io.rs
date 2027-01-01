@@ -1,13 +1,12 @@
-#[cfg(windows)]
-use std::os::windows::ffi::OsStringExt;
 use crate::win::*;
 use renart_core::{project, Document, Image, Result};
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use std::{
     ffi::OsString,
     fs,
     io::{BufReader, BufWriter},
     mem::{size_of, zeroed},
-    
     path::{Path, PathBuf},
 };
 #[cfg(windows)]

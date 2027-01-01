@@ -19,7 +19,13 @@ pub fn data_root() -> Option<std::ffi::OsString> {
     #[cfg(target_os = "linux")]
     std::env::var_os("XDG_DATA_HOME")
         .filter(|v| std::path::Path::new(v).is_absolute())
-        .or_else(|| std::env::var_os("HOME").map(|v| std::path::PathBuf::from(v).join(".local/share").into_os_string()))
+        .or_else(|| {
+            std::env::var_os("HOME").map(|v| {
+                std::path::PathBuf::from(v)
+                    .join(".local/share")
+                    .into_os_string()
+            })
+        })
 }
 #[cfg(windows)]
 pub const FFMPEG: &str = "ffmpeg.exe";
@@ -45,7 +51,12 @@ pub type H = isize;
 pub type P = *const u16;
 pub fn wide(s: impl AsRef<OsStr>) -> Vec<u16> {
     #[cfg(target_os = "linux")]
-    return s.as_ref().to_string_lossy().encode_utf16().chain([0]).collect();
+    return s
+        .as_ref()
+        .to_string_lossy()
+        .encode_utf16()
+        .chain([0])
+        .collect();
     #[cfg(windows)]
     s.as_ref().encode_wide().chain([0]).collect()
 }

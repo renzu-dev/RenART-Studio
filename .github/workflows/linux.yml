@@ -9,6 +9,10 @@ permissions:
 jobs:
   linux:
     runs-on: ubuntu-24.04
+    env:
+      SDL_AUDIODRIVER: dummy
+      GSETTINGS_BACKEND: memory
+      CARGO_PROFILE_DEV_OPT_LEVEL: 1
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v5
@@ -25,3 +29,10 @@ jobs:
           ldconfig -p | grep gdiplus
       - run: cargo check --workspace --tests --locked --message-format short
       - run: cargo clippy --workspace --all-targets --locked --message-format short -- -D warnings
+      - run: cargo build --workspace --locked
+      - name: Test Linux workspaces
+        run: |
+          mkdir -p dist/screens
+          export RENART_PREVIEW_DIR="$PWD/dist/screens"
+          timeout 180 xvfb-run -a cargo test --workspace --locked --no-fail-fast -- --test-threads=1
+      - run: xvfb-run -a cargo test --locked --bin renart-video video_round_trip -- --ignored

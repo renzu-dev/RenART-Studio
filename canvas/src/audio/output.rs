@@ -3,7 +3,6 @@ use renart_core::{audio::*, Result};
 use std::{
     fs::{self, File},
     io::{BufReader, BufWriter, Read},
-    
     path::{Path, PathBuf},
     process::{Command, Stdio},
     sync::Arc,
@@ -17,8 +16,7 @@ fn ffmpeg() -> Result<Command> {
     let exe = crate::win::FFMPEG;
     let path=std::iter::once(std::env::current_exe().map_err(err)?.with_file_name(exe)).chain(std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).filter(|p|p.is_absolute()).map(|p|p.join(exe))).find(|p|p.is_file()).ok_or("This format needs FFmpeg on PATH or beside the application. PCM WAV works without FFmpeg.")?;
     let mut cmd = crate::win::command(path);
-    cmd
-        .args(["-nostdin", "-v", "error", "-xerror", "-threads", "2"])
+    cmd.args(["-nostdin", "-v", "error", "-xerror", "-threads", "2"])
         .stdin(Stdio::null());
     Ok(cmd)
 }

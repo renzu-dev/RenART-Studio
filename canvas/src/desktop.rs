@@ -1,5 +1,3 @@
-#[cfg(windows)]
-use std::os::windows::ffi::OsStringExt;
 use crate::{
     adjust::Parameter,
     controls::{CAPTURE_LOST, FRAME_READY},
@@ -10,6 +8,8 @@ use crate::{
     win::*,
 };
 use renart_core::Result;
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use std::{ffi::OsString, mem::zeroed, path::PathBuf, ptr::null};
 const ASK_CLOSE: u32 = 0x8001;
 /// Re-entrant messages never take a reference to the editor. Queue work for the outer event loop.

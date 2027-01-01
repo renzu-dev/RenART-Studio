@@ -8,7 +8,6 @@ use renart_core::{
 use std::{
     fs,
     io::{BufRead, BufReader, Read},
-    
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
     sync::{
@@ -22,7 +21,7 @@ use std::{
 pub const MOVIES: &str = "*.mp4;*.mov;*.m4v;*.mkv;*.avi;*.webm;*.mts;*.m2ts;*.mpg;*.mpeg";
 pub const STILLS: &str = "*.jpg;*.jpeg;*.png;*.tiff;*.tif;*.bmp;*.lyr;*.psd";
 pub const MUSIC: &str = "*.wav;*.mp3;*.m4a;*.flac;*.aac;*.ogg;*.opus";
-pub const NEED:&str="Install FFmpeg and FFprobe on PATH, then restart RenART. See VIDEO.md.";
+pub const NEED: &str = "Install FFmpeg and FFprobe on PATH, then restart RenART. See VIDEO.md.";
 fn tool(name: &str) -> Result<Command> {
     let bin = std::env::current_exe()
         .map_err(|e| e.to_string())?
@@ -36,9 +35,7 @@ fn tool(name: &str) -> Result<Command> {
         .find(|p| p.is_file())
         .ok_or(NEED)?;
     let mut c = crate::win::command(path);
-    c
-        .stdin(Stdio::null())
-        .args(["-v", "error"]);
+    c.stdin(Stdio::null()).args(["-v", "error"]);
     Ok(c)
 }
 pub fn installed() -> bool {

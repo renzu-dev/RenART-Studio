@@ -1,14 +1,13 @@
 //! Common file dialogs, bounded project reads and per-editor recent lists.
-#[cfg(windows)]
-use std::os::windows::ffi::OsStringExt;
 use crate::{io, win::*};
 use renart_core::Result;
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use std::{
     ffi::OsString,
     fs,
     io::Read,
     mem::zeroed,
-    
     path::{Path, PathBuf},
 };
 pub fn name(p: &Path) -> String {

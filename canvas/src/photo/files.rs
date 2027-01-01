@@ -1,6 +1,4 @@
 //! Catalogs store references and instructions only. Export always claims a new file.
-#[cfg(windows)]
-use std::os::windows::ffi::OsStringExt;
 use crate::{
     io,
     wic::{self, Frame},
@@ -10,11 +8,12 @@ use renart_core::{
     develop::{resize, Edit},
     Content, Document, Image, Layer, Result,
 };
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use std::{
     collections::HashSet,
     ffi::OsString,
     fs,
-    
     path::{Path, PathBuf},
 };
 pub const LIMIT: usize = 10000;

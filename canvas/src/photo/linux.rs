@@ -3,7 +3,9 @@ use std::path::Path;
 
 pub struct Apartment;
 impl Apartment {
-    pub fn init() -> Result<Self> { Ok(Self) }
+    pub fn init() -> Result<Self> {
+        Ok(Self)
+    }
 }
 #[derive(Clone)]
 pub struct Frame {
@@ -14,7 +16,11 @@ pub fn read(path: &Path, edge: u32) -> Result<Frame> {
     let image = crate::io::decode(Some(path), None, true)?;
     Ok(Frame {
         size: (image.w, image.h),
-        image: if edge == 0 { image } else { resize(&image, edge) },
+        image: if edge == 0 {
+            image
+        } else {
+            resize(&image, edge)
+        },
     })
 }
 #[cfg(test)]

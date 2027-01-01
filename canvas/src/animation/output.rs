@@ -7,7 +7,6 @@ use renart_core::{motion::Motion, Content, Document, Layer, Result};
 use std::{
     fs::{self, File},
     io::{BufReader, BufWriter, Write},
-    
     path::Path,
     process::Stdio,
     sync::atomic::{AtomicBool, AtomicUsize, Ordering},

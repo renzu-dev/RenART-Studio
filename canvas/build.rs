@@ -161,19 +161,35 @@ fn linux() {
             .args([arg, "gtk+-3.0", "sdl2"])
             .output()
             .expect("Install pkg-config and see LINUX.md");
-        assert!(result.status.success(), "Install GTK 3 and SDL2 development packages. See LINUX.md");
+        assert!(
+            result.status.success(),
+            "Install GTK 3 and SDL2 development packages. See LINUX.md"
+        );
         String::from_utf8(result.stdout).unwrap()
     };
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
     let obj = out.join("desktop.o");
     let status = Command::new(env::var_os("CC").unwrap_or_else(|| "cc".into()))
-        .args(["-std=gnu11", "-O2", "-fPIC", "-Wall", "-Werror=implicit-function-declaration"])
+        .args([
+            "-std=gnu11",
+            "-O2",
+            "-fPIC",
+            "-Wall",
+            "-Werror=implicit-function-declaration",
+        ])
         .args(flags("--cflags").split_whitespace())
         .args(["-c", "linux/desktop.c", "-o"])
         .arg(&obj)
-        .status().unwrap();
+        .status()
+        .unwrap();
     assert!(status.success(), "Failed to build Linux desktop");
-    assert!(Command::new("ar").arg("crs").arg(out.join("librenart_linux.a")).arg(obj).status().unwrap().success());
+    assert!(Command::new("ar")
+        .arg("crs")
+        .arg(out.join("librenart_linux.a"))
+        .arg(obj)
+        .status()
+        .unwrap()
+        .success());
     println!("cargo:rustc-link-search=native={}", out.display());
     println!("cargo:rustc-link-lib=static=renart_linux");
     for opt in flags("--libs").split_whitespace() {

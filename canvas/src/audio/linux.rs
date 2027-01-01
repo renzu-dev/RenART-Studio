@@ -19,13 +19,18 @@ impl Device {
     fn new(input: bool) -> Result<Self> {
         let id = unsafe { renart_audio(input as i32, RATE as i32) };
         if id == 0 {
-            return Err("Unable to open the default audio device. Check sound settings and permissions.".into());
+            return Err(
+                "Unable to open the default audio device. Check sound settings and permissions."
+                    .into(),
+            );
         }
         Ok(Self(id))
     }
 }
 impl Drop for Device {
-    fn drop(&mut self) { unsafe { SDL_CloseAudioDevice(self.0) } }
+    fn drop(&mut self) {
+        unsafe { SDL_CloseAudioDevice(self.0) }
+    }
 }
 #[derive(Default)]
 struct Shared {
@@ -130,13 +135,20 @@ fn play(
         let queued = unsafe { SDL_GetQueuedAudioSize(d.0) } as u64 / 4;
         {
             let mut v = state.lock().unwrap();
-            while pending.front().is_some_and(|p| p.0 <= sent.saturating_sub(queued)) {
+            while pending
+                .front()
+                .is_some_and(|p| p.0 <= sent.saturating_sub(queued))
+            {
                 let (_, end, levels) = pending.pop_front().unwrap();
                 v.cursor = end;
                 v.levels = levels;
             }
-            if v.stop { break; }
-            if let Some(s) = v.change.take() { session = s; }
+            if v.stop {
+                break;
+            }
+            if let Some(s) = v.change.take() {
+                session = s;
+            }
         }
         let (from, end) = range.unwrap_or((0, session.duration()));
         if pos >= end && repeat && end > from {
@@ -165,10 +177,14 @@ fn record(d: &mut Device, state: State, start: usize, room: usize) -> Take {
     let mut buf = [0i16; 1024];
     while samples.len() < room {
         let stop = state.lock().unwrap().stop;
-        if stop { unsafe { SDL_PauseAudioDevice(d.0, 1) } }
+        if stop {
+            unsafe { SDL_PauseAudioDevice(d.0, 1) }
+        }
         let n = unsafe { SDL_DequeueAudio(d.0, buf.as_mut_ptr(), 2048) } as usize / 2;
         if n == 0 {
-            if stop { break; }
+            if stop {
+                break;
+            }
             thread::sleep(Duration::from_millis(3));
             continue;
         }
@@ -188,7 +204,9 @@ mod tests {
     use super::*;
     #[test]
     fn dummy_playback() -> Result<()> {
-        if std::env::var("SDL_AUDIODRIVER").as_deref() != Ok("dummy") { return Ok(()); }
+        if std::env::var("SDL_AUDIODRIVER").as_deref() != Ok("dummy") {
+            return Ok(());
+        }
         let mut s = Session::default();
         s.tracks[0]
             .clips
