@@ -1,9 +1,52 @@
 #![allow(non_snake_case, dead_code)]
-//! Minimal Windows bindings used by the desktop adapter. No platform types leak into renart-core.
-use std::{ffi::OsStr, os::windows::ffi::OsStrExt, ptr::null};
+//! Shared desktop ABI. On Linux, the local GTK adapter implements the window and drawing calls.
+#[cfg(windows)]
+use std::os::windows::ffi::OsStrExt;
+use std::{ffi::OsStr, ptr::null};
+#[cfg(target_os = "linux")]
+pub trait OsStringExt {
+    fn from_wide(s: &[u16]) -> Self;
+}
+#[cfg(target_os = "linux")]
+impl OsStringExt for std::ffi::OsString {
+    fn from_wide(s: &[u16]) -> Self {
+        String::from_utf16_lossy(s).into()
+    }
+}
+pub fn data_root() -> Option<std::ffi::OsString> {
+    #[cfg(windows)]
+    return std::env::var_os("LOCALAPPDATA");
+    #[cfg(target_os = "linux")]
+    std::env::var_os("XDG_DATA_HOME")
+        .filter(|v| std::path::Path::new(v).is_absolute())
+        .or_else(|| std::env::var_os("HOME").map(|v| std::path::PathBuf::from(v).join(".local/share").into_os_string()))
+}
+#[cfg(windows)]
+pub const FFMPEG: &str = "ffmpeg.exe";
+#[cfg(target_os = "linux")]
+pub const FFMPEG: &str = "ffmpeg";
+#[cfg(windows)]
+pub const FFPROBE: &str = "ffprobe.exe";
+#[cfg(target_os = "linux")]
+pub const FFPROBE: &str = "ffprobe";
+pub fn command(program: impl AsRef<OsStr>) -> std::process::Command {
+    let cmd = std::process::Command::new(program);
+    #[cfg(windows)]
+    {
+        use std::os::windows::process::CommandExt;
+        let mut cmd = cmd;
+        cmd.creation_flags(0x08000000);
+        cmd
+    }
+    #[cfg(target_os = "linux")]
+    cmd
+}
 pub type H = isize;
 pub type P = *const u16;
 pub fn wide(s: impl AsRef<OsStr>) -> Vec<u16> {
+    #[cfg(target_os = "linux")]
+    return s.as_ref().to_string_lossy().encode_utf16().chain([0]).collect();
+    #[cfg(windows)]
     s.as_ref().encode_wide().chain([0]).collect()
 }
 pub fn rgb(c: u32) -> u32 {
@@ -131,11 +174,11 @@ pub struct Bits {
     pub scan: *mut u8,
     pub reserved: usize,
 }
-#[link(name = "kernel32")]
+#[cfg_attr(windows, link(name = "kernel32"))]
 extern "system" {
     pub fn GetModuleHandleW(p: P) -> H;
 }
-#[link(name = "user32")]
+#[cfg_attr(windows, link(name = "user32"))]
 extern "system" {
     pub fn RegisterClassW(c: *const Class) -> u16;
     pub fn CreateWindowExW(
@@ -203,7 +246,7 @@ extern "system" {
     pub fn GetClipboardData(f: u32) -> H;
     pub fn CloseClipboard() -> i32;
 }
-#[link(name = "gdi32")]
+#[cfg_attr(windows, link(name = "gdi32"))]
 extern "system" {
     pub fn CreateCompatibleDC(dc: H) -> H;
     pub fn DeleteDC(dc: H) -> i32;
@@ -249,28 +292,34 @@ extern "system" {
     pub fn RestoreDC(dc: H, index: i32) -> i32;
     pub fn IntersectClipRect(dc: H, l: i32, t: i32, r: i32, b: i32) -> i32;
 }
-#[link(name = "shell32")]
+#[cfg_attr(windows, link(name = "shell32"))]
 extern "system" {
     pub fn DragAcceptFiles(h: H, yes: i32);
     pub fn DragQueryFileW(drop: H, n: u32, buf: *mut u16, size: u32) -> u32;
     pub fn DragFinish(drop: H);
 }
-#[link(name = "comdlg32")]
+#[cfg_attr(windows, link(name = "comdlg32"))]
 extern "system" {
     pub fn GetOpenFileNameW(d: *mut Dialog) -> i32;
     pub fn GetSaveFileNameW(d: *mut Dialog) -> i32;
     pub fn ChooseColorW(d: *mut Color) -> i32;
 }
-#[link(name = "kernel32")]
+#[cfg_attr(windows, link(name = "kernel32"))]
 extern "system" {
     pub fn LoadLibraryExW(file: P, reserved: H, flags: u32) -> H;
     pub fn GetProcAddress(module: H, name: *const u8) -> *const ();
 }
 // Load only the system copy, keeping the GNU and MSVC builds free of an extra import library.
+#[cfg(windows)]
 fn gdiplus() -> H {
     static LIB: std::sync::OnceLock<H> = std::sync::OnceLock::new();
     *LIB.get_or_init(|| unsafe { LoadLibraryExW(wide("gdiplus.dll").as_ptr(), 0, 0x800) })
 }
+#[cfg(target_os = "linux")]
+macro_rules! gdi_api {
+    ($($decl:tt)*) => { extern "C" { $($decl)* } };
+}
+#[cfg(windows)]
 macro_rules! gdi_api {
  ($(pub fn $name:ident($($arg:ident:$t:ty),*)$(->$ret:ty)?;)*)=>{$(
  #[allow(clippy::too_many_arguments)] // Exact Win32 ABI.

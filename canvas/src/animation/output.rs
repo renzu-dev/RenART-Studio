@@ -7,9 +7,9 @@ use renart_core::{motion::Motion, Content, Document, Layer, Result};
 use std::{
     fs::{self, File},
     io::{BufReader, BufWriter, Write},
-    os::windows::process::CommandExt,
+    
     path::Path,
-    process::{Command, Stdio},
+    process::Stdio,
     sync::atomic::{AtomicBool, AtomicUsize, Ordering},
 };
 
@@ -117,12 +117,11 @@ impl Job {
     fn movie(&self, a: &Motion, tmp: &Path) -> Result<()> {
         let local = std::env::current_exe()
             .map_err(|e| e.to_string())?
-            .with_file_name("ffmpeg.exe");
+            .with_file_name(crate::win::FFMPEG);
         let exe=std::iter::once(local).chain(std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default())
-            .filter(|d|d.is_absolute()).map(|d|d.join("ffmpeg.exe"))).find(|p|p.is_file())
-            .ok_or("MP4 needs FFmpeg with libx264 on PATH or beside RenART-Animation.exe. Animated PNG works without it.")?;
-        let mut child = Command::new(exe)
-            .creation_flags(0x08000000)
+            .filter(|d|d.is_absolute()).map(|d|d.join(crate::win::FFMPEG))).find(|p|p.is_file())
+            .ok_or("MP4 needs FFmpeg with libx264 on PATH or beside the application. Animated PNG works without it.")?;
+        let mut child = crate::win::command(exe)
             .args([
                 "-v",
                 "error",

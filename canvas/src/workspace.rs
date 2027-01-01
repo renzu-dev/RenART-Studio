@@ -48,7 +48,7 @@ impl Workspace {
         let db = if h == 0 || cfg!(test) {
             None
         } else {
-            std::env::var_os("LOCALAPPDATA")
+            crate::win::data_root()
                 .map(|v| PathBuf::from(v).join("RenART/Canvas/recent.txt"))
         };
         let mut ws = Self {

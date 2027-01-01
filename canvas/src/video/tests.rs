@@ -4,7 +4,7 @@ use crate::{
     media::Asset,
 };
 use renart_core::{Content, Document, Layer, Type};
-use std::{fs, os::windows::process::CommandExt, process::Command};
+use std::fs;
 fn capture(a: &mut App, w: i32, h: i32, name: &str) -> Result<()> {
     let mut s = Surface::new(w, h)?;
     a.paint(&mut s);
@@ -166,8 +166,7 @@ fn video_round_trip() -> Result<()> {
     let audio = root.join("Music.wav");
     let psd = root.join("Overlay.psd");
     let ff = |args: &[&str], p: &Path| {
-        assert!(Command::new("ffmpeg")
-            .creation_flags(0x08000000)
+        assert!(crate::win::command("ffmpeg")
             .args(["-v", "error", "-nostdin"])
             .args(args)
             .arg(p)

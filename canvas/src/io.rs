@@ -1,3 +1,5 @@
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use crate::win::*;
 use renart_core::{project, Document, Image, Result};
 use std::{
@@ -5,9 +7,10 @@ use std::{
     fs,
     io::{BufReader, BufWriter},
     mem::{size_of, zeroed},
-    os::windows::ffi::OsStringExt,
+    
     path::{Path, PathBuf},
 };
+#[cfg(windows)]
 const ARGB: i32 = 0x26200a;
 pub struct Codecs(usize);
 impl Codecs {
@@ -25,7 +28,7 @@ impl Codecs {
                 0,
             ) != 0
             {
-                return Err("Could not initialize Windows imaging.".into());
+                return Err("Could not initialize image processing.".into());
             }
             Ok(Self(token))
         }
@@ -36,7 +39,9 @@ impl Drop for Codecs {
         unsafe { GdiplusShutdown(self.0) }
     }
 }
+#[cfg(windows)]
 struct Bitmap(H);
+#[cfg(windows)]
 impl Drop for Bitmap {
     fn drop(&mut self) {
         if self.0 != 0 {
@@ -46,6 +51,7 @@ impl Drop for Bitmap {
         }
     }
 }
+#[cfg(windows)]
 fn pixels(b: Bitmap) -> Result<Image> {
     unsafe {
         let mut w = 0;
@@ -71,6 +77,7 @@ fn pixels(b: Bitmap) -> Result<Image> {
         Ok(out)
     }
 }
+#[cfg(windows)]
 pub fn load(path: &Path) -> Result<Image> {
     unsafe {
         let mut b = Bitmap(0);
@@ -80,6 +87,7 @@ pub fn load(path: &Path) -> Result<Image> {
         pixels(b)
     }
 }
+#[cfg(windows)]
 pub fn paste(hwnd: H) -> Result<Image> {
     unsafe {
         if OpenClipboard(hwnd) == 0 {
@@ -95,6 +103,7 @@ pub fn paste(hwnd: H) -> Result<Image> {
         pixels(b)
     }
 }
+#[cfg(windows)]
 fn export_to(image: &Image, file: &Path, jpeg: bool, tiff: bool) -> Result<()> {
     unsafe {
         let mut b = Bitmap(0);
@@ -307,6 +316,7 @@ pub fn color(hwnd: H, previous: u32, palette: &mut [u32; 16]) -> Option<u32> {
     }
 }
 
+#[cfg(windows)]
 fn memory_stream(data: &[u8]) -> Option<H> {
     static LIB: std::sync::OnceLock<H> = std::sync::OnceLock::new();
     unsafe {
@@ -323,6 +333,7 @@ pub fn splash() -> Result<Image> {
     // The stream is owned until GDI+ has released the decoded image.
     memory_image(include_bytes!("../assets/kingfisher.jpg"))
 }
+#[cfg(windows)]
 pub fn memory_image(bytes: &[u8]) -> Result<Image> {
     unsafe {
         let stream = memory_stream(bytes).unwrap_or(0);
@@ -343,3 +354,6 @@ pub fn memory_image(bytes: &[u8]) -> Result<Image> {
         result
     }
 }
+
+#[cfg(target_os = "linux")]
+include!("linux_image.rs");

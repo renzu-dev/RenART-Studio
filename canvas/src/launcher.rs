@@ -1,38 +1,38 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("RenART Launcher currently requires Windows.")
+    eprintln!("RenART Launcher currently requires Windows or Linux.")
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "video/art.rs"]
 mod art;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod draw;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod io;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "animation/art.rs"]
 mod orbit;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "vector/art.rs"]
 mod peaks;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "vector/render.rs"]
 mod render;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "audio/art.rs"]
 mod sound;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod win;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn main() {
     if let Err(e) = app::run() {
         app::error(0, &e)
     }
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod app {
     use crate::{
         draw::{mix, Surface},
@@ -128,7 +128,12 @@ mod app {
     ];
     fn resolve(base: &Path, i: usize) -> Option<PathBuf> {
         let app = APPS.get(i)?;
+        #[cfg(windows)]
         let name = app.binary?;
+        #[cfg(target_os = "linux")]
+        let binary = format!("renart-{}", app.name.to_ascii_lowercase());
+        #[cfg(target_os = "linux")]
+        let name = binary.as_str();
         [
             base.join("Apps").join(app.name).join(name),
             base.join(name),

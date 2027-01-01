@@ -1,7 +1,7 @@
 use crate::{draw::Surface, win::*};
 use renart_core::{composite, layout::*, Blend, Image, Result};
 use std::collections::HashMap;
-#[link(name = "gdi32")]
+#[cfg_attr(windows, link(name = "gdi32"))]
 extern "system" {
     fn GetTextExtentPoint32W(dc: H, text: P, n: i32, out: *mut Pt) -> i32;
     fn ExtTextOutW(

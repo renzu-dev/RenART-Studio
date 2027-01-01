@@ -1,33 +1,34 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("RenART Photo currently requires Windows.")
+    eprintln!("RenART Photo currently requires Windows or Linux.")
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "photo/app.rs"]
 mod app;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod controls;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "photo/desktop.rs"]
 mod desktop;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod draw;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod file_ui;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "photo/files.rs"]
 mod files;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod io;
-#[cfg(windows)]
-#[path = "photo/wic.rs"]
+#[cfg(any(windows, target_os = "linux"))]
+#[cfg_attr(windows, path = "photo/wic.rs")]
+#[cfg_attr(target_os = "linux", path = "photo/linux.rs")]
 mod wic;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod win;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn main() {
     if let Err(e) = desktop::run() {
         app::message(0, &e, 0x10);

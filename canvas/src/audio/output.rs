@@ -3,7 +3,7 @@ use renart_core::{audio::*, Result};
 use std::{
     fs::{self, File},
     io::{BufReader, BufWriter, Read},
-    os::windows::process::CommandExt,
+    
     path::{Path, PathBuf},
     process::{Command, Stdio},
     sync::Arc,
@@ -14,10 +14,10 @@ fn err(e: std::io::Error) -> String {
 pub const MEDIA: &str =
     "*.wav;*.mp3;*.m4a;*.ogg;*.opus;*.aac;*.flac;*.aif;*.aiff;*.mp4;*.mov;*.webm";
 fn ffmpeg() -> Result<Command> {
-    let exe = "ffmpeg.exe";
-    let path=std::iter::once(std::env::current_exe().map_err(err)?.with_file_name(exe)).chain(std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).filter(|p|p.is_absolute()).map(|p|p.join(exe))).find(|p|p.is_file()).ok_or("This format needs FFmpeg on PATH or beside RenART-Audio.exe. PCM WAV works without FFmpeg.")?;
-    let mut cmd = Command::new(path);
-    cmd.creation_flags(0x08000000)
+    let exe = crate::win::FFMPEG;
+    let path=std::iter::once(std::env::current_exe().map_err(err)?.with_file_name(exe)).chain(std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).filter(|p|p.is_absolute()).map(|p|p.join(exe))).find(|p|p.is_file()).ok_or("This format needs FFmpeg on PATH or beside the application. PCM WAV works without FFmpeg.")?;
+    let mut cmd = crate::win::command(path);
+    cmd
         .args(["-nostdin", "-v", "error", "-xerror", "-threads", "2"])
         .stdin(Stdio::null());
     Ok(cmd)

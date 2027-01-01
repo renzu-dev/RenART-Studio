@@ -1,4 +1,6 @@
 //! Catalogs store references and instructions only. Export always claims a new file.
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use crate::{
     io,
     wic::{self, Frame},
@@ -12,7 +14,7 @@ use std::{
     collections::HashSet,
     ffi::OsString,
     fs,
-    os::windows::ffi::OsStringExt,
+    
     path::{Path, PathBuf},
 };
 pub const LIMIT: usize = 10000;
@@ -21,6 +23,7 @@ pub use crate::file_ui::{dropped, name, read_text, write};
 pub fn choose(h: H) -> Vec<PathBuf> {
     crate::file_ui::choose(h, "Photographs and artwork", PATTERN)
 }
+#[cfg(windows)]
 #[repr(C)]
 struct Browse {
     owner: H,
@@ -32,15 +35,18 @@ struct Browse {
     param: H,
     image: i32,
 }
+#[cfg(windows)]
 #[link(name = "shell32")]
 extern "system" {
     fn SHBrowseForFolderW(info: *const Browse) -> H;
     fn SHGetPathFromIDListW(id: H, buf: *mut u16) -> i32;
 }
+#[cfg(windows)]
 #[link(name = "ole32")]
 extern "system" {
     fn CoTaskMemFree(ptr: H);
 }
+#[cfg(windows)]
 pub fn folder(h: H, label: &str) -> Option<PathBuf> {
     let mut buf = [0u16; 32768];
     let mut display = [0u16; 260];
@@ -245,4 +251,14 @@ fn write_psd(img: Image, path: &Path) -> Result<()> {
     let mut doc = Document::new(img.w, img.h)?;
     doc.add(Layer::new("Photo", Content::Raster(img)))?;
     io::save(&doc, path)
+}
+
+#[cfg(target_os = "linux")]
+pub fn folder(_h: H, label: &str) -> Option<PathBuf> {
+    extern "C" {
+        fn renart_folder(label: P, buf: *mut u16, size: usize) -> usize;
+    }
+    let mut buf = [0u16; 32768];
+    let n = unsafe { renart_folder(wide(label).as_ptr(), buf.as_mut_ptr(), buf.len()) };
+    (n > 0).then(|| PathBuf::from(OsString::from_wide(&buf[..n])))
 }
