@@ -15,7 +15,9 @@ impl OsStringExt for std::ffi::OsString {
 }
 pub fn data_root() -> Option<std::ffi::OsString> {
     #[cfg(windows)]
-    return std::env::var_os("LOCALAPPDATA");
+    {
+        std::env::var_os("LOCALAPPDATA")
+    }
     #[cfg(target_os = "linux")]
     std::env::var_os("XDG_DATA_HOME")
         .filter(|v| std::path::Path::new(v).is_absolute())

@@ -21,7 +21,12 @@ static size_t store(W *dst, size_t cap, const char *s) {
     return n;
 }
 U renart_audio(int input, int rate) {
-    if (SDL_InitSubSystem(SDL_INIT_AUDIO)) return 0;
+    static gsize ready;
+    if (g_once_init_enter(&ready)) {
+        gboolean ok=SDL_InitSubSystem(SDL_INIT_AUDIO)==0;
+        g_once_init_leave(&ready,ok?1:2);
+    }
+    if (ready!=1) return 0;
     SDL_AudioSpec fmt = {.freq=rate,.format=AUDIO_S16SYS,.channels=input?1:2,.samples=512};
     U id = SDL_OpenAudioDevice(NULL,input,&fmt,NULL,0);
     if (id) SDL_PauseAudioDevice(id,0);
@@ -271,7 +276,7 @@ static void enqueue(H h,U msg,uintptr_t wp,H lp,U state) {
     Msg *m=g_new0(Msg,1);
     *m=(Msg){.hwnd=h,.msg=msg,.wp=wp,.lp=lp,.priv=state};
     g_async_queue_push(events(),m);
-    g_main_context_wakeup(NULL);
+    g_main_context_wakeup(g_main_context_default());
 }
 int PostMessageW(H h,U msg,uintptr_t wp,H lp) {
     if(h) enqueue(h,msg,wp,lp,0);
@@ -590,7 +595,7 @@ static int ask(const char *title,const char *body,U flags) {
 }
 int MessageBoxW(H h,const W *t,const W *caption,U flags) {
     g_autofree char *title=utf(caption),*body=utf(t);
-    if(!h) { g_printerr("%s: %s\n",title,body); return 2; }
+    if(!h || !window) { g_printerr("%s: %s\n",title,body); return 2; }
     return ask(title,body,flags);
 }
 static const W *next(const W *p) { while(*p) p++; return p+1; }

@@ -144,9 +144,8 @@ mod app {
     }
     fn open(i: usize, project: Option<&Path>) -> Result<()> {
         let path = std::env::current_exe().map_err(|e| e.to_string())?;
-        let exe = resolve(path.parent().ok_or("Invalid program directory")?, i).ok_or(
-            "The application is missing. Extract the complete RenART Suite ZIP.",
-        )?;
+        let exe = resolve(path.parent().ok_or("Invalid program directory")?, i)
+            .ok_or("The application is missing. Extract the complete RenART Suite ZIP.")?;
         let mut command = Command::new(exe);
         if let Some(file) = project {
             command.arg(file);
