@@ -1,4 +1,6 @@
-# RenART Suite 0.10.0
+# RenART Suite 0.11.0
+
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-launcher` from the extracted folder. The .exe paths below apply to Windows.
 
 Extract the whole package. Run **RenART-Launcher.exe** and click **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio**, **3D** or **Layout**. Arrow keys select an app. Press Enter to launch it or Ctrl+O to open a file.
 

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090a0d">
-  <meta name="description" content="Free, open-source Windows apps for layered graphic design, photography, video editing, animation, vector illustration, audio mixing, 3D modeling and publishing. Explore all eight editors, download the suite and see what's next.">
-  <title>RenART Suite — Open-source creative tools for Windows</title>
+  <meta name="description" content="Free, open-source Windows and Linux apps for layered graphic design, photography, video editing, animation, vector illustration, audio mixing, 3D modeling and publishing. Explore all eight editors, download the suite and see what's next.">
+  <title>RenART Suite — Open-source creative tools for Windows and Linux</title>
   <link rel="icon" href="assets/RenART.png">
   <link rel="stylesheet" href="style.css">
   <script src="app.js" defer></script>
@@ -43,12 +43,13 @@
     <div class="wrap lead">
       <div class="eyebrow release"><i></i> RenART Suite <span>v@@VERSION@@</span></div>
       <h1 id="headline">Creative tools.<br><em>Yours to own.</em></h1>
-      <p>Design graphics, develop photos, cut video, animate layers, draw vector art, mix audio, render 3D scenes and publish books with eight free, open-source Windows apps built in Rust.</p>
+      <p>Design graphics, develop photos, cut video, animate layers, draw vector art, mix audio, render 3D scenes and publish books with eight free, open-source apps built in Rust for Windows and Linux.</p>
       <div class="cta">
         <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
+        @@LINUX@@
         <a class="btn outline" href="#apps">Explore apps<svg class="down"><use href="#right"/></svg></a>
       </div>
-      <div class="meta">Windows x64 <b>·</b> @@SIZE@@ MB ZIP <b>·</b> MIT license</div>
+      <div class="meta">Windows and Linux x64 <b>·</b> MIT license</div>
       <div class="art-controls" role="group" aria-label="Splash artwork">
         <div class="caption" aria-live="polite"><span id="piece">Kingfisher</span><span id="artist">Canvas</span></div>
         <button class="round" id="prev" aria-label="Previous artwork"><svg class="left"><use href="#right"/></svg></button>
@@ -170,7 +171,7 @@
   <section class="band" id="roadmap" aria-labelledby="road-title">
     <div class="wrap block">
       <div class="eyebrow">Roadmap</div><h2 id="road-title">What’s next</h2>
-      <p class="intro">All eight editors are available for Windows. Here are three areas we want to improve.</p>
+      <p class="intro">All eight editors are available for Windows and Linux. Here are three areas we want to improve.</p>
       <ul class="future">
         <li><img src="assets/Layout.png" alt=""><h3>Layout</h3>Reuse page designs and widen IDML support.</li>
         <li><img src="assets/3D.png" alt=""><h3>3D</h3>Refine meshes with edge loops and bevels.</li>
@@ -184,28 +185,31 @@
       <details open><summary>Can I use RenART for commercial work?</summary><p>Yes. The suite is free to use, including for paid projects. The MIT license also allows you to modify and distribute the software. Keep the included copyright and license notice with copies or substantial portions of it.</p></details>
       <details><summary>Do I need an account or a connection?</summary><p>All eight editors run locally without a sign-in. Canvas and Animation embed artwork in their LYR and RANIM projects. Vector embeds images in SVG. Audio embeds recordings in RAUDIO sessions. 3D embeds meshes and textures in R3D scenes. Layout embeds artwork and stories in RLAYOUT publications. Photo catalogs and Video projects reference your original media. Keep those files together. Save often while working in this preview.</p></details>
       <details><summary>Can I open Photoshop files?</summary><p>Canvas can read and write layered 8-bit RGB PSD files with basic pixel masks. Complex effects and groups may look different, and text comes through as pixels. Keep your editable LYR master. Photo reads rendered artwork and writes a single-layer PSD. Video reads PSD artwork as a single image for a still or a timed title. Animation keeps supported layers on separate tracks and bakes masks and text into pixels. Vector places supported layers as separate images.</p></details>
-      <details><summary>What do I need for Video?</summary><p>Install a full Windows FFmpeg build with FFprobe, libx264 and AAC. Put ffmpeg.exe and ffprobe.exe on PATH or beside RenART-Video.exe in Apps/Video, then restart the launcher. The ZIP includes VIDEO.md with setup instructions. This first release supports 40 picture clips, one graphic overlay and one soundtrack in addition to the clip audio.</p></details>
+      <details id="linux-setup"><summary>How do I install the Linux preview?</summary><p>On Ubuntu 24.04 x64, install GTK 3, SDL2, fonts and FFmpeg with <code>sudo apt install libgtk-3-0t64 libsdl2-2.0-0 fonts-dejavu-core fonts-liberation2 ffmpeg</code>. Extract the ZIP and run <code>./renart-launcher</code> in the extracted folder. See LINUX.md for troubleshooting, source builds and font differences. This preview is tested on a virtual X11 display.</p></details>
+      <details><summary>What do I need for Video?</summary><p>On Linux, install your distribution’s FFmpeg package. On Windows, install a full FFmpeg build with FFprobe, libx264 and AAC. Put ffmpeg.exe and ffprobe.exe on PATH or beside RenART-Video.exe in Apps/Video, then restart the launcher. The ZIP includes VIDEO.md with setup instructions. This first release supports 40 picture clips, one graphic overlay and one soundtrack in addition to the clip audio.</p></details>
       <details><summary>Can I export a transparent animation?</summary><p>Choose Animated PNG or a PNG sequence in Animation. Both preserve transparency without extra software. For a silent MP4 with a black background, install FFmpeg with libx264 on PATH or next to RenART-Animation.exe.</p></details>
       <details><summary>Can Layout open InDesign projects?</summary><p>Layout can import simple text frames and page geometry from IDML packages. Check the reading order and replace graphics before saving. Native INDD documents, advanced styles and IDML export are unsupported.</p></details>
       <details><summary>Which 3D files can I open?</summary><p>Open R3D scenes, Wavefront OBJ meshes and static GLB or glTF models with one embedded buffer. The importer skips animation, rigging and external materials. Save R3D to keep your lighting, camera, hidden objects and artwork.</p></details>
-      <details><summary>Does Audio need FFmpeg?</summary><p>Recording, playback, WAV import and export, sessions and track stems work without FFmpeg. For MP3, FLAC and other compressed files, put ffmpeg.exe on PATH or beside RenART-Audio.exe. The recorder uses your default Windows microphone and asks before each take. Playback pauses while recording.</p></details>
+      <details><summary>Does Audio need FFmpeg?</summary><p>Recording, playback, WAV import and export, sessions and track stems work without FFmpeg. For MP3, FLAC and other compressed files, install FFmpeg on PATH. The recorder uses your default microphone and asks before each take. Playback pauses while recording.</p></details>
       <details><summary>Can I edit an existing SVG?</summary><p>Vector supports common paths, shapes, simple transforms, groups and embedded PNGs. Outline text and expand complex effects in the source editor first. Check how the file looks before saving a new copy. PDF is an export format.</p></details>
-      <details><summary>Does Photo support RAW files?</summary><p>Some camera formats open through installed Windows codecs, sometimes as rendered previews. Photo currently works in 8-bit RGB. For predictable input, use an RGB TIFF, JPEG or PNG.</p></details>
+      <details><summary>Does Photo support RAW files?</summary><p>Linux users should convert camera RAW files to TIFF first. Some camera formats open through installed Windows codecs, sometimes as rendered previews. Photo currently works in 8-bit RGB. For predictable input, use an RGB TIFF, JPEG or PNG.</p></details>
       <details><summary>How do I move from Photo to Canvas?</summary><p>After developing a shot, choose <strong>Open in Canvas</strong> in Photo. Choose a folder for the rendered PNG, then add your type and graphics in Canvas. Save a new LYR project to keep those layers editable.</p></details>
       <details><summary>How can I help improve the suite?</summary><p>Try a real project. Share reproducible steps and a sample you have permission to distribute when reporting a bug. The source includes the build guide, tests and contribution guidelines.</p></details>
     </div>
   </section>
   <section class="get" id="get" aria-labelledby="get-title">
     <div class="wrap block">
-      <div class="eyebrow">Windows preview &nbsp; / &nbsp; v@@VERSION@@</div>
+      <div class="eyebrow">Windows and Linux preview &nbsp; / &nbsp; v@@VERSION@@</div>
       <h2 id="get-title">Get RenART Suite</h2>
-      <p>Extract the whole ZIP, then open <strong>RenART-Launcher.exe</strong>.<br>Keep the Apps folder beside the launcher.<br>Video requires FFmpeg and FFprobe, available separately.</p>
+      <p>Extract the whole ZIP. On Windows, open <strong>RenART-Launcher.exe</strong> and keep the Apps folder beside it.<br>On Ubuntu 24.04 x64, follow <a href="#linux-setup">Linux setup</a> and run <strong>./renart-launcher</strong>.<br>Video needs FFmpeg and FFprobe.</p>
       <div class="cta">
         <a class="btn" href="@@WIN@@" download="@@WIN_NAME@@"><svg><use href="#windows"/></svg>Download for Windows</a>
+        @@LINUX@@
         <a class="btn outline" href="@@SOURCE@@" download="@@SOURCE_NAME@@"><svg><use href="#code"/></svg>Source ZIP</a>
       </div>
       <div class="meta">Windows x64 <b>·</b> @@SIZE@@ MB ZIP <b>·</b> Unsigned preview</div>
       @@UPDATES@@
+      @@LINUX_HASH@@
       <details class="checksum"><summary>Verify Windows download</summary><p>Compare the SHA-256 of the downloaded ZIP with this value.</p><code>@@HASH@@</code></details>
     </div>
   </section>

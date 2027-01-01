@@ -107,7 +107,8 @@ mod gdip {
                 let p = map(b.a);
                 let q = map(b.b);
                 let extra = s.width * scale * 0.5 + 2.;
-                if p.0 > w as f32 + extra || p.1 > h as f32 + extra || q.0 < -extra || q.1 < -extra {
+                if p.0 > w as f32 + extra || p.1 > h as f32 + extra || q.0 < -extra || q.1 < -extra
+                {
                     continue;
                 }
                 let alpha = (s.alpha as u32 * 255 + 50) / 100;

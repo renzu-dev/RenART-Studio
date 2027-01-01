@@ -47,6 +47,10 @@ pub fn command(program: impl AsRef<OsStr>) -> std::process::Command {
     #[cfg(target_os = "linux")]
     cmd
 }
+#[cfg(windows)]
+pub const PLATFORM: &str = concat!("Windows     /     ", env!("CARGO_PKG_VERSION"));
+#[cfg(target_os = "linux")]
+pub const PLATFORM: &str = concat!("Linux     /     ", env!("CARGO_PKG_VERSION"));
 pub type H = isize;
 pub type P = *const u16;
 pub fn wide(s: impl AsRef<OsStr>) -> Vec<u16> {

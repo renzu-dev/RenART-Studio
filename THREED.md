@@ -1,4 +1,6 @@
-# RenART 3D · 0.10.0
+# RenART 3D · 0.11.0
+
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-3d` from the extracted folder. The .exe paths below apply to Windows.
 
 Open **3D** in RenART Launcher or start **Apps/3D/RenART-3D.exe** directly. Click or press a key to skip the splash. Home offers a blank scene, a file picker, recent R3D projects and an optional example.
 

@@ -1,14 +1,18 @@
 # RenART Suite
 
-**Eight free, open-source creative apps for Windows.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector, mix sound in Audio, render models in 3D and publish multipage documents in Layout. All eight run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
+**Eight free, open-source creative apps for Windows and Linux.** Make graphics in Canvas, develop a shoot in Photo, cut a sequence in Video, animate layers in Animation, draw scalable artwork in Vector, mix sound in Audio, render models in 3D and publish multipage documents in Layout. All eight run locally, share a Rust engine and open from RenART Launcher. No account or subscription is required.
 
-[**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
+[**Download Windows x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Windows-x64.zip) · [**Download Linux x64 ZIP**](https://github.com/renzu-dev/RenART-Studio/releases/latest/download/RenART-Suite-Linux-x64.zip) · [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [Changelog](CHANGELOG.md) · [Project website](https://renzu-dev.github.io/RenART-Studio/)
 
 ![RenART Launcher showing eight available editors](docs/Launcher.png)
 
 ## Getting started
 
-1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for both ZIP archives.
+**Linux x64** — Follow the [Ubuntu 24.04 installation guide](LINUX.md) to install the runtime libraries, extract the Linux ZIP and run `./renart-launcher`. All eight editors can also run directly. Check substituted fonts and external file paths when exchanging projects.
+
+**Windows x64**
+
+1. Download the unsigned Windows x64 preview. The release includes a SHA256SUMS.txt file with checksums for all three ZIP archives.
 2. Extract the **entire ZIP**. Keep the Apps folder beside **RenART-Launcher.exe**.
 3. Open the launcher and choose **Canvas**, **Photo**, **Video**, **Animation**, **Vector**, **Audio**, **3D** or **Layout**. Each also has a direct shortcut target in the Apps folder.
 4. For **Video**, install FFmpeg and FFprobe separately. See the [setup guide](VIDEO.md#set-up-once).
@@ -41,7 +45,7 @@ Save a local **RPHOTO** catalog with **Ctrl+S**. It references your original pho
 
 Import movies and stills. Drag the edges to trim, press **S** to split a shot, then reorder clips on the timeline. Use **+ Artwork** for a transparent Canvas or PSD title and **+ Audio** for a music or narration track. Press **Space** to review, **Ctrl+S** to save an **RVIDEO** project and **Ctrl+E** to export an MP4.
 
-The Windows ZIP includes **Examples/Coastal-study.rvideo**, a six-second practice project with two stills and a layered title. The screenshot shows a separate demonstration timeline with illustrative waveforms. Real media displays peaks from its audio.
+Each desktop ZIP includes **Examples/Coastal-study.rvideo**, a six-second practice project with two stills and a layered title. The screenshot shows a separate demonstration timeline with illustrative waveforms. Real media displays peaks from its audio.
 
 [Video guide](VIDEO.md) · [EDL and OpenTimelineIO](INTERCHANGE.md#video)
 
@@ -108,7 +112,7 @@ During a drag Canvas, Photo and 3D show a smaller live preview and skip outdated
 ## Preview limits
 
 - Canvas supports a subset of layered 8-bit RGB PSD documents. Complex effects, groups and smart objects may render differently. Photo reads rendered artwork and exports a single-layer PSD.
-- Photo works in 8-bit RGB. Camera support depends on the Windows codecs installed on the machine. It does not include a native RAW development pipeline.
+- Photo works in 8-bit RGB. Camera support depends on the available Windows codecs or Linux GdkPixbuf loaders. It does not include a native RAW development pipeline.
 - Video needs a local FFmpeg build with FFprobe, libx264 and AAC. This first version supports 30 fps, up to 40 picture cuts, one artwork overlay and one soundtrack in addition to clip audio.
 - Animation bakes text and masks into each layer. Only MP4 needs FFmpeg with libx264. Lottie is export only.
 - Vector supports a subset of SVG. Text becomes editable outlines. Placed PSD and LYR layers retain pixels. PDF is export only.
@@ -123,7 +127,7 @@ The [roadmap](ROADMAP.md) covers recovery, editing tools, file compatibility and
 
 ## Build and contribute
 
-Use stable Rust with a Windows x64 linker. The workspace has no third-party Cargo dependencies. Build all nine binaries together.
+Use stable Rust with a Windows x64 linker or follow the [Linux build instructions](LINUX.md#build-and-test-from-source). The workspace has no third-party Cargo dependencies. Build all nine binaries together.
 
 ~~~powershell
 cargo fmt --all -- --check
@@ -133,7 +137,7 @@ cargo build --locked --workspace --release
 .\target\release\renart-launcher.exe
 ~~~
 
-On Linux and macOS, use `cargo test --locked -p renart-core` to test the portable engine. The desktop apps currently target Windows.
+On macOS, use `cargo test --locked -p renart-core` to test the portable engine.
 
 See the [source map and command-line examples](docs/BUILD.md) and [website build guide](docs/WEBSITE.md).
 

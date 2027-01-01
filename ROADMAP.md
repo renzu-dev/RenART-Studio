@@ -1,6 +1,8 @@
 # RenART Suite roadmap
 
-Canvas, Photo, Video, Animation, Vector, Audio, 3D and Layout ship as separate Windows executables with the same Rust engine. The [workflow references](docs/WORKFLOWS.md) describe how to build each new app consistently. Check the [interchange guide](INTERCHANGE.md) for current support.
+Canvas, Photo, Video, Animation, Vector, Audio, 3D and Layout ship as separate Windows and Linux executables with the same Rust engine. The [workflow references](docs/WORKFLOWS.md) describe how to build each new app consistently. Check the [interchange guide](INTERCHANGE.md) for current support.
+
+The [Linux preview](LINUX.md) targets Ubuntu 24.04 on x86-64. Next checks include native Wayland sessions, hardware audio input and additional distributions.
 
 | Application | First usable workflow | Format targets |
 | --- | --- | --- |

@@ -321,7 +321,7 @@ mod test {
     use renart_core::Content;
     #[test]
     fn native_inline_edit_and_cancel() -> Result<()> {
-        // Exercise the real Windows edit control, including the two commit paths.
+        // Exercise the native edit control, including the two commit paths.
         let h = window()?;
         let mut app = Editor::new(h)?;
         let _codecs = io::Codecs::start()?;

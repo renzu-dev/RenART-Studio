@@ -15,7 +15,8 @@ OUT = ROOT / "dist/release"
 DOWNLOADS = ROOT / "dist/site/downloads"
 VERSION = tomllib.loads((ROOT / "canvas/Cargo.toml").read_text("utf8"))["package"]["version"]
 TAG = "v" + VERSION
-FILES = {"windows.zip": "RenART-Suite-Windows-x64.zip", "source.zip": f"RenART-Suite-{VERSION}-Source.zip"}
+FILES = {"windows.zip": "RenART-Suite-Windows-x64.zip",
+         "linux.zip": "RenART-Suite-Linux-x64.zip", "source.zip": f"RenART-Suite-{VERSION}-Source.zip"}
 SEMVER = r"(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
 
 

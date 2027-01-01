@@ -1,4 +1,6 @@
-# RenART Layout · 0.10.0
+# RenART Layout · 0.11.0
+
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-layout` from the extracted folder. The .exe paths below apply to Windows.
 
 Start **Layout** in RenART Launcher or open **Apps/Layout/RenART-Layout.exe**. Click or press a key to skip the splash. Home offers new publications, recent projects, an IDML importer and the optional Tideline example.
 

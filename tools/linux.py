@@ -67,9 +67,13 @@ def launch(folder):
         launcher = wait_for("RenART Launcher")
         for index, name in enumerate(NAMES):
             run("xdotool", "windowfocus", "--sync", launcher)
-            if index:
-                run("xdotool", "key", "Right")
-            run("xdotool", "key", "Return")
+            if index == 0:
+                # At 1120 x 827 the first editor card spans x=36..287, y=463..609.
+                run("xdotool", "windowsize", launcher, "1120", "827")
+                time.sleep(0.35)
+                run("xdotool", "mousemove", "--window", launcher, "160", "530", "click", "1")
+            else:
+                run("xdotool", "key", "Right", "Return")
             editor = wait_for("RenART " + name)
             run("xdotool", "windowfocus", "--sync", editor)
             run("xdotool", "key", "Escape")

@@ -1,4 +1,6 @@
-# RenART Photo 0.10.0
+# RenART Photo 0.11.0
+
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-photo` from the extracted folder. The .exe paths below apply to Windows.
 
 ## Develop a shoot
 
@@ -29,7 +31,7 @@
 
 | Format | Behavior |
 | --- | --- |
-| JPEG, PNG, TIFF, BMP | First frame through Windows Imaging Component. Export JPEG at quality 95, PNG or TIFF. Web JPEG fits within 2,048 pixels on the long edge without enlarging. JPEG composites transparency over white. |
+| JPEG, PNG, TIFF, BMP | First frame through Windows Imaging Component or GdkPixbuf on Linux. Export JPEG at quality 95, PNG or TIFF. Web JPEG fits within 2,048 pixels on the long edge without enlarging. JPEG composites transparency over white. |
 | CR2, CR3, NEF, ARW, DNG, ORF, RW2, RAF, HEIC, WebP | Input depends on installed Windows codecs and camera support. A codec may return a rendered preview. These camera formats have not been verified here. Use an RGB TIFF if a file does not decode. |
 | LYR and PSD | Rendered input. Photo prefers the saved PSD composite. PSD export creates one RGB/8 pixel layer. Use Canvas to preserve layers. Canvas size limits apply to this exchange. |
 | XMP | Load XMP reads a numeric attribute subset for the selected photo. Export creates a separate settings file. RenART retains a full edit in its own attribute. Standard attributes cover rating, exposure, contrast, highlights, shadows, whites, blacks, vibrance, saturation and brightness. Third-party renderers can interpret them differently. Existing sidecars are never merged or automatically applied. |

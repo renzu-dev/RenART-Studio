@@ -145,7 +145,7 @@ mod app {
     fn open(i: usize, project: Option<&Path>) -> Result<()> {
         let path = std::env::current_exe().map_err(|e| e.to_string())?;
         let exe = resolve(path.parent().ok_or("Invalid program directory")?, i).ok_or(
-            "The application is missing. Extract the complete RenART Suite ZIP, including the Apps folder.",
+            "The application is missing. Extract the complete RenART Suite ZIP.",
         )?;
         let mut command = Command::new(exe);
         if let Some(file) = project {
@@ -301,7 +301,7 @@ mod app {
             s.label(rect(x + 49, 0, 180, header), "RenART Suite", FG, 20, 600, 0);
             s.label(
                 rect(x + width - 240, 0, 240, header),
-                "Windows x64      /      0.10.0",
+                crate::win::PLATFORM,
                 SUB,
                 13,
                 450,

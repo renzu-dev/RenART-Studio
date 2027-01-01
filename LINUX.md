@@ -1,6 +1,6 @@
 # RenART Suite for Linux
 
-The Linux x86-64 preview runs the same Rust editors as Windows. It uses GTK 3, Cairo and Pango for the desktop, GdkPixbuf for image files, Cairo for vector artwork and SDL2 for sound. The release targets Ubuntu 24.04 x64. Other distributions may need a source build. Wine and Windows fonts are unnecessary.
+The Linux x86-64 preview runs the same Rust editors as Windows. It uses GTK 3 for windows, Pango and Cairo for text and artwork, GdkPixbuf for image files and SDL2 for sound. The release targets Ubuntu 24.04 x64. Other distributions may need a source build. Wine and Windows fonts are unnecessary.
 
 ## Install on Ubuntu 24.04
 
