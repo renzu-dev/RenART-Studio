@@ -326,10 +326,6 @@ fn gdiplus() -> H {
     static LIB: std::sync::OnceLock<H> = std::sync::OnceLock::new();
     *LIB.get_or_init(|| unsafe { LoadLibraryExW(wide("gdiplus.dll").as_ptr(), 0, 0x800) })
 }
-#[cfg(target_os = "linux")]
-macro_rules! gdi_api {
-    ($($decl:tt)*) => { extern "C" { $($decl)* } };
-}
 #[cfg(windows)]
 macro_rules! gdi_api {
  ($(pub fn $name:ident($($arg:ident:$t:ty),*)$(->$ret:ty)?;)*)=>{$(
@@ -342,6 +338,7 @@ macro_rules! gdi_api {
  }
  )*}
 }
+#[cfg(windows)]
 gdi_api! {
  pub fn GdiplusStartup(token:*mut usize,input:*const GdiStart,output:H)->i32;
  pub fn GdiplusShutdown(token:usize);

@@ -21,18 +21,23 @@ jobs:
       - name: Install desktop and media libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y libgtk-3-dev libsdl2-dev libgdiplus xdotool clang-format xvfb xauth ffmpeg fonts-dejavu-core fonts-liberation2
+          sudo apt-get install -y libgtk-3-dev libsdl2-dev xdotool clang-format xvfb xauth ffmpeg fonts-dejavu-core fonts-liberation2
       - name: Inspect formatting
         run: |
           cargo fmt --all
           git diff --no-color | sed 's/^/FMT /'
-          ldconfig -p | grep gdiplus
+      - name: Check vector rendering
+        run: cargo test --locked --bin renart-vector -- --test-threads=1
       - run: cargo check --workspace --tests --locked --message-format short
       - run: cargo clippy --workspace --all-targets --locked --message-format short -- -D warnings
       - run: cargo build --workspace --locked
+      - name: Test the archive
+        run: xvfb-run -a python3 tools/linux.py --debug --verify
       - name: Test Linux workspaces
+        if: always()
         run: |
           mkdir -p dist/screens
           export RENART_PREVIEW_DIR="$PWD/dist/screens"
           timeout 180 xvfb-run -a cargo test --workspace --locked --no-fail-fast -- --test-threads=1
-      - run: xvfb-run -a cargo test --locked --bin renart-video video_round_trip -- --ignored
+      - if: always()
+        run: xvfb-run -a cargo test --locked --bin renart-video video_round_trip -- --ignored

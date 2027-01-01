@@ -11,7 +11,17 @@ use std::{
 };
 #[cfg(windows)]
 const ARGB: i32 = 0x26200a;
+#[cfg(target_os = "linux")]
+pub struct Codecs;
+#[cfg(target_os = "linux")]
+impl Codecs {
+    pub fn start() -> Result<Self> {
+        Ok(Self)
+    }
+}
+#[cfg(windows)]
 pub struct Codecs(usize);
+#[cfg(windows)]
 impl Codecs {
     pub fn start() -> Result<Self> {
         unsafe {
@@ -33,6 +43,7 @@ impl Codecs {
         }
     }
 }
+#[cfg(windows)]
 impl Drop for Codecs {
     fn drop(&mut self) {
         unsafe { GdiplusShutdown(self.0) }

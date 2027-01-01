@@ -200,5 +200,4 @@ fn linux() {
         }
     }
     println!("cargo:rustc-link-lib=m");
-    println!("cargo:rustc-link-lib=dylib:+verbatim=libgdiplus.so.0");
 }

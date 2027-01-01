@@ -402,7 +402,7 @@ static void load_badge(const char *title) {
     if(!exe) return;
     g_autofree char *dir=g_path_get_dirname(exe);
     const char *app=g_str_has_prefix(title,"RenART ")?title+7:"Launcher";
-    g_autofree char *name=g_strconcat(strcmp(app,"Launcher")?app:"RenART",".ico",NULL);
+    g_autofree char *name=g_strconcat(strcmp(app,"Launcher")?app:"RenART",".png",NULL);
     const char *folders[]={"icons","../../icons",NULL};
     for(int i=0;folders[i] && !badge;i++) {
         g_autofree char *file=g_build_filename(dir,folders[i],name,NULL);
@@ -813,3 +813,5 @@ int renart_encode(const W *path,const U *src,U w,U h,int kind) {
     g_object_unref(p);
     return ok;
 }
+
+#include "vector.h"
