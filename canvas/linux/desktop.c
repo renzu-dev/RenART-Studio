@@ -498,7 +498,13 @@ H CreateWindowExW(U ex,const W *cls,const W *t,U style,int x,int y,int w,int h,H
             gtk_entry_set_text(GTK_ENTRY(edit),title);
         }
         gtk_widget_set_size_request(edit,MAX(1,w),MAX(h,24));
-        gtk_fixed_put(GTK_FIXED(layer),edit,x,y);
+        // Only the actual text field gets an input window. A full-size overlay
+        // would swallow pointer events before they reach the editor surface.
+        gtk_widget_set_halign(edit,GTK_ALIGN_START);
+        gtk_widget_set_valign(edit,GTK_ALIGN_START);
+        gtk_widget_set_margin_start(edit,MAX(x,0));
+        gtk_widget_set_margin_top(edit,MAX(y,0));
+        gtk_overlay_add_overlay(GTK_OVERLAY(layer),edit);
         gtk_widget_show(edit);
         gtk_widget_grab_focus(edit);
         return (H)edit;
@@ -512,13 +518,11 @@ H CreateWindowExW(U ex,const W *cls,const W *t,U style,int x,int y,int w,int h,H
     gtk_window_set_default_size(GTK_WINDOW(window),w,h);
     gtk_widget_set_size_request(window,limits[3].x,limits[3].y);
     gtk_window_set_position(GTK_WINDOW(window),GTK_WIN_POS_CENTER);
-    GtkWidget *overlay=gtk_overlay_new();
-    gtk_container_add(GTK_CONTAINER(window),overlay);
+    layer=gtk_overlay_new();
+    gtk_container_add(GTK_CONTAINER(window),layer);
     area=gtk_drawing_area_new();
     gtk_widget_set_can_focus(area,TRUE);
-    gtk_container_add(GTK_CONTAINER(overlay),area);
-    layer=gtk_fixed_new();
-    gtk_overlay_add_overlay(GTK_OVERLAY(overlay),layer);
+    gtk_container_add(GTK_CONTAINER(layer),area);
     gtk_widget_add_events(area,GDK_BUTTON_PRESS_MASK|GDK_BUTTON_RELEASE_MASK|GDK_POINTER_MOTION_MASK|GDK_SCROLL_MASK|GDK_SMOOTH_SCROLL_MASK);
     g_signal_connect(area,"draw",G_CALLBACK(draw),NULL);
     g_signal_connect(area,"size-allocate",G_CALLBACK(resize),NULL);
