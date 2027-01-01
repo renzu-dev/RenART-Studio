@@ -1,45 +1,45 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("RenART Vector requires Windows.")
+    eprintln!("RenART Vector requires Windows or Linux.")
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "vector/app.rs"]
 mod app;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "vector/art.rs"]
 mod art;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod controls;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 const REPEAT_KEYS: bool = true;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 const EDITOR_NAME: &str = "RenART Vector";
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "editor_window.rs"]
 mod desktop;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod draw;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod exchange;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "file_ui.rs"]
 #[allow(dead_code)]
 mod files;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod io;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "vector/output.rs"]
 mod output;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "vector/render.rs"]
 mod render;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod win;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn main() {
     if let Err(e) = desktop::run() {
         app::message(0, &e, 0x10);

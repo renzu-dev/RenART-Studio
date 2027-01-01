@@ -1,45 +1,45 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("The RenART Canvas desktop app currently requires Windows. Use renart-core for headless editing on other platforms.");
+    eprintln!("The RenART Canvas desktop app currently requires Windows or Linux. Use renart-core for headless editing on other platforms.");
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod adjust;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod commands;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod controls;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod demo;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod desktop;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod dock;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod draw;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod editor;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod exchange;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod icons;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod input;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod inspector;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod io;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod panel;
-#[cfg(all(test, windows))]
+#[cfg(all(test, any(windows, target_os = "linux")))]
 mod tests;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod ui;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod win;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod workspace;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn main() {
     if let Err(e) = desktop::run() {
         win::info(0, &e, 0x10);

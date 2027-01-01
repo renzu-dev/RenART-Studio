@@ -1,6 +1,8 @@
-# RenART Video 0.10.0
+# RenART Video 0.11.0
 
-Cut footage, place a title from Canvas and mix a soundtrack. Video works locally on Windows x64. Start it in RenART Launcher or run **Apps/Video/RenART-Video.exe**.
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-video` from the extracted folder. Install the distribution’s FFmpeg package for media processing. The .exe paths below apply to Windows.
+
+Cut footage, place a title from Canvas and mix a soundtrack. Video works locally on Windows and Linux x64. Start it in RenART Launcher or run **Apps/Video/RenART-Video.exe**.
 
 ## Set up once
 
@@ -10,7 +12,7 @@ To check a PATH installation, run `ffmpeg -version` and `ffprobe -version` in a 
 
 ## Try the six-second edit
 
-1. Extract the full Windows ZIP. In Video, choose **Open project** and open **Examples/Coastal-study.rvideo**. Keep the project, both photographs and Opening.psd together.
+1. Extract the full ZIP for your platform. In Video, choose **Open project** and open **Examples/Coastal-study.rvideo**. Keep the project, both photographs and Opening.psd together.
 2. Press **Space**. A title appears over the wave and disappears just before the cut to the kingfisher. This example starts silent.
 3. Click the purple **V2** strip. Drag it to move the title, drag its edges to shorten or extend it, or adjust opacity in the inspector. Open Opening.psd in Canvas to change the artwork, save a copy and choose **+ Artwork** in Video to replace it.
 4. Use **+ Audio** to choose a music or narration file. Drag the green **A2** strip to move its start. Select it to adjust its level. Mute the viewer with **M** without changing your export.

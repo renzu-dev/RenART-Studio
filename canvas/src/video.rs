@@ -1,37 +1,38 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("RenART Video requires Windows.")
+    eprintln!("RenART Video requires Windows or Linux.")
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "video/app.rs"]
 mod app;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "video/art.rs"]
 mod art;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod controls;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "video/desktop.rs"]
 mod desktop;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod draw;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "file_ui.rs"]
 mod files;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod io;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "video/media.rs"]
 mod media;
-#[cfg(windows)]
-#[path = "video/sound.rs"]
+#[cfg(any(windows, target_os = "linux"))]
+#[cfg_attr(windows, path = "video/sound.rs")]
+#[cfg_attr(target_os = "linux", path = "video/linux.rs")]
 mod sound;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod win;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn main() {
     if let Err(e) = desktop::run() {
         app::message(0, &e, 0x10);

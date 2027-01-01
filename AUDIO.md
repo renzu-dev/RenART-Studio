@@ -1,4 +1,6 @@
-# RenART Audio 0.10.0
+# RenART Audio 0.11.0
+
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-audio` from the extracted folder. Install the distribution’s FFmpeg package for media processing. The .exe paths below apply to Windows.
 
 Open **Audio** in RenART Launcher or run **Apps/Audio/RenART-Audio.exe**. Audio starts on Home with recent sessions, an import button and a built-in example. No account or downloads are required for the example, recording, playback, WAV editing or project files.
 

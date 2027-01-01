@@ -1,37 +1,37 @@
 #![cfg_attr(windows, windows_subsystem = "windows")]
-#[cfg(not(windows))]
+#[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("RenART Animation requires Windows.")
+    eprintln!("RenART Animation requires Windows or Linux.")
 }
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "animation/app.rs"]
 mod app;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "animation/art.rs"]
 mod art;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod controls;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "animation/desktop.rs"]
 mod desktop;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod draw;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod exchange;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "file_ui.rs"]
 #[allow(dead_code)]
 mod files;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[allow(dead_code)]
 mod io;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 #[path = "animation/output.rs"]
 mod output;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 mod win;
-#[cfg(windows)]
+#[cfg(any(windows, target_os = "linux"))]
 fn main() {
     if let Err(e) = desktop::run() {
         app::message(0, &e, 0x10);

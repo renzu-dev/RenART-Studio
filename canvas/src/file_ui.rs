@@ -1,12 +1,13 @@
 //! Common file dialogs, bounded project reads and per-editor recent lists.
 use crate::{io, win::*};
 use renart_core::Result;
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
 use std::{
     ffi::OsString,
     fs,
     io::Read,
     mem::zeroed,
-    os::windows::ffi::OsStringExt,
     path::{Path, PathBuf},
 };
 pub fn name(p: &Path) -> String {
@@ -77,7 +78,7 @@ pub fn write(p: &Path, data: &str, ext: &str) -> Result<()> {
     io::atomic(p, |tmp| fs::write(tmp, data).map_err(|e| e.to_string()))
 }
 fn recent_path(app: &str) -> Option<PathBuf> {
-    Some(PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join(format!("RenART/{app}/recent.txt")))
+    Some(PathBuf::from(crate::win::data_root()?).join(format!("RenART/{app}/recent.txt")))
 }
 pub fn recent(app: &str, ext: &str) -> Vec<PathBuf> {
     recent_path(app)

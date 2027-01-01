@@ -689,7 +689,11 @@ impl App {
         let base = std::env::current_exe().map_err(|e| e.to_string())?;
         let dir = base.parent().ok_or("No application directory.")?;
         let exe = [
+            #[cfg(target_os = "linux")]
+            dir.join("renart-canvas"),
+            #[cfg(windows)]
             dir.join("../Canvas/RenART-Canvas.exe"),
+            #[cfg(windows)]
             dir.join("renart-canvas.exe"),
         ]
         .into_iter()
@@ -997,7 +1001,7 @@ impl App {
                 }
             }
             Help => {
-                message(self.h,"RenART Photo   /   0.10.0\n\nCtrl+I   Add photos       Ctrl+N   Import folder\nCtrl+O   Open catalog or image       Ctrl+W   Home\nCtrl+S   Save catalog       Ctrl+Shift+S   Save as\nCtrl+E   Export copies       Ctrl+Z / Y   Undo / redo\n\nG   Library       D   Develop       Arrows   Navigate\nP   Pick       X   Reject       U   Unflag       0–5   Rate\nY   Drag comparison divider       \\   Before\nR   Draw crop       W   Sample neutral gray       Esc   Cancel\nSpace   Zoom preview       Drag to pan when zoomed\nCtrl+C / V   Copy / paste adjustments\nShift-drag   Fine control       Ctrl+wheel   One step\nClick numbers for exact values. Double-click a track to reset it.\nCtrl+D   Send a rendered copy to Canvas\n\nCatalogs reference originals. Keep the files in place.",0x40);
+                message(self.h,"RenART Photo   /   0.11.0\n\nCtrl+I   Add photos       Ctrl+N   Import folder\nCtrl+O   Open catalog or image       Ctrl+W   Home\nCtrl+S   Save catalog       Ctrl+Shift+S   Save as\nCtrl+E   Export copies       Ctrl+Z / Y   Undo / redo\n\nG   Library       D   Develop       Arrows   Navigate\nP   Pick       X   Reject       U   Unflag       0–5   Rate\nY   Drag comparison divider       \\   Before\nR   Draw crop       W   Sample neutral gray       Esc   Cancel\nSpace   Zoom preview       Drag to pan when zoomed\nCtrl+C / V   Copy / paste adjustments\nShift-drag   Fine control       Ctrl+wheel   One step\nClick numbers for exact values. Double-click a track to reset it.\nCtrl+D   Send a rendered copy to Canvas\n\nCatalogs reference originals. Keep the files in place.",0x40);
             }
         }
         Ok(())

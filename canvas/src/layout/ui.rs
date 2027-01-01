@@ -151,7 +151,7 @@ impl App {
         label(
             s,
             rect(x + 30, y + 454, 260, 24),
-            "RenART Suite     /     0.10.0",
+            "RenART Suite     /     0.11.0",
             DIM,
         );
         s.label(

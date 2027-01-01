@@ -1,4 +1,6 @@
-# RenART Animation 0.10.0
+# RenART Animation 0.11.0
+
+**Linux x64** — See [Linux setup](LINUX.md) for dependencies and compatibility. Start `./renart-animation` from the extracted folder. Install the distribution’s FFmpeg package for media processing. The .exe paths below apply to Windows.
 
 Open **Animation** from RenART Launcher or start **Apps/Animation/RenART-Animation.exe** directly. Projects and rendering stay on your computer. The built-in example and transparent exports work without installing any codecs.
 

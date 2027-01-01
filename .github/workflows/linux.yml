@@ -1,0 +1,40 @@
+name: Linux desktop
+on:
+  workflow_call:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SDL_AUDIODRIVER: dummy
+      GSETTINGS_BACKEND: memory
+      NO_AT_BRIDGE: 1
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Install desktop and media libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgtk-3-dev libsdl2-dev xdotool xvfb xauth unzip ffmpeg fonts-dejavu-core fonts-liberation2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Test all Linux editors, capture workspaces and verify FFmpeg
+        run: |
+          mkdir -p dist/screens
+          export RENART_PREVIEW_DIR="$PWD/dist/screens"
+          xvfb-run -a cargo test --release --workspace --locked -- --test-threads=1
+          xvfb-run -a cargo test --release --locked --bin renart-video video_round_trip -- --ignored
+      - run: cargo build --release --locked --workspace
+      - name: Verify the extracted Linux ZIP on a fresh display
+        run: xvfb-run -a python3 tools/linux.py --verify
+      - uses: actions/upload-artifact@v7
+        with:
+          name: linux-x64
+          path: dist/linux/linux.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 3

@@ -8,7 +8,6 @@ use renart_core::{
 use std::{
     fs,
     io::{BufRead, BufReader, Read},
-    os::windows::process::CommandExt,
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
     sync::{
@@ -22,7 +21,7 @@ use std::{
 pub const MOVIES: &str = "*.mp4;*.mov;*.m4v;*.mkv;*.avi;*.webm;*.mts;*.m2ts;*.mpg;*.mpeg";
 pub const STILLS: &str = "*.jpg;*.jpeg;*.png;*.tiff;*.tif;*.bmp;*.lyr;*.psd";
 pub const MUSIC: &str = "*.wav;*.mp3;*.m4a;*.flac;*.aac;*.ogg;*.opus";
-pub const NEED:&str="RenART Video uses FFmpeg and FFprobe. Install a full Windows FFmpeg build, then restart RenART. You can also put ffmpeg.exe and ffprobe.exe beside RenART-Video.exe. See VIDEO.md.";
+pub const NEED: &str = "Install FFmpeg and FFprobe on PATH, then restart RenART. See VIDEO.md.";
 fn tool(name: &str) -> Result<Command> {
     let bin = std::env::current_exe()
         .map_err(|e| e.to_string())?
@@ -35,17 +34,15 @@ fn tool(name: &str) -> Result<Command> {
         )
         .find(|p| p.is_file())
         .ok_or(NEED)?;
-    let mut c = Command::new(path);
-    c.creation_flags(0x08000000)
-        .stdin(Stdio::null())
-        .args(["-v", "error"]);
+    let mut c = crate::win::command(path);
+    c.stdin(Stdio::null()).args(["-v", "error"]);
     Ok(c)
 }
 pub fn installed() -> bool {
-    tool("ffmpeg.exe").is_ok() && tool("ffprobe.exe").is_ok()
+    tool(crate::win::FFMPEG).is_ok() && tool(crate::win::FFPROBE).is_ok()
 }
 fn ff() -> Result<Command> {
-    let mut c = tool("ffmpeg.exe")?;
+    let mut c = tool(crate::win::FFMPEG)?;
     c.args([
         "-nostdin",
         "-filter_complex_threads",
@@ -215,7 +212,7 @@ pub fn probe(path: PathBuf) -> Result<Asset> {
         a.size = (src.w, src.h);
         return Ok(a);
     }
-    let mut probe = tool("ffprobe.exe")?;
+    let mut probe = tool(crate::win::FFPROBE)?;
     let bytes = run(probe
         .args([
             "-protocol_whitelist",

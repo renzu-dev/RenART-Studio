@@ -44,7 +44,7 @@ fn hint(a: A) -> &'static str {
         First => "Home   •   Return to the start",
         Repeat => "L   •   Loop the active range or arrangement",
         Stop => "Esc   •   Stop and keep your take",
-        Record => "R   •   Record the Windows default microphone onto the selected track",
+        Record => "R   •   Record the default microphone onto the selected track",
         Mute(_) => "Mute this track",
         Solo(_) => "Listen to solo tracks",
         Select(_) => "Double-click to rename this track",
@@ -181,7 +181,7 @@ impl App {
             label(
                 s,
                 rect(r.l + 50, r.b - 70, 320, 22),
-                "RenART Suite     /     0.10.0",
+                "RenART Suite     /     0.11.0",
                 FG,
             );
             s.frame(r, LINE);

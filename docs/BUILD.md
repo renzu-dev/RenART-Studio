@@ -1,5 +1,7 @@
 # Build and test
 
+On Linux, follow the [native desktop build and test guide](../LINUX.md). The Linux window and drawing adapter is in `canvas/linux/desktop.c`.
+
 Use current stable Rust and the linker for your toolchain on Windows x64. The workspace has no third-party Cargo dependencies. Windows supplies fonts, dialogs and image codecs. The icon resource and splash are built into the executable.
 
 ~~~powershell
@@ -60,7 +62,7 @@ cargo test --locked --release --bin renart-video video_round_trip -- --ignored
 .\target\release\renart-video.exe --render .\cut.rvideo .\cut.mp4
 ~~~
 
-On macOS or Linux, use **cargo test --locked -p renart-core** to exercise the platform-independent engine. This preview was tested on Windows.
+On macOS, use **cargo test --locked -p renart-core** to exercise the platform-independent engine. Desktop tests run separately on Windows and Linux.
 
 ## Source guide
 

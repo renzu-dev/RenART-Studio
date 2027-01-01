@@ -863,7 +863,7 @@ impl App {
                 {
                     return Err("Remove a clip before recording.".into());
                 }
-                if message(self.h,&format!("Record the default Windows microphone onto “{}” at the playhead?\n\nPlayback will pause. Press Space or Stop to keep the take. Recording stays in this session.",self.edit.track().name),0x24)!=6{return Ok(())}
+                if message(self.h,&format!("Record the default microphone onto “{}” at the playhead?\n\nPlayback will pause. Press Space or Stop to keep the take. Recording stays in this session.",self.edit.track().name),0x24)!=6{return Ok(())}
                 self.origin = self.cursor;
                 self.range = None;
                 self.stream = Some(Stream::start(&self.edit.s, self.cursor, true, false, None)?);

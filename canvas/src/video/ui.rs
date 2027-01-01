@@ -104,7 +104,7 @@ impl App {
             s.label(rect(x, y - 48, 510, 88), "RenART Video", FG, 62, 650, 0);
             s.label(
                 rect(x + 3, y + 54, 415, 30),
-                "Editing and finishing     /     0.10.0",
+                "Editing and finishing     /     0.11.0",
                 ACC,
                 19,
                 500,
@@ -125,7 +125,7 @@ impl App {
         s.label(rect(x + 48, y, 345, 37), "RenART Video", FG, 23, 600, 0);
         s.label(
             rect(w - x - 210, y, 210, 37),
-            "Windows x64    /    0.10.0",
+            crate::win::PLATFORM,
             DIM,
             14,
             400,

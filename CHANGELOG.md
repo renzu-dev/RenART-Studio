@@ -2,6 +2,17 @@
 
 [Latest release](https://github.com/renzu-dev/RenART-Studio/releases/latest) · [All downloads](https://github.com/renzu-dev/RenART-Studio/releases)
 
+## 0.11.0 — 2026-12-31
+
+**RenART Suite now has a native Linux x64 preview.** Download the Linux ZIP for Ubuntu 24.04, install the [runtime packages](https://github.com/renzu-dev/RenART-Studio/blob/v0.11.0/LINUX.md) and run `./renart-launcher` from the extracted folder.
+
+- Launch Canvas, Photo, Video, Animation, Vector, Audio, 3D and Layout together or run each editor directly.
+- Use GTK file and color choosers, drag and drop, image clipboard input, Linux audio devices and FFmpeg on PATH. The ZIP includes app icons and the same example projects as Windows.
+- Linux and Windows share the project formats. Check substituted fonts and relink external media when moving projects. Photo uses Linux image decoders, with no Windows camera codecs.
+- The Linux build checks the Rust workspace, renders sample projects and exercises the extracted launcher and all eight editor windows on a virtual X11 display.
+
+**Upgrade** — Extract the complete matching ZIP into a fresh directory. Existing Windows users can continue using RenART-Launcher.exe. No project conversion is required. Back up your originals before using the preview.
+
 ## 0.10.0 — 2026-12-30
 
 **RenART Layout** is the eighth Windows editor. Open **Layout → Open example** for Tideline, an editable three-page magazine.

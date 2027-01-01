@@ -16,6 +16,10 @@ fn directory(v: &mut Vec<u8>, entries: &[(usize, usize)], children: bool) {
 }
 fn main() {
     println!("cargo:rerun-if-changed=../icons");
+    if env::var("CARGO_CFG_TARGET_OS").unwrap() == "linux" {
+        linux();
+        return;
+    }
     if env::var("CARGO_CFG_TARGET_OS").unwrap() != "windows" {
         return;
     }
@@ -145,4 +149,55 @@ fn emit(bin: &str, ico: &[u8], machine: usize, rel: usize) {
     let path = PathBuf::from(env::var_os("OUT_DIR").unwrap()).join(format!("{bin}-icon.obj"));
     fs::write(&path, obj).unwrap();
     println!("cargo:rustc-link-arg-bin={bin}={}", path.display());
+}
+
+// Compile the native GTK adapter only on Linux. Windows remains SDK-independent.
+fn linux() {
+    use std::process::Command;
+    println!("cargo:rerun-if-changed=linux");
+    println!("cargo:rerun-if-env-changed=CC");
+    let flags = |arg: &str| {
+        let result = Command::new("pkg-config")
+            .args([arg, "gtk+-3.0", "sdl2"])
+            .output()
+            .expect("Install pkg-config and see LINUX.md");
+        assert!(
+            result.status.success(),
+            "Install GTK 3 and SDL2 development packages. See LINUX.md"
+        );
+        String::from_utf8(result.stdout).unwrap()
+    };
+    let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    let obj = out.join("desktop.o");
+    let status = Command::new(env::var_os("CC").unwrap_or_else(|| "cc".into()))
+        .args([
+            "-std=gnu11",
+            "-O2",
+            "-fPIC",
+            "-Wall",
+            "-Werror=implicit-function-declaration",
+        ])
+        .args(flags("--cflags").split_whitespace())
+        .args(["-c", "linux/desktop.c", "-o"])
+        .arg(&obj)
+        .status()
+        .unwrap();
+    assert!(status.success(), "Failed to build Linux desktop");
+    assert!(Command::new("ar")
+        .arg("crs")
+        .arg(out.join("librenart_linux.a"))
+        .arg(obj)
+        .status()
+        .unwrap()
+        .success());
+    println!("cargo:rustc-link-search=native={}", out.display());
+    println!("cargo:rustc-link-lib=static=renart_linux");
+    for opt in flags("--libs").split_whitespace() {
+        if let Some(lib) = opt.strip_prefix("-l") {
+            println!("cargo:rustc-link-lib={lib}");
+        } else if let Some(dir) = opt.strip_prefix("-L") {
+            println!("cargo:rustc-link-search=native={dir}");
+        }
+    }
+    println!("cargo:rustc-link-lib=m");
 }

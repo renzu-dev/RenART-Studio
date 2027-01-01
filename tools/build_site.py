@@ -32,7 +32,7 @@ CAPTURES = {"Launcher": "launcher-1100.png", "Canvas": "renart-1366.png",
             "Photo": "photo-develop.png", "Video": "video-edit.png",
             "Animation": "animation-edit.png", "Vector": "vector-edit.png",
             "Audio": "audio-edit.png", "3D": "3d-edit.png", "Layout": "layout-edit.png"}
-GUIDES = ("START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "VECTOR.md", "AUDIO.md", "THREED.md", "LAYOUT.md", "LICENSE", "INTERCHANGE.md")
+GUIDES = ("LINUX.md", "START-HERE.md", "PHOTO.md", "VIDEO.md", "ANIMATION.md", "VECTOR.md", "AUDIO.md", "THREED.md", "LAYOUT.md", "LICENSE", "INTERCHANGE.md")
 SAMPLE = ("Coastal-study.rvideo", "Opening.psd", "surf.jpg", "kingfisher.jpg")
 
 
@@ -40,10 +40,8 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def package(win):
-    files = {path: (ROOT / "target/release" / exe).read_bytes() for path, exe in EXES.items()}
-    for name in GUIDES:
-        files[name] = (ROOT / name).read_bytes()
+def examples():
+    files = {}
     for name in ("surf.jpg", "kingfisher.jpg"):
         files["Examples/" + name] = (ROOT / "canvas/assets" / name).read_bytes()
     files["Examples/Opening.psd"] = gzip.decompress((ROOT / "docs/Opening.psd.gz").read_bytes())
@@ -53,6 +51,14 @@ def package(win):
         b"V1\t0\t0\t75\t100\tkingfisher.jpg\n"
         b"V2\t8\t0\t86\t100\tOpening.psd\n"
     )
+    return files
+
+
+def package(win):
+    files = {path: (ROOT / "target/release" / exe).read_bytes() for path, exe in EXES.items()}
+    for name in GUIDES:
+        files[name] = (ROOT / name).read_bytes()
+    files.update(examples())
     files["SHA256SUMS.txt"] = "".join(f"{sha(data)}  {path}\n" for path, data in files.items()).encode()
     with ZipFile(win, "w", ZIP_DEFLATED) as z:
         for path, data in files.items():
@@ -143,8 +149,19 @@ def embed(site, page):
 
 def render(site, offline=False):
     win = site / "downloads/windows.zip"
+    linux = site / "downloads/linux.zip"
+    has_linux = linux.is_file() and not offline
     source_name = PREFIX + "-Source.zip"
     values = {
+        "LINUX": (
+            f'<a class="btn outline" href="downloads/linux.zip" download="{PREFIX}-Linux-x64.zip">'
+            '<svg><use href="#download"/></svg>Download for Linux</a>' if has_linux else ""
+        ),
+        "LINUX_HASH": (
+            f'<details class="checksum"><summary>Verify Linux download · {linux.stat().st_size / 1e6:.1f} MB</summary>'
+            f'<p>Compare the SHA-256 of the downloaded ZIP with this value.</p><code>{sha(linux.read_bytes())}</code></details>'
+            if has_linux else ""
+        ),
         "VERSION": VERSION, "SIZE": f"{win.stat().st_size / 1e6:.1f}",
         "HASH": sha(win.read_bytes()), "LICENSE": html.escape((ROOT / "LICENSE").read_text("utf8")),
         "WIN": "downloads/windows.zip", "WIN_NAME": PREFIX + "-Windows-x64.zip",
@@ -191,11 +208,22 @@ def build(site, args):
     else:
         package(win)
     verify_windows(win)
+    linux = ROOT / "dist/linux/linux.zip"
+    if linux.is_file():
+        with ZipFile(linux) as z:
+            prefix = PREFIX + "-Linux-x64/"
+            for binary in EXES.values():
+                name = prefix + binary.removesuffix(".exe")
+                if not z.getinfo(name).external_attr >> 16 & 0o111 or z.read(name)[:4] != b"\x7fELF":
+                    raise ValueError(f"Invalid Linux executable {name}")
+            if z.testzip():
+                raise ValueError("Damaged Linux package")
+        shutil.copyfile(linux, downloads / "linux.zip")
     subprocess.run(["git", "archive", "--format=zip", "--prefix=" + PREFIX + "/",
                     "--output=" + str(src), "HEAD"], cwd=ROOT, check=True)
     with ZipFile(src) as z:
         required = ["Cargo.toml", "canvas/src/main.rs", "engine/src/lib.rs", "web/index.html",
-                    "LICENSE", ".github/workflows/check.yml", "tools/build_site.py",
+                    "LICENSE", "LINUX.md", "canvas/linux/desktop.c", "tools/linux.py", ".github/workflows/check.yml", "tools/build_site.py",
                     "canvas/src/video.rs", "engine/src/timeline.rs", "VIDEO.md", "docs/Opening.psd.gz",
                     "canvas/src/animation.rs", "engine/src/motion.rs", "ANIMATION.md",
                     "canvas/src/vector.rs", "engine/src/vector.rs", "VECTOR.md",

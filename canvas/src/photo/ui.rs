@@ -110,12 +110,12 @@ impl App {
             label(
                 s,
                 rect(x + 36, r.b - 75, 300, 23),
-                "RenART Photo    /    0.10.0",
+                "RenART Photo    /    0.11.0",
                 FG,
             );
             s.label(
                 rect(x + 36, r.b - 52, 300, 23),
-                "Windows x64     ·     Press any key",
+                "RenART Suite     ·     Press any key",
                 SUB,
                 12,
                 400,
@@ -225,7 +225,7 @@ impl App {
         }
         s.label(
             rect(x, h - 59, width, 30),
-            "RenART Suite     /     Photo 0.10.0",
+            "RenART Suite     /     Photo 0.11.0",
             DIM,
             13,
             400,

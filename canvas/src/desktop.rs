@@ -8,7 +8,9 @@ use crate::{
     win::*,
 };
 use renart_core::Result;
-use std::{ffi::OsString, mem::zeroed, os::windows::ffi::OsStringExt, path::PathBuf, ptr::null};
+#[cfg(windows)]
+use std::os::windows::ffi::OsStringExt;
+use std::{ffi::OsString, mem::zeroed, path::PathBuf, ptr::null};
 const ASK_CLOSE: u32 = 0x8001;
 /// Re-entrant messages never take a reference to the editor. Queue work for the outer event loop.
 unsafe extern "system" fn proc(hwnd: H, msg: u32, wp: usize, lp: H) -> H {
@@ -319,7 +321,7 @@ mod test {
     use renart_core::Content;
     #[test]
     fn native_inline_edit_and_cancel() -> Result<()> {
-        // Exercise the real Windows edit control, including the two commit paths.
+        // Exercise the native edit control, including the two commit paths.
         let h = window()?;
         let mut app = Editor::new(h)?;
         let _codecs = io::Codecs::start()?;

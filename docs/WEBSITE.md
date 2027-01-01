@@ -1,6 +1,6 @@
 # Website and downloads
 
-The public site and its source and Windows packages come from the same commit. Windows tests, the release build and the Linux engine tests must pass before deployment. A separate macOS workflow checks the portable engine on pull requests and relevant changes to main. Pull requests only run checks. Use the Actions tab to diagnose any failed build.
+The public site and its source, Windows and Linux packages come from the same commit. Windows tests, the release build and the Linux workspace and packaged launcher tests must pass before deployment. A separate macOS workflow checks the portable engine on pull requests and relevant changes to main. Pull requests only run checks. Use the Actions tab to diagnose any failed build.
 
 ## Preview the current commit
 
@@ -13,7 +13,7 @@ py tools/build_site.py
 Start-Process dist/site/index.html
 ~~~
 
-Add `--offline` to the build command to create a portable `dist/RenART-Suite.html` preview. It embeds both download archives. For a local preview of a previously packaged version, use `--windows-zip` with a matching verified ZIP. The workflow always builds the executables from the current commit.
+Add `--offline` to the build command to create a portable `dist/RenART-Suite.html` preview. It embeds the Windows and source archives. The Linux download is included on the public site when the Linux build artifact is available. For a local preview of a previously packaged version, use `--windows-zip` with a matching verified ZIP. The workflow always builds the executables from the current commit.
 
 Update web/index.html for site copy and layout. The workflow supplies fresh application screenshots from the Windows tests. The Windows ZIP checksum and size are calculated during packaging. Bump the version in the Rust manifests and Cargo.lock for a new release and update the quick-start and compatibility documents.
 
@@ -23,9 +23,9 @@ The Windows package also includes a six-second Video practice project. The two s
 
 ## Publication
 
-The suite version comes from the Canvas and engine manifests. For each release, use the same new three-part version in both manifests, refresh Cargo.lock and add a section headed `## X.Y.Z — YYYY-MM-DD` above older versions in CHANGELOG.md. Write notes for the people using the apps. Add any migration instructions and compatibility limits. Run `py tools/release.py prepare` after building the site to check the notes and prepare archives locally.
+The suite version comes from the Canvas and engine manifests. For each release, use the same new three-part version in both manifests, refresh Cargo.lock and add a section headed `## X.Y.Z — YYYY-MM-DD` above older versions in CHANGELOG.md. Write notes for the people using the apps. Add any migration instructions and compatibility limits. For a full release, place the matching verified Linux artifact at `dist/linux/linux.zip` before building the site. Run `py tools/release.py prepare` after building the site to check the notes and prepare all three archives locally.
 
-After the Windows build and portable tests pass on main, the release job creates a tag for that commit and attaches the Windows ZIP, source ZIP and checksums. The changelog section becomes the release description. A repeat push for the same version leaves its published files unchanged. The site follows the latest passing main build and can be newer than the tagged release.
+After both desktop builds and tests pass on main, the release job creates a tag for that commit and attaches the Windows ZIP, Linux ZIP, source ZIP and checksums. The changelog section becomes the release description. A repeat push for the same version leaves its published files unchanged. The site follows the latest passing main build and can be newer than the tagged release.
 
 The owner can run `py tools/publish.py` from a fresh source tree to create the public project, push the source and enable GitHub Pages. Git and GitHub CLI must be installed. The command targets only renzu-dev/RenART-Studio. It will stop on unrelated history, private visibility or an unexpected remote. Authenticate using the GitHub CLI browser flow with permission to publish Actions workflows.
 
